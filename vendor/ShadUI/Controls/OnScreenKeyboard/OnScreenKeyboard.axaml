@@ -1,0 +1,79 @@
+<UserControl
+    x:Class="ShadUI.OnScreenKeyboard"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    HorizontalContentAlignment="Stretch">
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="OnScreenKeyboardPanelBrush" Color="#101B24" />
+        <SolidColorBrush x:Key="OnScreenKeyboardKeyBrush" Color="#1E2C37" />
+        <SolidColorBrush x:Key="OnScreenKeyboardOutlineBrush" Color="#50616E" />
+        <SolidColorBrush x:Key="OnScreenKeyboardAccentBrush" Color="#FFB45F" />
+        <ControlTheme x:Key="OnScreenKeyboardKeyTheme" TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource OnScreenKeyboardKeyBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource OnScreenKeyboardOutlineBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="7" />
+            <Setter Property="Foreground" Value="#F4F7FA" />
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="Padding" Value="2" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Grid>
+                        <ContentPresenter
+                            Name="PART_ContentPresenter"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Foreground="{TemplateBinding Foreground}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            Padding="{TemplateBinding Padding}"
+                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                        <TextBlock
+                            Margin="0,1,3,0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Top"
+                            FontSize="10"
+                            Foreground="{TemplateBinding Foreground}"
+                            IsHitTestVisible="False"
+                            Opacity="0.8"
+                            Text="{TemplateBinding Tag}" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^.utility">
+                <Setter Property="FontSize" Value="13" />
+            </Style>
+            <Style Selector="^.action, ^.selected, ^.held">
+                <Setter Property="Background" Value="{DynamicResource OnScreenKeyboardAccentBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource OnScreenKeyboardAccentBrush}" />
+                <Setter Property="Foreground" Value="#101B24" />
+            </Style>
+            <Style Selector="^:disabled">
+                <Setter Property="Opacity" Value="0.48" />
+            </Style>
+        </ControlTheme>
+    </UserControl.Resources>
+
+    <Border Background="{DynamicResource OnScreenKeyboardPanelBrush}" CornerRadius="12,12,0,0" Padding="6">
+        <Grid>
+            <StackPanel Name="KeyRows" Spacing="4" />
+            <Canvas Name="AlternativesLayer" ClipToBounds="True">
+                <Border
+                    Name="Alternatives"
+                    Background="{DynamicResource OnScreenKeyboardPanelBrush}"
+                    BorderBrush="{DynamicResource OnScreenKeyboardOutlineBrush}"
+                    BorderThickness="1"
+                    CornerRadius="7"
+                    IsVisible="False"
+                    Padding="2">
+                    <StackPanel Name="AlternativeKeys" Orientation="Horizontal" Spacing="2" />
+                </Border>
+            </Canvas>
+        </Grid>
+    </Border>
+</UserControl>

@@ -14,7 +14,7 @@ using Avalonia.Media;
 // ReSharper disable once CheckNamespace
 namespace ShadUI;
 
-internal static class OnScreenKeyboard
+internal static class WindowsOnScreenKeyboard
 {
     private static readonly Dictionary<IInputPane, TopLevel> TopLevelMap = new();
     private static Timer? _throttleTimer;

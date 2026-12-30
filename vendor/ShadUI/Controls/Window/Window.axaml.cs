@@ -632,6 +632,6 @@ public class Window : Avalonia.Controls.Window
 
     static Window()
     {
-        if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows)) OnScreenKeyboard.Integrate();
+        if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows)) WindowsOnScreenKeyboard.Integrate();
     }
 }
