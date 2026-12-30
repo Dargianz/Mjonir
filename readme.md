@@ -1,3 +1,26 @@
+# Mjonir
+
+Mjonir is Dargianz's fork of [Avalonia](https://github.com/AvaloniaUI/Avalonia), a cross-platform UI framework for .NET.
+
+## Install from NuGet
+
+The first prerelease is `12.3.999-cibuild0100002-alpha`. To add it to a .NET project, run the following from the project directory.
+
+```sh
+dotnet add package Mjonir --version 12.3.999-cibuild0100002-alpha
+```
+
+NuGet restores `Mjonir.Remote.Protocol` as a dependency of `Mjonir`.
+
+- [Mjonir on NuGet](https://www.nuget.org/packages/Mjonir)
+- [Mjonir.Remote.Protocol on NuGet](https://www.nuget.org/packages/Mjonir.Remote.Protocol)
+
+## Publish a prerelease
+
+Run [Publish Mjonir to NuGet.org](https://github.com/Dargianz/Mjonir/actions/workflows/publish-nuget.yml) from the `stable` branch. Leave **Publish the built packages to NuGet.org** unchecked to build and download the `mjonir-nuget` artifact. Enable it to publish both packages using NuGet Trusted Publishing through the GitHub Actions `nuget` environment.
+
+## Upstream Avalonia documentation
+
 [![Star_Banner@3x](https://github.com/user-attachments/assets/d55eb468-fa5c-499f-858e-54618beb6f92)](https://github.com/sponsors/AvaloniaUI)
 [![Hero](https://github.com/user-attachments/assets/404db53f-f515-4a3a-bb18-f145dc34cedb)](https://avaloniaui.net?utm_source=github&utm_medium=referral&utm_content=readme_link)
 
