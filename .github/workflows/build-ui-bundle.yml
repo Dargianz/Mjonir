@@ -7,12 +7,16 @@ on:
         description: Exact version for the entire bundle
         type: string
         required: true
-      publish:
-        description: Publish the verified bundle to NuGet.org
-        type: boolean
-        default: false
       include_macos:
         description: Build and include the macOS desktop native library
+        type: boolean
+        default: false
+  workflow_call:
+    inputs:
+      version:
+        type: string
+        required: true
+      include_macos:
         type: boolean
         default: false
 
@@ -109,40 +113,3 @@ jobs:
           name: mjonir-ui-bundle
           path: artifacts/bundle/*.nupkg
           if-no-files-found: error
-
-
-  publish:
-    if: ${{ !cancelled() && needs.bundle.result == 'success' && inputs.publish && github.repository == 'Dargianz/Mjonir' && github.ref == 'refs/heads/stable' }}
-    needs: bundle
-    runs-on: ubuntu-24.04
-    environment: nuget
-    permissions:
-      id-token: write
-    steps:
-      - uses: actions/download-artifact@v8
-        with:
-          name: mjonir-ui-bundle
-          path: packages
-      - uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: 10.0.x
-      - name: Sign in to NuGet.org
-        id: nuget
-        uses: NuGet/login@v1
-        with:
-          user: ${{ vars.NUGET_TRUSTED_PUBLISHER }}
-      - name: Publish the bundle
-        shell: bash
-        env:
-          NUGET_API_KEY: ${{ steps.nuget.outputs.NUGET_API_KEY }}
-        run: |
-          set -euo pipefail
-          shopt -s nullglob
-          packages=(packages/Mjonir.*.nupkg)
-          test "${#packages[@]}" -gt 0
-          # Publish the installation entry point only after its dependencies.
-          for package in "${packages[@]}"; do
-            [[ "$package" == packages/Mjonir.UI.*.nupkg ]] && continue
-            dotnet nuget push "$package" --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY" --skip-duplicate
-          done
-          dotnet nuget push "packages/Mjonir.UI.$BUNDLE_VERSION.nupkg" --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY" --skip-duplicate

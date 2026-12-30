@@ -73,7 +73,7 @@ SkipBuildingSamples=True SkipBuildingTests=True ForcePackAvaloniaNative=True \
 ./scripts/PackMjonirBundle.sh "$version" artifacts/bundle
 ```
 
-This local feed omits the macOS native binary and mobile backends. Use the complete CI artifact for those platforms. Restore and run a consumer from the staged feed before publishing. For public release, set the repository variable `NUGET_TRUSTED_PUBLISHER` to the NuGet.org account name and configure trusted publishing for the new package IDs with `build-ui-bundle.yml` and the `nuget` environment. Run the workflow from `stable` with publishing enabled only after validating the artifact.
+This local feed omits the macOS native binary and mobile backends. Use the complete CI artifact for those platforms. Restore and run a consumer from the staged feed before publishing. For public release, run **Publish Mjonir to NuGet.org** from `stable` with `bundle_version` and publishing enabled. The trusted publishing policy uses `publish-nuget.yml` and the `nuget` environment. To use a different NuGet account, set `NUGET_TRUSTED_PUBLISHER` to its username and configure its trusted publishing policy.
 
 ## One WASM file by default
 
