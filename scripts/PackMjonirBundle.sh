@@ -13,7 +13,10 @@ staging_directory=$(realpath -m -- "$2")
 framework_packages=${MjonirFrameworkPackages:-artifacts/nuget}
 stage_options=()
 if [[ -n ${MjonirMacNativePackage:-} ]]; then
-    stage_options+=(--mac-native "$MjonirMacNativePackage" --require-all-platforms)
+    stage_options+=(--mac-native "$MjonirMacNativePackage")
+fi
+if [[ ${MjonirRequireAllPackages:-} == 'true' || -n ${MjonirMacNativePackage:-} ]]; then
+    stage_options+=(--require-all-platforms)
 fi
 
 python3 scripts/PrepareMjonirBundle.py "$framework_packages" "$staging_directory" --version "$bundle_version" "${stage_options[@]}"

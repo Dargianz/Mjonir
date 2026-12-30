@@ -82,7 +82,8 @@ def main():
     parser.add_argument("source", type=Path, help="Directory of merged upstream build packages")
     parser.add_argument("destination", type=Path, help="Empty directory for the Mjonir feed")
     parser.add_argument("--mac-native", type=Path, help="Use this macOS-built Avalonia.Native package")
-    parser.add_argument("--require-all-platforms", action="store_true")
+    parser.add_argument("--require-all-platforms", action="store_true",
+                        help="Require the desktop and mobile packages even without the macOS dylib")
     parser.add_argument("--version", required=True)
     args = parser.parse_args()
     packages = {path: read_package(path) for path in sorted(args.source.glob("*.nupkg"))}
@@ -90,6 +91,9 @@ def main():
         native_info = read_package(args.mac_native)
         if native_info[0] != "Avalonia.Native":
             parser.error("--mac-native must contain the Avalonia.Native package")
+        with ZipFile(args.mac_native) as package:
+            if "runtimes/osx/native/libAvaloniaNative.dylib" not in package.namelist():
+                parser.error("The macOS package is missing libAvaloniaNative.dylib")
         packages = {path: info for path, info in packages.items() if info[0] != "Avalonia.Native"}
         packages[args.mac_native] = native_info
     replacements = {info[0]: mjonir_id(info[0]) for info in packages.values()}
@@ -101,11 +105,6 @@ def main():
                 "Avalonia.Fonts.Inter", "Avalonia.Themes.Simple"}
     if args.require_all_platforms:
         required.update({"Avalonia.Desktop", "Avalonia.Native", "Avalonia.Android", "Avalonia.iOS"})
-        if not args.mac_native:
-            parser.error("Cross-platform builds require --mac-native")
-        with ZipFile(args.mac_native) as package:
-            if "runtimes/osx/native/libAvaloniaNative.dylib" not in package.namelist():
-                parser.error("The macOS package is missing libAvaloniaNative.dylib")
     missing = required - replacements.keys()
     if missing:
         parser.error("Missing bundle inputs: " + ", ".join(sorted(missing)))

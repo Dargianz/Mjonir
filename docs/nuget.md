@@ -59,7 +59,7 @@ Each time local changes are made to Avalonia, running this command again will re
 
 `Mjonir.UI` is a package for application entry projects that selects the appropriate backend for .NET 10 desktop, browser, Android, or iOS. It also brings in Inter fonts and `Mjonir.ShadUI`. Shared UI libraries can reference `Mjonir.ShadUI` directly. The assembly names and namespaces remain `Avalonia.*` and `ShadUI`.
 
-Build the **Build Mjonir UI bundle** workflow for a complete feed artifact. The Windows build supplies the managed framework and mobile packages. The macOS build supplies the native desktop library. Package dependencies from the framework build are rewritten to use matching Mjonir package IDs before ShadUI is built.
+Run the **Build Mjonir UI bundle** workflow for browser, Windows/Linux desktop, Android, and iOS packages. Enable `include_macos` to add the macOS desktop native library. Package dependencies are rewritten to use matching Mjonir package IDs before ShadUI is built.
 
 ### Local browser and Linux desktop validation
 

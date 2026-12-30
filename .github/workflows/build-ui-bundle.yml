@@ -11,6 +11,10 @@ on:
         description: Publish the verified bundle to NuGet.org
         type: boolean
         default: false
+      include_macos:
+        description: Build and include the macOS desktop native library
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -44,6 +48,7 @@ jobs:
           if-no-files-found: error
 
   mac-native:
+    if: inputs.include_macos
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v7
@@ -65,7 +70,10 @@ jobs:
 
   bundle:
     needs: [framework, mac-native]
+    if: ${{ !cancelled() && needs.framework.result == 'success' && (needs.mac-native.result == 'success' || (!inputs.include_macos && needs.mac-native.result == 'skipped')) }}
     runs-on: ubuntu-24.04
+    env:
+      MjonirRequireAllPackages: 'true'
     steps:
       - uses: actions/checkout@v7
         with:
@@ -81,15 +89,21 @@ jobs:
           name: framework-packages
           path: artifacts/nuget
       - uses: actions/download-artifact@v8
+        if: inputs.include_macos
         with:
           name: mac-native-package
           path: artifacts/mac-native
       - shell: bash
+        env:
+          INCLUDE_MACOS: ${{ inputs.include_macos }}
         run: |
-          packages=(artifacts/mac-native/Avalonia.Native.*.nupkg)
-          test "${#packages[@]}" -eq 1
-          test -f "${packages[0]}"
-          MjonirMacNativePackage="${packages[0]}" scripts/PackMjonirBundle.sh "$BUNDLE_VERSION" artifacts/bundle
+          if [[ "$INCLUDE_MACOS" == 'true' ]]; then
+            packages=(artifacts/mac-native/Avalonia.Native.*.nupkg)
+            test "${#packages[@]}" -eq 1
+            test -f "${packages[0]}"
+            export MjonirMacNativePackage="${packages[0]}"
+          fi
+          scripts/PackMjonirBundle.sh "$BUNDLE_VERSION" artifacts/bundle
       - uses: actions/upload-artifact@v7
         with:
           name: mjonir-ui-bundle
@@ -98,7 +112,7 @@ jobs:
 
 
   publish:
-    if: inputs.publish && github.repository == 'Dargianz/Mjonir' && github.ref == 'refs/heads/stable'
+    if: ${{ !cancelled() && needs.bundle.result == 'success' && inputs.publish && github.repository == 'Dargianz/Mjonir' && github.ref == 'refs/heads/stable' }}
     needs: bundle
     runs-on: ubuntu-24.04
     environment: nuget
