@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <PackageId>Mjonir.UI</PackageId>
+    <PackageVersion>$(MjonirVersion)</PackageVersion>
+    <NuspecFile>Mjonir.UI.nuspec</NuspecFile>
+    <NuspecProperties>version=$(MjonirVersion)</NuspecProperties>
+    <NoBuild>true</NoBuild>
+  </PropertyGroup>
+</Project>

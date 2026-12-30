@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Mjonir.UI</id>
+    <version>$version$</version>
+    <authors>Dargianz</authors>
+    <description>Mjonir platform packages, Inter fonts, and ShadUI controls in one reference.</description>
+    <projectUrl>https://github.com/Dargianz/Mjonir</projectUrl>
+    <license type="expression">MIT</license>
+    <readme>README.md</readme>
+    <dependencies>
+      <group targetFramework="net10.0">
+        <dependency id="Mjonir.Desktop" version="[$version$]" />
+        <dependency id="Mjonir.Fonts.Inter" version="[$version$]" />
+        <dependency id="Mjonir.ShadUI" version="[$version$]" />
+      </group>
+      <group targetFramework="net10.0-browser1.0">
+        <dependency id="Mjonir.Browser" version="[$version$]" />
+        <dependency id="Mjonir.Fonts.Inter" version="[$version$]" />
+        <dependency id="Mjonir.ShadUI" version="[$version$]" />
+      </group>
+      <group targetFramework="net10.0-android36.0">
+        <dependency id="Mjonir.Android" version="[$version$]" />
+        <dependency id="Mjonir.Fonts.Inter" version="[$version$]" />
+        <dependency id="Mjonir.ShadUI" version="[$version$]" />
+      </group>
+      <group targetFramework="net10.0-ios26.0">
+        <dependency id="Mjonir.iOS" version="[$version$]" />
+        <dependency id="Mjonir.Fonts.Inter" version="[$version$]" />
+        <dependency id="Mjonir.ShadUI" version="[$version$]" />
+      </group>
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="_._" target="lib/net10.0" />
+    <file src="_._" target="lib/net10.0-browser1.0" />
+    <file src="_._" target="lib/net10.0-android36.0" />
+    <file src="_._" target="lib/net10.0-ios26.0" />
+    <file src="README.md" target="" />
+  </files>
+</package>

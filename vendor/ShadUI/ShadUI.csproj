@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>ShadUI</AssemblyName>
+    <RootNamespace>ShadUI</RootNamespace>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PackageId>Mjonir.ShadUI</PackageId>
+    <PackageVersion>$(MjonirVersion)</PackageVersion>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageProjectUrl>https://github.com/Dargianz/Mjonir</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Dargianz/Mjonir</RepositoryUrl>
+    <Description>ShadUI controls and themes built for Mjonir.</Description>
+    <Authors>Accountech Business Management Services;Dargianz</Authors>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Mjonir" Version="[$(MjonirVersion)]" />
+    <PackageReference Include="Mjonir.Controls.ColorPicker" Version="[$(MjonirVersion)]" />
+    <PackageReference Include="Mjonir.Controls.DataGrid" Version="[$(MjonirVersion)]" />
+    <PackageReference Include="Mjonir.Themes.Simple" Version="[$(MjonirVersion)]" />
+    <None Update="LICENSE;README.md;icon.png" Pack="true" PackagePath="" />
+  </ItemGroup>
+</Project>

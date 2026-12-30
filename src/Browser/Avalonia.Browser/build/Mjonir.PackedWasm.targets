@@ -1,0 +1,28 @@
+<Project>
+  <PropertyGroup>
+    <MjonirPythonCommand Condition="'$(MjonirPythonCommand)' == '' and $([MSBuild]::IsOSPlatform('Windows'))">python</MjonirPythonCommand>
+    <MjonirPythonCommand Condition="'$(MjonirPythonCommand)' == ''">python3</MjonirPythonCommand>
+    <_MjonirWasmPacker>$(MSBuildThisFileDirectory)../packing/pack-browser-wasm.py</_MjonirWasmPacker>
+  </PropertyGroup>
+
+  <!-- SDK flags may be assigned after NuGet's targets are imported. Evaluate them at publish time. -->
+  <Target Name="_ConfigureMjonirBrowserPacking"
+          BeforeTargets="ResolvePublishCompressedStaticWebAssetsConfiguration"
+          Condition="'$(DesignTimeBuild)' != 'true'">
+    <PropertyGroup>
+      <MjonirPackBrowserWasm Condition="'$(MjonirPackBrowserWasm)' == '' and '$(Configuration)' == 'Release' and '$(TargetPlatformIdentifier)' == 'browser' and '$(UsingMicrosoftNETSdkWebAssembly)' == 'true'">true</MjonirPackBrowserWasm>
+      <!-- The final bundle is compressed by Mjonir. Skip compressing its individual WASM inputs. -->
+      <CompressionExcludePatterns Condition="'$(MjonirPackBrowserWasm)' == 'true' and '$(WasmEnableThreads)' != 'true'">$(CompressionExcludePatterns);**/*.wasm;**/*.dll</CompressionExcludePatterns>
+    </PropertyGroup>
+  </Target>
+
+  <Target Name="PackMjonirBrowserWasm" AfterTargets="Publish"
+          DependsOnTargets="_ConfigureMjonirBrowserPacking"
+          Condition="'$(DesignTimeBuild)' != 'true' and '$(MjonirPackBrowserWasm)' != 'false'">
+    <Error Condition="'$(MjonirPackBrowserWasm)' == 'true' and '$(WasmEnableThreads)' == 'true'"
+           Text="Mjonir single-WASM publishing does not support threaded workers. Set MjonirPackBrowserWasm=false for this app." />
+    <Exec Condition="'$(MjonirPackBrowserWasm)' == 'true'"
+          Command="&quot;$(MjonirPythonCommand)&quot; &quot;$(_MjonirWasmPacker)&quot; &quot;$(PublishDir)/wwwroot&quot;"
+          WorkingDirectory="$(MSBuildProjectDirectory)" />
+  </Target>
+</Project>

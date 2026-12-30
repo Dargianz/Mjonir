@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFrameworks>$(AvsCurrentTargetFramework);$(AvsCurrentBrowserTargetFramework);$(AvsNextBrowserTargetFramework)</TargetFrameworks>
     <Nullable>enable</Nullable>
@@ -71,6 +71,8 @@
       <Pack>true</Pack>
       <PackagePath>build/;buildTransitive/</PackagePath>
     </Content>
+    <Content Include="build/Mjonir.PackedWasm.targets" Pack="true" PackagePath="build/;buildTransitive/" />
+    <Content Include="packing/pack-browser-wasm.py;packing/packed-boot.mjs" Pack="true" PackagePath="packing/" />
     <Content Include="native\**\*.*">
       <Pack>true</Pack>
       <PackagePath>native/</PackagePath>
@@ -79,7 +81,7 @@
 
   <Target Name="BunInstall" Inputs="$(WebAppDir)/package.json" Outputs="$(WebAppDir)/node_modules/.install-stamp">
     <!-- We use bun packages as .NET tool, to avoid preinstalled node.js dependency -->
-    <Exec Command="dnx Bun.Unofficial.Tool --yes -- install" WorkingDirectory="$(WebAppDir)" />
+    <Exec Command="dotnet dnx Bun.Unofficial.Tool --yes -- install" WorkingDirectory="$(WebAppDir)" />
     <!-- Write the stamp file, so incremental builds work -->
     <Touch Files="$(WebAppDir)/node_modules/.install-stamp" AlwaysCreate="true" />
   </Target>
@@ -95,7 +97,7 @@
           BeforeTargets="DispatchToInnerBuilds;BeforeBuild"
           Inputs="@(AvaloniaWebAppSource)"
           Outputs="$(WebAppOutputDir)/avalonia.js;$(WebAppOutputDir)/storage.js;$(WebAppOutputDir)/avalonia-sw.js">
-    <Exec Command="dnx Bun.Unofficial.Tool build.js" WorkingDirectory="$(WebAppDir)" />
+    <Exec Command="dotnet dnx Bun.Unofficial.Tool --yes -- build.js" WorkingDirectory="$(WebAppDir)" />
   </Target>
 
   <!--

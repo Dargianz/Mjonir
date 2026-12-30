@@ -141,4 +141,5 @@
     </ItemGroup>
   </Target>
 
+  <Import Project="Mjonir.PackedWasm.targets" />
 </Project>

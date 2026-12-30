@@ -1,0 +1,134 @@
+name: Build Mjonir UI bundle
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact version for the entire bundle
+        type: string
+        required: true
+      publish:
+        description: Publish the verified bundle to NuGet.org
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  BUNDLE_VERSION: ${{ inputs.version }}
+
+jobs:
+  framework:
+    runs-on: windows-2025
+    env:
+      SkipBuildingSamples: 'True'
+      SkipBuildingTests: 'True'
+      ForcePackAvaloniaNative: 'True'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+          dotnet-version: 10.0.x
+      - run: dotnet workload install android ios tvos maccatalyst macos wasm-tools
+      - shell: pwsh
+        run: ./build.cmd --target CreateNugetPackages --configuration Release --force-nuget-version $env:BUNDLE_VERSION
+      - uses: actions/upload-artifact@v7
+        with:
+          name: framework-packages
+          path: artifacts/nuget/*.nupkg
+          if-no-files-found: error
+
+  mac-native:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - shell: bash
+        run: >-
+          dotnet pack src/Avalonia.Native/Avalonia.Native.csproj -c Release
+          -p:PackageVersion="$BUNDLE_VERSION" -o artifacts/mac-native
+      - uses: actions/upload-artifact@v7
+        with:
+          name: mac-native-package
+          path: artifacts/mac-native/Avalonia.Native.*.nupkg
+          if-no-files-found: error
+
+  bundle:
+    needs: [framework, mac-native]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+          dotnet-version: 10.0.x
+      - name: Test packed WASM transport
+        run: node --test tests/BrowserPacking/packed-wasm.test.mjs
+      - uses: actions/download-artifact@v8
+        with:
+          name: framework-packages
+          path: artifacts/nuget
+      - uses: actions/download-artifact@v8
+        with:
+          name: mac-native-package
+          path: artifacts/mac-native
+      - shell: bash
+        run: |
+          packages=(artifacts/mac-native/Avalonia.Native.*.nupkg)
+          test "${#packages[@]}" -eq 1
+          test -f "${packages[0]}"
+          MjonirMacNativePackage="${packages[0]}" scripts/PackMjonirBundle.sh "$BUNDLE_VERSION" artifacts/bundle
+      - uses: actions/upload-artifact@v7
+        with:
+          name: mjonir-ui-bundle
+          path: artifacts/bundle/*.nupkg
+          if-no-files-found: error
+
+
+  publish:
+    if: inputs.publish && github.repository == 'Dargianz/Mjonir' && github.ref == 'refs/heads/stable'
+    needs: bundle
+    runs-on: ubuntu-24.04
+    environment: nuget
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: mjonir-ui-bundle
+          path: packages
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Sign in to NuGet.org
+        id: nuget
+        uses: NuGet/login@v1
+        with:
+          user: ${{ vars.NUGET_TRUSTED_PUBLISHER }}
+      - name: Publish the bundle
+        shell: bash
+        env:
+          NUGET_API_KEY: ${{ steps.nuget.outputs.NUGET_API_KEY }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          packages=(packages/Mjonir.*.nupkg)
+          test "${#packages[@]}" -gt 0
+          # Publish the installation entry point only after its dependencies.
+          for package in "${packages[@]}"; do
+            [[ "$package" == packages/Mjonir.UI.*.nupkg ]] && continue
+            dotnet nuget push "$package" --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY" --skip-duplicate
+          done
+          dotnet nuget push "packages/Mjonir.UI.$BUNDLE_VERSION.nupkg" --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY" --skip-duplicate
