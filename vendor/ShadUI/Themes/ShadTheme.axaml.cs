@@ -15,5 +15,6 @@ public class ShadTheme : Styles
     public ShadTheme()
     {
         AvaloniaXamlLoader.Load(this);
+        AndroidOnScreenKeyboard.Initialize();
     }
 }

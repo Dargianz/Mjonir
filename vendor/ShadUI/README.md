@@ -6,7 +6,9 @@ Source imported from [accntech/shad-ui at badba276](https://github.com/accntech/
 
 ## On-screen keyboard
 
-Place `OnScreenKeyboard` in a docked row and set `Target` to the active Avalonia `TextBox`. Update the target when the user switches fields. The same keyboard can serve a single-line field, a masked field, or a multiline `TextBox` with `AcceptsReturn="True"`.
+With `ShadTheme`, touching an editable `TextBox` in an Android browser opens the keyboard automatically. It follows the field being edited, keeps the Android input method closed while active, and supports masked fields and multiline fields. Set `AndroidOnScreenKeyboard.IsEnabled="False"` on a field to use its usual input behavior instead.
+
+For manual hosting, place `OnScreenKeyboard` in a docked row and set `Target` to the active Avalonia `TextBox`. Disable automatic hosting on fields served by the manual keyboard.
 
 ```xml
 <shad:OnScreenKeyboard xmlns:shad="using:ShadUI"
@@ -16,4 +18,4 @@ Place `OnScreenKeyboard` in a docked row and set `Target` to the active Avalonia
 
 Letters and symbols use the same key positions. Hold a key for its alternatives, hold Backspace to repeat, or double-tap Shift for Caps Lock. Set `NextTarget` if the single-line action should advance to another field. Otherwise Done hides the keyboard and raises `DoneRequested`. Set `IsVisible` to show it again.
 
-The host application decides when to show the dock and when to use the Android system keyboard. The control edits the assigned field directly.
+The control edits the assigned field directly.
