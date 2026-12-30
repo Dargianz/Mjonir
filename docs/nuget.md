@@ -77,7 +77,7 @@ This local feed omits the macOS native binary and mobile backends. Use the compl
 
 ## One WASM file by default
 
-`Mjonir.Browser` packs standalone browser apps that use `Microsoft.NET.Sdk.WebAssembly` by default on Release publish. It embeds the managed boot assemblies in the native WASM file, starts the first download early, and shares that download with the runtime. Debug builds use the standard loader. Install Python 3.9 or newer on the publish machine. Use `-p:MjonirPythonCommand=...` to select the executable.
+`Mjonir.Browser` packs standalone browser apps that use `Microsoft.NET.Sdk.WebAssembly` by default on Release publish. It embeds the managed boot assemblies in the native WASM file and starts the first download early. The loader extracts the original native module for compilation and supplies the managed assemblies from the same download. Debug builds use the standard loader. Install Python 3.9 or newer on the publish machine. Use `-p:MjonirPythonCommand=...` to select the executable.
 
 ```sh
 dotnet publish -c Release -o artifacts/web
@@ -85,6 +85,6 @@ dotnet publish -c Release -o artifacts/web
 
 Deploy the published `wwwroot` together. Use a clean directory when switching between packed and unpacked output. Expect one `_framework/mjonir-boot.*.wasm` file, plus a gzip HTTP encoding and separate JavaScript and assets. Serve WASM as `application/wasm`. Revalidate the app HTML and the SDK's `dotnet*.js` launcher on deploy. The packed WASM filename can use immutable caching. For incremental updates, support byte ranges on the uncompressed file and negotiate gzip or Brotli for full requests.
 
-The loader keeps the last verified release per app in Cache Storage. It verifies cached bytes before use and tries at most one small range for an update. When storage or range support is unavailable it uses the normal integrity-checked download. Application settings such as globalization, fonts, and when to start authentication remain application choices.
+The loader keeps the last verified release per app in Cache Storage. On repeat visits it can start reading that cache while the .NET modules load. It verifies cached bytes before use and shares the same verified bytes with the managed assembly loader. For small updates it tries at most one range request. When storage or range support is unavailable it uses the normal integrity-checked download. Application settings such as globalization, fonts, and when to start authentication remain application choices.
 
 Use `-p:MjonirPackBrowserWasm=false` for standalone apps that ship extra WASM, deferred assemblies, satellite assemblies, or threaded workers. This setting also restores standard unpacked Release output for custom boot scenarios. The default currently applies to standalone .NET browser apps, with no automatic Blazor publishing changes.

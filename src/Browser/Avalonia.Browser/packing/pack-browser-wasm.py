@@ -3,6 +3,7 @@ import argparse
 import base64
 import gzip
 import hashlib
+from html import escape
 import json
 from pathlib import Path
 import re
@@ -107,26 +108,34 @@ def without_compressed_variants(path):
         path.with_name(path.name + extension).unlink(missing_ok=True)
 
 
-def inject_early_request(html, config, webroot):
+def inject_early_request(html, config, webroot, transport_name, transport_integrity, launcher_preloads):
     url = json.dumps("./_framework/" + config["file"])
     sri = json.dumps(config["integrity"])
+    transport_url = "./_framework/" + transport_name
     early = f"""<script>
 (() => {{
     const url = new URL({url}, document.baseURI);
+    document.documentElement.dataset.mjonirBootUrl = url.href;
     try {{
-        if (localStorage.getItem('mjonir-boot-v1:' + new URL('.', url).href)) return;
+        if (localStorage.getItem('mjonir-boot-v1:' + new URL('.', url).href)) {{
+            import(new URL({json.dumps(transport_url)}, document.baseURI).href)
+                .then(transport => transport.primeWarmBundle(url.href, {sri})).catch(() => {{}});
+            return;
+        }}
         const request = fetch(url, {{ integrity: {sri}, credentials: 'same-origin' }});
         request.catch(() => {{}});
         (globalThis.__mjonirBootRequests ??= new Map()).set(url.href, request);
     }} catch {{}}
 }})();
-</script>"""
+</script>
+<link rel="modulepreload" href="{transport_url}" integrity="{transport_integrity}">"""
+    for href, sri in launcher_preloads:
+        early += f'\n<link rel="modulepreload" href="{escape(href, quote=True)}" integrity="{sri}">'
     modules = list((webroot / "_content/Avalonia.Browser").glob("avalonia.*.js"))
     if len(modules) == 1 and re.fullmatch(r"avalonia\.[a-z0-9]+\.js", modules[0].name):
         module = modules[0]
         href = module.relative_to(webroot).as_posix()
         early += f'\n<link rel="modulepreload" href="./{href}" integrity="{integrity(module.read_bytes())}">'
-    html = re.sub(re.escape(EARLY_START) + r".*?" + re.escape(EARLY_END), "", html, flags=re.DOTALL)
     return re.sub(r"<head(?:\s[^>]*)?>",
                   lambda match: match[0] + EARLY_START + "\n" + early + "\n" + EARLY_END,
                   html, count=1, flags=re.IGNORECASE)
@@ -136,6 +145,7 @@ def pack(webroot):
     framework = webroot / "_framework"
     entry_path = webroot / "index.html"
     html = entry_path.read_text(encoding="utf-8")
+    html = re.sub(re.escape(EARLY_START) + r".*?" + re.escape(EARLY_END), "", html, flags=re.DOTALL)
     loaders = runtime_loaders(framework)
     referenced_loaders = [item for item in loaders if item[0].name in html]
     loaders = referenced_loaders or loaders
@@ -195,6 +205,7 @@ def pack(webroot):
         # Some published pages use cache-busting queries, which do not match specifiers in an import map.
         html = html.replace("./_framework/dotnet.js?", f"./_framework/{loaders[0][0].name}?")
 
+    launcher_preloads = []
     for path, source, binding in loaders:
         original_integrity = integrity(path.read_bytes())
         source = source.split("\n" + PACK_MARKER, 1)[0]
@@ -214,10 +225,17 @@ __mjonirRegisterLoader(__mjonirPackedLoader);
         updated = (source + patch).encode("utf-8")
         path.write_bytes(updated)
         without_compressed_variants(path)
-        html = html.replace(original_integrity, integrity(updated))
-        html = html.replace(integrity(source.encode("utf-8")), integrity(updated))
+        updated_integrity = integrity(updated)
+        html = html.replace(original_integrity, updated_integrity)
+        html = html.replace(integrity(source.encode("utf-8")), updated_integrity)
+        # Match apps that give the SDK launcher a release query. Import maps use the bare URL.
+        href = "./_framework/" + path.name
+        query = re.search(re.escape(href) + r"(\?[a-zA-Z0-9_.=%&-]+)", html)
+        launcher_preloads.append((href + (query[1] if query else ""), updated_integrity))
 
-    entry_path.write_text(inject_early_request(html, config, webroot), encoding="utf-8")
+    entry_path.write_text(
+        inject_early_request(html, config, webroot, transport_name, integrity(transport), launcher_preloads),
+        encoding="utf-8")
     without_compressed_variants(entry_path)
     for name in obsolete:
         path = framework / name

@@ -37,7 +37,7 @@ export { builder as dotnet };`;
     return { root, framework, loader, app };
 }
 
-test('packs one WASM, wires the standard runtime loader, and preserves custom handling of other resources', async t => {
+test('packs one WASM, wires the standard runtime loader, and preserves custom handling of other resources', { timeout: 5000 }, async t => {
     const { root, framework, loader, app } = await fixture(t);
     await exec('python3', [packer, root]);
     const wasm = (await readdir(framework)).filter(name => name.endsWith('.wasm'));
@@ -45,15 +45,38 @@ test('packs one WASM, wires the standard runtime loader, and preserves custom ha
     assert.match(wasm[0], /^mjonir-boot\.[a-f0-9]+\.wasm$/);
 
     const html = await readFile(join(root, 'index.html'), 'utf8');
-    assert.ok(html.includes(hash(await readFile(loader))));
+    const launcherIntegrity = hash(await readFile(loader));
+    assert.ok(html.includes(`rel="modulepreload" href="./_framework/dotnet.js" integrity="${launcherIntegrity}"`));
+    assert.ok(html.includes(`"./_framework/dotnet.js":"${launcherIntegrity}"`));
     assert.ok(html.includes(wasm[0]));
+    const transport = (await readdir(framework)).find(name => name.startsWith('mjonir-transport.'));
+    assert.ok(html.includes(`rel="modulepreload" href="./_framework/${transport}" integrity="${hash(await readFile(join(framework, transport)))}"`));
 
     const response = await readFile(join(framework, wasm[0]));
     let requests = 0;
+    let clones = 0;
     const originalFetch = globalThis.fetch;
+    const previousCaches = globalThis.caches;
+    const saved = Promise.withResolvers();
+    globalThis.caches = {
+        async match() {},
+        async open() {
+            return {
+                async put(_key, cached) {
+                    saved.resolve(await cached.arrayBuffer());
+                }
+            };
+        }
+    };
+    t.after(() => { globalThis.caches = previousCaches; });
     globalThis.fetch = async () => {
         requests++;
-        return new Response(response, { headers: { 'Content-Type': 'application/wasm' } });
+        const downloaded = new Response(response, { headers: { 'Content-Type': 'application/wasm' } });
+        downloaded.clone = () => {
+            clones++;
+            return Response.prototype.clone.call(downloaded);
+        };
+        return downloaded;
     };
     t.after(() => { globalThis.fetch = originalFetch; });
     // Node uses the file extension to distinguish ES modules in a temporary folder.
@@ -66,9 +89,13 @@ test('packs one WASM, wires the standard runtime loader, and preserves custom ha
         dotnet.load('dotnetwasm'),
         dotnet.load('assembly', 'Probe.abc.wasm', '', hash(app), 'assembly')
     ]);
-    assert.ok(WebAssembly.validate(await native.arrayBuffer()));
+    const nativeBytes = await native.arrayBuffer();
+    assert.ok(WebAssembly.validate(nativeBytes));
+    assert.equal(nativeBytes.byteLength, 8);
     assert.equal(await managed.text(), app.toString());
     assert.equal(requests, 1);
+    assert.deepEqual(Buffer.from(await saved.promise), response);
+    assert.equal(clones, 0);
 });
 
 test('rejects unexpected binaries before changing the publish directory', async t => {
@@ -93,6 +120,65 @@ test('verifies an unchanged cached release without making a network request', as
         }
     };
     const result = await loadBundle(config, () => assert.fail('Unexpected network request'), storage);
+    assert.deepEqual(new Uint8Array(await result.arrayBuffer()), content);
+});
+
+test('shares an early verified cache read between the native module and managed assemblies', async t => {
+    const { root, framework, app } = await fixture(t);
+    await exec('python3', [packer, root]);
+    const files = await readdir(framework);
+    const wasm = files.find(name => name.endsWith('.wasm'));
+    const content = await readFile(join(framework, wasm));
+    const config = {
+        url: 'https://example.test/early/_framework/' + wasm,
+        integrity: hash(content),
+        blocks: [],
+        assemblies: ['Probe.abc.wasm']
+    };
+    const { createPackedBootLoader, primeWarmBundle } =
+        await import('../../src/Browser/Avalonia.Browser/packing/packed-boot.mjs');
+    const previousCaches = globalThis.caches;
+    t.after(() => { globalThis.caches = previousCaches; });
+    let reads = 0;
+    globalThis.caches = {
+        async match(url, options) {
+            assert.equal(url, 'https://example.test/early/_framework/mjonir-previous');
+            assert.equal(options.cacheName, 'mjonir-boot-v1:https://example.test/early/_framework/');
+            reads++;
+            return new Response(content, { headers: { 'X-Integrity': config.integrity } });
+        }
+    };
+    primeWarmBundle(config.url, config.integrity);
+    await Promise.resolve();
+    assert.equal(reads, 1);
+    const load = createPackedBootLoader(config, () => assert.fail('Unexpected network request'));
+    const [native, managed] = await Promise.all([
+        load('dotnetwasm'),
+        load('assembly', 'Probe.abc.wasm', '', hash(app), 'assembly')
+    ]);
+    assert.ok(WebAssembly.validate(await native.arrayBuffer()));
+    assert.equal(await managed.text(), app.toString());
+    assert.equal(reads, 1);
+});
+
+test('falls back to an integrity-checked fetch for a corrupt same-version cache', async () => {
+    const { loadBundle } = await import('../../src/Browser/Avalonia.Browser/packing/packed-boot.mjs');
+    const content = Uint8Array.of(1, 2, 3);
+    const config = { url: 'https://example.test/corrupt/_framework/boot.wasm', integrity: hash(content), blocks: [] };
+    const storage = {
+        async open() {
+            return {
+                async match() {
+                    return new Response(Uint8Array.of(1, 2, 4), { headers: { 'X-Integrity': config.integrity } });
+                },
+                async put() {}
+            };
+        }
+    };
+    const result = await loadBundle(config, async (_url, options) => {
+        assert.equal(options.integrity, config.integrity);
+        return new Response(content, { headers: { 'Content-Type': 'application/wasm' } });
+    }, storage);
     assert.deepEqual(new Uint8Array(await result.arrayBuffer()), content);
 });
 

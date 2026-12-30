@@ -1,6 +1,7 @@
 // Browser transport layer. The normal .NET boot manifest remains authoritative.
 const sectionName = 'mjonir.boot.v1';
 const maxBytes = 128 * 1024 * 1024;
+const warmReads = new Map();
 
 function readLeb(bytes, cursor, end) {
     let value = 0;
@@ -22,6 +23,7 @@ function readPack(buffer) {
     const decode = new TextDecoder('utf-8', { fatal: true });
     const view = new DataView(buffer);
     for (let p = header.length; p < bytes.length;) {
+        const sectionStart = p;
         const id = bytes[p++];
         const [size, start] = readLeb(bytes, p, bytes.length);
         const end = start + size;
@@ -37,7 +39,9 @@ function readPack(buffer) {
         if (indexEnd > end) throw new Error('Truncated packed WASM index');
         const entries = JSON.parse(decode.decode(bytes.subarray(payload + 4, indexEnd)));
         const data = bytes.subarray(indexEnd, end);
-        return { entries, data };
+        if (end !== bytes.length) throw new Error('Mjonir boot section must be last');
+        // The compiler needs the original native module, without the appended assemblies.
+        return { entries, data, native: bytes.subarray(0, sectionStart) };
     }
     throw new Error('Missing Mjonir boot section');
 }
@@ -50,11 +54,6 @@ async function hasIntegrity(bytes, expected) {
 
 async function rebuild(config, previous, fetchResource) {
     const bytes = new Uint8Array(await previous.arrayBuffer());
-    if (previous.headers.get('X-Integrity') === config.integrity) {
-        if (!await hasIntegrity(bytes, config.integrity)) return;
-        console.info('[Mjonir] WASM cached bytes=0 ' + config.url);
-        return new Response(bytes, { headers: { 'Content-Type': 'application/wasm' } });
-    }
     const offsets = new Map();
     let cursor = 0;
     for (const [length, hash] of JSON.parse(previous.headers.get('X-Blocks'))) {
@@ -101,32 +100,89 @@ async function rebuild(config, previous, fetchResource) {
     return new Response(result, { headers: { 'Content-Type': 'application/wasm' } });
 }
 
-// Retain just the last verified release. Storage can be unavailable or evicted.
-export async function loadBundle(config, fetchResource, storage, initialRequest) {
-    const root = new URL('.', config.url).href;
-    const key = new URL('mjonir-previous', root).href;
-    let cache, cached, response;
+function cacheLocation(url) {
+    const root = new URL('.', url).href;
+    return { name: 'mjonir-boot-v1:' + root, key: new URL('mjonir-previous', root).href };
+}
+
+function getCacheStorage() {
     try {
-        if (config.blocks && globalThis.crypto?.subtle) {
-            cache = await (storage ?? globalThis.caches)?.open('mjonir-boot-v1:' + root);
-            if (!initialRequest) cached = await cache?.match(key);
-            if (cached) response = await rebuild(config, cached, fetchResource);
+        return globalThis.caches;
+    } catch {
+        return undefined;
+    }
+}
+
+async function readCache(config, storage) {
+    const { name, key } = cacheLocation(config.url);
+    let cache, cached;
+    try {
+        if (storage?.match) cached = await storage.match(key, { cacheName: name });
+        else {
+            cache = await storage?.open(name);
+            cached = await cache?.match(key);
+        }
+        if (cached && cached.headers.get('X-Integrity') === config.integrity) {
+            const bytes = await cached.arrayBuffer();
+            if (await hasIntegrity(new Uint8Array(bytes), config.integrity)) return { cache, bytes };
+            cached = undefined;
         }
     } catch {
-        // Corrupt cache, unavailable storage or unsupported ranges: use the SRI fetch.
+        cached = undefined;
     }
-    if (response && cached.headers.get('X-Integrity') === config.integrity) return response;
+    return { cache, cached };
+}
+
+// Begin the cache read while the browser loads the .NET modules.
+export function primeWarmBundle(url, integrity) {
+    if (!globalThis.crypto?.subtle) return;
+    const key = url + ' ' + integrity;
+    if (!warmReads.has(key)) warmReads.set(key, readCache({ url, integrity }, getCacheStorage()));
+}
+
+// Retain just the last verified release. Storage can be unavailable or evicted.
+async function loadBundleResult(config, fetchResource, storage, initialRequest, earlyRead) {
+    const cacheStorage = config.blocks && globalThis.crypto?.subtle ? storage ?? getCacheStorage() : undefined;
+    const { cache, cached, bytes } = cacheStorage && !initialRequest
+        ? await (earlyRead ?? readCache(config, cacheStorage))
+        : {};
+    if (bytes) {
+        console.info('[Mjonir] WASM cached bytes=0 ' + config.url);
+        return { bytes };
+    }
+    let response;
+    if (cached) {
+        try {
+            response = await rebuild(config, cached, fetchResource);
+        } catch {
+            // Corrupt cache or an unsupported range can fall back to the SRI fetch.
+        }
+    }
     if (!response) console.info('[Mjonir] WASM full ' + config.url);
     response ??= await (initialRequest ?? fetchResource(config.url, {
         integrity: config.integrity, credentials: 'same-origin', cache: 'default'
     }));
-    if (cache && response.ok && response.headers.get('Content-Type') === 'application/wasm') {
-        const copy = response.clone();
+    function remember(bytes) {
+        const { name, key } = cacheLocation(config.url);
         const headers = { 'X-Blocks': JSON.stringify(config.blocks), 'X-Integrity': config.integrity };
-        cache.put(key, new Response(copy.body, { headers })).then(() => {
-            globalThis.localStorage?.setItem('mjonir-boot-v1:' + root, 'ready');
+        Promise.resolve().then(async () => {
+            const destination = cache ?? await cacheStorage.open(name);
+            await destination.put(key, new Response(bytes, { headers }));
+            globalThis.localStorage?.setItem(name, 'ready');
         }).catch(() => {});
     }
+    return {
+        response,
+        remember: cacheStorage && response.ok && response.headers.get('Content-Type') === 'application/wasm'
+            ? remember
+            : undefined
+    };
+}
+
+export async function loadBundle(config, fetchResource, storage, initialRequest) {
+    const { response, bytes, remember } = await loadBundleResult(config, fetchResource, storage, initialRequest);
+    if (bytes) return new Response(bytes, { headers: { 'Content-Type': 'application/wasm' } });
+    if (remember) response.clone().arrayBuffer().then(remember, () => {});
     return response;
 }
 
@@ -134,21 +190,30 @@ export function createPackedBootLoader(config, fetchResource = globalThis.fetch,
     const assemblyNames = new Set(config.assemblies);
     let download;
     function startDownload() {
-        return download ??= loadBundle(config, fetchResource, undefined, initialRequest).then(response => {
-            if (!response.ok) throw new Error(`Packed WASM download failed: ${response.status}`);
-            if (response.headers.get('Content-Type') !== 'application/wasm') {
-                throw new Error('Packed WASM must be served as application/wasm');
+        if (download) return download;
+        const key = config.url + ' ' + config.integrity;
+        const earlyRead = warmReads.get(key);
+        warmReads.delete(key);
+        return download = loadBundleResult(config, fetchResource, undefined, initialRequest, earlyRead).then(async ({ response, bytes, remember }) => {
+            if (!bytes) {
+                if (!response.ok) throw new Error(`Packed WASM download failed: ${response.status}`);
+                if (response.headers.get('Content-Type') !== 'application/wasm') {
+                    throw new Error('Packed WASM must be served as application/wasm');
+                }
             }
-            const pack = response.clone().arrayBuffer().then(readPack);
-            // The assembly-loader promises will surface the error if a clone fails.
-            pack.catch(() => {});
-            return { response, pack };
+            const buffer = bytes ?? await response.arrayBuffer();
+            const archive = readPack(buffer);
+            // Schedule the cache write from those same bytes instead of teeing another stream.
+            if (remember) setTimeout(() => remember(buffer), 0);
+            globalThis.dispatchEvent?.(new Event('mjonir-packed-ready'));
+            return archive;
         });
     }
     return (type, name, _uri, integrity, behavior) => {
-        if (type === 'dotnetwasm') return startDownload().then(result => result.response);
+        if (type === 'dotnetwasm') return startDownload().then(({ native }) =>
+            new Response(native, { headers: { 'Content-Type': 'application/wasm' } }));
         if (type !== 'assembly' || behavior !== 'assembly' || !assemblyNames.has(name)) return undefined;
-        return startDownload().then(result => result.pack).then(({ entries, data }) => {
+        return startDownload().then(({ entries, data }) => {
             const item = Object.hasOwn(entries, name) ? entries[name] : undefined;
             if (!Array.isArray(item) || item.length !== 3) {
                 throw new Error(`Missing packed boot resource: ${name}`);
