@@ -30,6 +30,13 @@ public static class ApiDiffHelper
     private static readonly Regex s_suppressionPathRegex =
         new("<(Left|Right)>(.*?)</(Left|Right)>", RegexOptions.Compiled);
 
+    static string GetUpstreamPackageId(string packageId) => packageId switch
+    {
+        "Mjonir" => "Avalonia",
+        "Mjonir.Remote.Protocol" => "Avalonia.Remote.Protocol",
+        _ => packageId
+    };
+
     public static void ValidatePackage(
         Tool apiCompatTool,
         PackageDiffInfo packageDiff,
@@ -41,7 +48,7 @@ public static class ApiDiffHelper
 
         Directory.CreateDirectory(suppressionFilesFolderPath);
 
-        var suppressionFilePath = suppressionFilesFolderPath / (packageDiff.PackageId + ".nupkg.xml");
+        var suppressionFilePath = suppressionFilesFolderPath / (GetUpstreamPackageId(packageDiff.PackageId) + ".nupkg.xml");
         var replaceDirectorySeparators = Path.DirectorySeparatorChar == '\\';
         var allErrors = new List<string>();
 
@@ -314,8 +321,9 @@ public static class ApiDiffHelper
                 currentFolderNames = ExtractDiffableAssembliesFromPackage(currentArchive, currentFolderPath);
             }
 
+            var upstreamPackageId = GetUpstreamPackageId(packageId);
             var packageExists = await downloadContext.FindPackageByIdResource.DoesPackageExistAsync(
-                packageId,
+                upstreamPackageId,
                 baselineVersion,
                 downloadContext.CacheContext,
                 NullLogger.Instance,
@@ -326,7 +334,7 @@ public static class ApiDiffHelper
                 // Download baseline package
                 memoryStream.Position = 0L;
                 memoryStream.SetLength(0L);
-                await DownloadBaselinePackageAsync(memoryStream, downloadContext, packageId, baselineVersion);
+                await DownloadBaselinePackageAsync(memoryStream, downloadContext, upstreamPackageId, baselineVersion);
                 memoryStream.Position = 0L;
 
                 // Extract baseline package

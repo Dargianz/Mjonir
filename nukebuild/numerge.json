@@ -2,9 +2,9 @@
   "Packages":
   [
     {
-      "Id": "Avalonia",
+      "Id": "Mjonir",
       "MergeAll": true,
-      "Exclude": ["Avalonia.Remote.Protocol"],
+      "Exclude": ["Mjonir.Remote.Protocol"],
       "IncomingIncludeAssetsOverride": "",
       "Merge": [
         {

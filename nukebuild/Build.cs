@@ -317,8 +317,8 @@ partial class Build : NukeBuild
                 new NumergeNukeLogger()))
                 throw new Exception("Package merge failed");
             RefAssemblyGenerator.GenerateRefAsmsInPackage(
-                Parameters.NugetRoot / $"Avalonia.{Parameters.Version}.nupkg",
-                Parameters.NugetRoot / $"Avalonia.{Parameters.Version}.snupkg");
+                Parameters.NugetRoot / $"Mjonir.{Parameters.Version}.nupkg",
+                Parameters.NugetRoot / $"Mjonir.{Parameters.Version}.snupkg");
         });
 
     Target EmbedSbom => _ => _

@@ -1,0 +1,74 @@
+name: Publish Mjonir to NuGet.org
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the built packages to NuGet.org
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  pack:
+    if: github.repository == 'Dargianz/Mjonir' && github.ref == 'refs/heads/stable'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+          dotnet-version: 10.0.x
+
+      - name: Build NuGet packages
+        run: ./build.sh --target CreateNugetPackages --configuration Release
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: mjonir-nuget
+          path: |
+            artifacts/nuget/Mjonir.*.nupkg
+          if-no-files-found: error
+
+  publish:
+    if: inputs.publish
+    needs: pack
+    runs-on: ubuntu-24.04
+    environment: nuget
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: mjonir-nuget
+          path: packages
+
+      - name: Sign in to NuGet.org
+        id: nuget
+        uses: NuGet/login@v1
+        with:
+          user: recruas
+
+      - name: Publish Mjonir packages
+        shell: bash
+        env:
+          NUGET_API_KEY: ${{ steps.nuget.outputs.NUGET_API_KEY }}
+        run: |
+          shopt -s nullglob
+          protocol=(packages/Mjonir.Remote.Protocol.*.nupkg)
+          main=(packages/Mjonir.[0-9]*.nupkg)
+          if (( ${#protocol[@]} != 1 || ${#main[@]} != 1 )); then
+            echo "::error::Expected one Mjonir and one Mjonir.Remote.Protocol package."
+            exit 1
+          fi
+
+          for package in "${protocol[0]}" "${main[0]}"; do
+            dotnet nuget push "$package" --source https://api.nuget.org/v3/index.json \
+              --api-key "$NUGET_API_KEY" --skip-duplicate
+          done

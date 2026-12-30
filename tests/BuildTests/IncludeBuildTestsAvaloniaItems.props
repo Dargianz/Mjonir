@@ -1,7 +1,7 @@
 <Project>
 
   <ItemGroup>
-    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Mjonir" />
     <PackageReference Include="Avalonia.Themes.Fluent" />
   </ItemGroup>
 

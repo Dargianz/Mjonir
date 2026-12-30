@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
       <TargetFrameworks>$(AvsCurrentTargetFramework);$(AvsLegacyTargetFrameworks)</TargetFrameworks>
-      <PackageId>Avalonia</PackageId>
+      <PackageId>Mjonir</PackageId>
   </PropertyGroup>
 
   <ItemGroup>
@@ -71,6 +71,11 @@
     </Content>
   </ItemGroup>
   <Import Project="..\..\build\SharedVersion.props" />
+  <PropertyGroup>
+    <PackageProjectUrl>https://github.com/Dargianz/Mjonir</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Dargianz/Mjonir</RepositoryUrl>
+    <PackageDescription>Mjonir is Dargianz's fork of Avalonia, a cross-platform UI framework for .NET.</PackageDescription>
+  </PropertyGroup>
   <Import Project="..\..\build\CoreLibraries.props" />
   <Import Project="..\..\build\SourceLink.props" Condition="'$(DisableSourceLink)' == ''" />
 
