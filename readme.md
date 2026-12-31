@@ -1,130 +1,51 @@
+![Mjonir · Cross-platform UI for .NET](docs/images/mjonir-banner.png)
+
 # Mjonir
 
-Mjonir is Dargianz's fork of [Avalonia](https://github.com/AvaloniaUI/Avalonia), a cross-platform UI framework for .NET.
+Mjonir is Dargianz’s open-source UI framework for .NET. Build desktop, browser, Android, and iOS apps with shared C# and XAML, ShadUI controls, and WebAssembly support. Mjonir powers the AvaShell frontend.
 
-## Install from NuGet
+## Get started
 
-The first prerelease is `12.3.999-cibuild0100002-alpha`. To add it to a .NET project, run the following from the project directory.
+Add the UI bundle to your .NET 10 application project.
 
 ```sh
-dotnet add package Mjonir --version 12.3.999-cibuild0100002-alpha
+dotnet add package Mjonir.UI --prerelease
 ```
 
-NuGet restores `Mjonir.Remote.Protocol` as a dependency of `Mjonir`.
+The bundle selects the platform backend and includes ShadUI and Inter fonts. It supports Windows and Linux desktop, browser, Android, and iOS. See the [packaging guide](docs/nuget.md#mjonir-ui-bundle) for the macOS native build option.
 
-- [Mjonir on NuGet](https://www.nuget.org/packages/Mjonir)
-- [Mjonir.Remote.Protocol on NuGet](https://www.nuget.org/packages/Mjonir.Remote.Protocol)
+- [Mjonir.UI](https://www.nuget.org/packages/Mjonir.UI) for application entry projects
+- [Mjonir.ShadUI](https://www.nuget.org/packages/Mjonir.ShadUI) for shared controls and themes
+- [Mjonir](https://www.nuget.org/packages/Mjonir) for the core framework
 
-## Publish a prerelease
+When migrating an existing project, use matching Mjonir package versions across its targets. Existing `Avalonia.*` and `ShadUI` namespaces and XAML references still work.
 
-Run [Publish Mjonir to NuGet.org](https://github.com/Dargianz/Mjonir/actions/workflows/publish-nuget.yml) from the `stable` branch. Leave **Publish the built packages to NuGet.org** unchecked to build and download the `mjonir-nuget` artifact. Enable it to publish both packages using NuGet Trusted Publishing through the GitHub Actions `nuget` environment.
+## Browser and WebAssembly
 
-## Upstream Avalonia documentation
+Standalone browser apps package the native WASM runtime and managed startup assemblies into one boot file by default in Release. The browser starts downloading it early and can reuse the verified file on repeat visits.
 
-[![Star_Banner@3x](https://github.com/user-attachments/assets/d55eb468-fa5c-499f-858e-54618beb6f92)](https://github.com/sponsors/AvaloniaUI)
-[![Hero](https://github.com/user-attachments/assets/404db53f-f515-4a3a-bb18-f145dc34cedb)](https://avaloniaui.net?utm_source=github&utm_medium=referral&utm_content=readme_link)
+Install Python 3.9 or newer on the build machine, then publish your app.
 
- [![Build Status](https://dev.azure.com/AvaloniaUI/AvaloniaUI/_apis/build/status/AvaloniaUI.Avalonia)](https://dev.azure.com/AvaloniaUI/AvaloniaUI/_build/latest?definitionId=4) ![License](https://img.shields.io/github/license/avaloniaui/avalonia.svg)
-[![NuGet](https://img.shields.io/nuget/v/Avalonia.svg)](https://www.nuget.org/packages/Avalonia) [![downloads](https://img.shields.io/nuget/dt/avalonia)](https://www.nuget.org/packages/Avalonia)
-
-## 📖 About 
-
-[Avalonia](https://avaloniaui.net?utm_source=github&utm_medium=referral&utm_content=readme_link) is a cross-platform UI framework for dotnet, providing a flexible styling system and supporting a wide range of platforms such as Windows, macOS, Linux, iOS, Android and WebAssembly. Avalonia is mature and production ready and is used by companies, including [Schneider Electric](https://avaloniaui.net/showcase#se), [Unity](https://avaloniaui.net/showcase#unity), [JetBrains](https://avaloniaui.net/showcase#rider) and [GitHub](https://avaloniaui.net/showcase#github).
-
-Considered by many to be the spiritual successor to WPF, Avalonia UI provides a familiar, modern development experience for XAML developers creating cross-platform applications. While Avalonia UI is [similar to WPF](https://docs.avaloniaui.net/docs/migration/wpf), it isn't a 1:1 copy, and you'll find plenty of improvements. 
-
-For those seeking a cross-platform WPF, we have created [Avalonia XPF](https://avaloniaui.net/xpf?utm_source=github&utm_medium=referral&utm_content=readme_link), enabling WPF applications to run on macOS and Linux with little to no code changes. Avalonia XPF is a commercial product and is licensed per-app, per-platform. 
-
-### Blog
-To see the latest announcements and read about the state of Avalonia, check out the [Avalonia UI Blog](https://www.avaloniaui.net/blog?utm_source=github&utm_medium=referral&utm_content=readme_link).
-
-### Sponsorship
-Avalonia development is supported by the generous sponsorship of [Devolutions](https://devolutions.net/?utm_source=pr&utm_medium=partnership&utm_campaign=avalonia&utm_id=C086&member_status=responded). 
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/218a7077-6978-4c37-adc7-4a24bb0edcb9">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/597e3650-0b80-496e-84b2-db51fbe7e06e">
-<img alt="Devolutions Logo" src="https://github.com/user-attachments/assets/597e3650-0b80-496e-84b2-db51fbe7e06e" width="200" >
-</picture>
-
---- 
-## 🚀 Getting Started
-
-See our [Get Started](https://docs.avaloniaui.net/docs/get-started?utm_source=github&utm_medium=referral&utm_content=readme_link) guide to begin developing apps with Avalonia UI. 
-
-### Visual Studio Code
-The [Avalonia for Code](https://marketplace.visualstudio.com/items?itemName=AvaloniaTeam.vscode-avalonia) extension gives you everything you need to build cross-platform .NET apps. XAML previewing, code completion, diagnostics, and code navigation, all inside the world's most popular editor. It's the fastest way to get started with Avalonia.
-
-### Visual Studio 2022 & 2026
-The Avalonia [Visual Studio Extension](https://marketplace.visualstudio.com/items?itemName=AvaloniaTeam.AvaloniaVS) contains project and control templates, a live XAML previewer, code completion, and full diagnostics directly into Visual Studio. 
-
-### JetBrains Rider
-[JetBrains Rider](https://www.jetbrains.com/rider/whatsnew/?mkt_tok=eyJpIjoiTURBNU1HSmhNV0kwTUdFMiIsInQiOiJtNnU2VEc1TlNLa1ZRVkROYmdZYVpYREJsaU1qdUhmS3dxSzRHczdYWHl0RVlTNDMwSFwvNUs3VENTNVM0bVcyNFdaRmVYZzVWTTF1N3VrQWNGTkJreEhlam1hMlB4UVVWcHBGM1dNOUxoXC95YnRQdGgyUXl1YmZCM3h3d3BVWWdBIn0%3D#avalonia-support) supports for Avalonia.
-
-Code completion, inspections and refactorings are supported out of the box. To enable previewing XAML, you will require a 3rd party, community-maintained extension: `https://plugins.jetbrains.com/plugins/dev/14839` to plugin repositories and install [AvaloniaRider](https://github.com/ForNeVeR/AvaloniaRider) plugin.
-
-### Avalonia Packages
-Avalonia is delivered via <b>NuGet</b> package manager. You can find the packages here: https://www.nuget.org/packages/Avalonia/
-
-Use these commands in the Package Manager console to install Avalonia manually:
+```sh
+dotnet publish -c Release -o artifacts/web
 ```
-Install-Package Avalonia
-Install-Package Avalonia.Desktop
-```
----
 
-## Bleeding Edge Builds
+Deploy the entire `artifacts/web/wwwroot` directory and serve `.wasm` as `application/wasm`. See the [hosting guide](docs/nuget.md#one-wasm-file-by-default) for caching, incremental updates, and unpacked builds.
 
-We also have a [nightly build](https://github.com/AvaloniaUI/Avalonia/wiki/Using-nightly-build-feed) which tracks the current state of master. Although these packages are less stable than the release on NuGet.org, you'll get all the latest features and bugfixes right away and many of our users actually prefer this feed!
+## Android browser keyboard
 
----
-## Learning
+Mjonir includes an on-screen keyboard for text fields, passwords, and multiline input. It supports long-press alternatives, two symbol pages, and rapid field switching.
 
-### Documentation 
-Documentation can be found at https://docs.avaloniaui.net. 
+Automatic hosting is available on the `stable` source branch. With `ShadTheme`, tapping an editable field in an Android browser opens the keyboard without per-field setup. See the [keyboard guide](vendor/ShadUI/README.md#on-screen-keyboard) for manual hosting and field-level opt-out.
 
-### Tutorials 
-We also have a [tutorial](https://docs.avaloniaui.net/docs/get-started/starter-tutorial) over there for newcomers.
+## Build and contribute
 
-### Samples
-We have a [range of samples](https://github.com/AvaloniaUI/Avalonia.Samples) to help you get started.
+- [Build from source](docs/build.md)
+- [Build and publish NuGet packages](docs/nuget.md)
+- [Contribution guidelines](CONTRIBUTING.md)
+- [Code of conduct](CODE_OF_CONDUCT.md)
+- [Report a security issue](SECURITY.md)
 
-### Breaking Changes
-You can also see what [breaking changes](https://docs.avaloniaui.net/docs/avalonia12-breaking-changes) between Avalonia 11 and Avalonia 12. 
+## License and attribution
 
----
-## Building and Using
-
-See the [build instructions here](docs/build.md).
-
----
-## Contributing
-
-This project exists thanks to all the people who contribute. Please read the [contribution guidelines](CONTRIBUTING.md) before submitting a pull request.
-
-New contributors need to be [vouched for](CONTRIBUTING.md#getting-vouched) by a maintainer before their pull requests are accepted.
-
-### Code of Conduct
-
-This project has adopted the code of conduct defined by the Contributor Covenant to clarify expected behavior in our community.
-For more information, see the [Code of Conduct](CODE_OF_CONDUCT.md). 
-
----
-## Security
-
-If you discover a security vulnerability in any of our SDKs, tools, services, or repositories, please help us keep the community safe by reporting it responsibly.
-
-You can report security vulnerabilities by emailing **[security@avaloniaui.net](mailto:security@avaloniaui.net)**.
-
-Please avoid disclosing the issue publicly until we have had a reasonable amount of time to investigate and release a patch or mitigation. We review all legitimate reports and will work with you to quickly resolve the issue.
-
-Please note that Avalonia does not operate a bug bounty programme.
-
----
-## Licence
-
-Avalonia is licenced under the [MIT licence](licence.md).
-
-## XPF - cross-platform WPF
-Unleash the full potential of your existing WPF apps with our cross-platform UI framework, enabling WPF apps to run on macOS and Linux without requiring expensive and risky rewrites.
-[![GH_Banner](https://github.com/user-attachments/assets/d0a3cb13-f35d-41dd-aec9-632fe848acb0)](https://avaloniaui.net/xpf?utm_source=github&utm_medium=referral&utm_content=readme_ad)
+Mjonir is distributed under the [MIT license](licence.md). It builds on [Avalonia](https://github.com/AvaloniaUI/Avalonia) and includes [ShadUI by Accountech](https://github.com/accntech/shad-ui). See the [third-party notices](NOTICE.md) and [ShadUI license](vendor/ShadUI/LICENSE).
