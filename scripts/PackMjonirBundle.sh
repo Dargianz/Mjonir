@@ -29,4 +29,6 @@ pack_addon() {
 }
 pack_addon vendor/DataGrid/Mjonir.Controls.DataGrid.csproj
 pack_addon vendor/ShadUI/ShadUI.csproj
+pack_addon vendor/Svg.Controls/Mjonir.Svg.Controls.csproj
+pack_addon vendor/Headless.XUnit/Mjonir.Headless.XUnit.csproj
 dotnet pack bundle/Mjonir.UI.csproj -c Release -o "$staging_directory" -p:MjonirVersion="$bundle_version"
