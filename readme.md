@@ -6,6 +6,8 @@ Mjonir is Dargianz’s open-source fork of Avalonia, a cross-platform UI framewo
 
 ## Get started
 
+Starting a new app? Follow the [cross-platform setup guide](docs/getting-started-xplat.md).
+
 Add the UI bundle to your .NET 10 application project.
 
 ```sh
