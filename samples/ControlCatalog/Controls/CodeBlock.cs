@@ -2,13 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Text.RegularExpressions;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.Documents;
-using Avalonia.Controls.Metadata;
-using Avalonia.Controls.Primitives;
-using Avalonia.Input.Platform;
-using Avalonia.Threading;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Controls.Documents;
+using Mjonir.Controls.Metadata;
+using Mjonir.Controls.Primitives;
+using Mjonir.Input.Platform;
+using Mjonir.Threading;
 
 namespace ControlCatalog.Controls
 {
@@ -34,13 +34,13 @@ namespace ControlCatalog.Controls
         private const string PART_CopyButton = "PART_CopyButton";
 
         public static readonly StyledProperty<string?> CodeProperty =
-            AvaloniaProperty.Register<CodeBlock, string?>(nameof(Code));
+            MjonirProperty.Register<CodeBlock, string?>(nameof(Code));
 
         public static readonly StyledProperty<CodeLanguage> LanguageProperty =
-            AvaloniaProperty.Register<CodeBlock, CodeLanguage>(nameof(Language));
+            MjonirProperty.Register<CodeBlock, CodeLanguage>(nameof(Language));
 
         public static readonly StyledProperty<bool> IsExpandedProperty =
-            AvaloniaProperty.Register<CodeBlock, bool>(nameof(IsExpanded), true);
+            MjonirProperty.Register<CodeBlock, bool>(nameof(IsExpanded), true);
 
         /// <summary>
         /// Snippets longer than this start collapsed. Catalog snippets are short by design (the median is
@@ -98,7 +98,7 @@ namespace ControlCatalog.Controls
             UpdateInlines();
         }
 
-        protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+        protected override void OnPropertyChanged(MjonirPropertyChangedEventArgs change)
         {
             base.OnPropertyChanged(change);
 
@@ -119,7 +119,7 @@ namespace ControlCatalog.Controls
             }
         }
 
-        private async void OnCopyClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        private async void OnCopyClick(object? sender, Mjonir.Interactivity.RoutedEventArgs e)
         {
             if (TopLevel.GetTopLevel(this)?.Clipboard is not { } clipboard || Code is not { } code)
             {
@@ -171,7 +171,7 @@ namespace ControlCatalog.Controls
                 if (kind is not null)
                 {
                     run.Bind(Run.ForegroundProperty,
-                        new Avalonia.Markup.Xaml.MarkupExtensions.DynamicResourceExtension(kind));
+                        new Mjonir.Markup.Xaml.MarkupExtensions.DynamicResourceExtension(kind));
                 }
 
                 _text.Inlines?.Add(run);

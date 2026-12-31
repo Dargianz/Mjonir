@@ -1,5 +1,5 @@
-using Avalonia;
-using Avalonia.Controls;
+using Mjonir;
+using Mjonir.Controls;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;
@@ -13,7 +13,7 @@ public class Badge : ContentControl
     ///     Defines the <see cref="Variant" /> property.
     /// </summary>
     public static readonly StyledProperty<BadgeVariant> VariantProperty =
-        AvaloniaProperty.Register<Badge, BadgeVariant>(nameof(Variant), BadgeVariant.Default);
+        MjonirProperty.Register<Badge, BadgeVariant>(nameof(Variant), BadgeVariant.Default);
 
     static Badge()
     {
@@ -32,7 +32,7 @@ public class Badge : ContentControl
         set => SetValue(VariantProperty, value);
     }
 
-    private void OnVariantChanged(AvaloniaPropertyChangedEventArgs e)
+    private void OnVariantChanged(MjonirPropertyChangedEventArgs e)
     {
         if (e.OldValue is BadgeVariant oldVariant)
         {

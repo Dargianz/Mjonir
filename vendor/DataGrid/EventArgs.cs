@@ -5,16 +5,16 @@
 
 #nullable disable
 
-using Avalonia.Input;
-using Avalonia.Interactivity;
+using Mjonir.Input;
+using Mjonir.Interactivity;
 using System;
 using System.ComponentModel;
 using System.Diagnostics;
 
-namespace Avalonia.Controls
+namespace Mjonir.Controls
 {
     /// <summary>
-    /// Provides data for the <see cref="E:Avalonia.Controls.DataGrid.AutoGeneratingColumn" /> event. 
+    /// Provides data for the <see cref="E:Mjonir.Controls.DataGrid.AutoGeneratingColumn" /> event.
     /// </summary>
 #if !DATAGRID_INTERNAL
     public
@@ -22,7 +22,7 @@ namespace Avalonia.Controls
     class DataGridAutoGeneratingColumnEventArgs : CancelEventArgs
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="T:Avalonia.Controls.DataGridAutoGeneratingColumnEventArgs" /> class.
+        /// Initializes a new instance of the <see cref="T:Mjonir.Controls.DataGridAutoGeneratingColumnEventArgs" /> class.
         /// </summary>
         /// <param name="propertyName">
         /// The name of the property bound to the generated column.
@@ -69,7 +69,7 @@ namespace Avalonia.Controls
     }
 
     /// <summary>
-    /// Provides data for the <see cref="E:Avalonia.Controls.DataGrid.BeginningEdit" /> event.
+    /// Provides data for the <see cref="E:Mjonir.Controls.DataGrid.BeginningEdit" /> event.
     /// </summary>
 #if !DATAGRID_INTERNAL
     public
@@ -78,7 +78,7 @@ namespace Avalonia.Controls
     {
         /// <summary>
         /// Initializes a new instance of the 
-        /// <see cref="T:Avalonia.Controls.DataGridBeginningEditEventArgs" /> class.
+        /// <see cref="T:Mjonir.Controls.DataGridBeginningEditEventArgs" /> class.
         /// </summary>
         /// <param name="column">
         /// The column that contains the cell to be edited.
@@ -304,7 +304,7 @@ namespace Avalonia.Controls
     }
 
     /// <summary>
-    /// Provides data for <see cref="T:Avalonia.Controls.DataGrid" /> column-related events.
+    /// Provides data for <see cref="T:Mjonir.Controls.DataGrid" /> column-related events.
     /// </summary>
 #if !DATAGRID_INTERNAL
     public
@@ -312,7 +312,7 @@ namespace Avalonia.Controls
     class DataGridColumnEventArgs : HandledEventArgs
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="T:Avalonia.Controls.DataGridColumnEventArgs" /> class.
+        /// Initializes a new instance of the <see cref="T:Mjonir.Controls.DataGridColumnEventArgs" /> class.
         /// </summary>
         /// <param name="column">The column that the event occurs for.</param>
         public DataGridColumnEventArgs(DataGridColumn column)
@@ -331,7 +331,7 @@ namespace Avalonia.Controls
     }
 
     /// <summary>
-    /// Provides data for the <see cref="E:Avalonia.Controls.DataGrid.ColumnReordering" /> event.
+    /// Provides data for the <see cref="E:Mjonir.Controls.DataGrid.ColumnReordering" /> event.
     /// </summary>
 #if !DATAGRID_INTERNAL
     public
@@ -339,7 +339,7 @@ namespace Avalonia.Controls
     class DataGridColumnReorderingEventArgs : CancelEventArgs
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="T:Avalonia.Controls.DataGridColumnReorderingEventArgs" /> class.
+        /// Initializes a new instance of the <see cref="T:Mjonir.Controls.DataGridColumnReorderingEventArgs" /> class.
         /// </summary>
         /// <param name="dataGridColumn"></param>
         public DataGridColumnReorderingEventArgs(DataGridColumn dataGridColumn)
@@ -376,7 +376,7 @@ namespace Avalonia.Controls
     }
 
     /// <summary>
-    /// Provides data for <see cref="T:Avalonia.Controls.DataGrid" /> row-related events.
+    /// Provides data for <see cref="T:Mjonir.Controls.DataGrid" /> row-related events.
     /// </summary>
 #if !DATAGRID_INTERNAL
     public
@@ -384,7 +384,7 @@ namespace Avalonia.Controls
     class DataGridRowEventArgs : EventArgs
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="T:Avalonia.Controls.DataGridRowEventArgs" /> class.
+        /// Initializes a new instance of the <see cref="T:Mjonir.Controls.DataGridRowEventArgs" /> class.
         /// </summary>
         /// <param name="dataGridRow">The row that the event occurs for.</param>
         public DataGridRowEventArgs(DataGridRow dataGridRow)
@@ -479,7 +479,7 @@ namespace Avalonia.Controls
     }
 
     /// <summary>
-    /// Provides data for the <see cref="E:Avalonia.Controls.DataGrid.PreparingCellForEdit" /> event.
+    /// Provides data for the <see cref="E:Mjonir.Controls.DataGrid.PreparingCellForEdit" /> event.
     /// </summary>
 #if !DATAGRID_INTERNAL
     public
@@ -487,7 +487,7 @@ namespace Avalonia.Controls
     class DataGridPreparingCellForEditEventArgs : EventArgs
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="T:Avalonia.Controls.DataGridPreparingCellForEditEventArgs" /> class.
+        /// Initializes a new instance of the <see cref="T:Mjonir.Controls.DataGridPreparingCellForEditEventArgs" /> class.
         /// </summary>
         /// <param name="column">The column that contains the cell to be edited.</param>
         /// <param name="row">The row that contains the cell to be edited.</param>
@@ -570,8 +570,8 @@ namespace Avalonia.Controls
     }
 
     /// <summary>
-    /// Provides data for the <see cref="E:Avalonia.Controls.DataGrid.LoadingRowDetails" />, <see cref="E:Avalonia.Controls.DataGrid.UnloadingRowDetails" />, 
-    /// and <see cref="E:Avalonia.Controls.DataGrid.RowDetailsVisibilityChanged" /> events.
+    /// Provides data for the <see cref="E:Mjonir.Controls.DataGrid.LoadingRowDetails" />, <see cref="E:Mjonir.Controls.DataGrid.UnloadingRowDetails" />,
+    /// and <see cref="E:Mjonir.Controls.DataGrid.RowDetailsVisibilityChanged" /> events.
     /// </summary>
 #if !DATAGRID_INTERNAL
     public
@@ -579,7 +579,7 @@ namespace Avalonia.Controls
     class DataGridRowDetailsEventArgs : EventArgs
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="T:Avalonia.Controls.DataGridRowDetailsEventArgs" /> class. 
+        /// Initializes a new instance of the <see cref="T:Mjonir.Controls.DataGridRowDetailsEventArgs" /> class.
         /// </summary>
         /// <param name="row">The row that the event occurs for.</param>
         /// <param name="detailsElement">The row details section as a framework element.</param>

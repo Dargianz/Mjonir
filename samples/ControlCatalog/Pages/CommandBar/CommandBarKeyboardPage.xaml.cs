@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
-using Avalonia.Controls;
-using Avalonia.Input;
-using Avalonia.Interactivity;
+using Mjonir.Controls;
+using Mjonir.Input;
+using Mjonir.Interactivity;
 
 namespace ControlCatalog.Pages
 {

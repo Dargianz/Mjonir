@@ -1,6 +1,6 @@
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Markup.Xaml;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Markup.Xaml;
 
 namespace ControlCatalog.Pages.OpenGl;
 
@@ -8,13 +8,13 @@ public partial class GlPageKnobs : UserControl
 {
     public GlPageKnobs()
     {
-        AvaloniaXamlLoader.Load(this);
+        MjonirXamlLoader.Load(this);
     }
     
     private float _yaw;
 
     public static readonly DirectProperty<GlPageKnobs, float> YawProperty =
-        AvaloniaProperty.RegisterDirect<GlPageKnobs, float>("Yaw", o => o.Yaw, (o, v) => o.Yaw = v);
+        MjonirProperty.RegisterDirect<GlPageKnobs, float>("Yaw", o => o.Yaw, (o, v) => o.Yaw = v);
 
     public float Yaw
     {
@@ -25,7 +25,7 @@ public partial class GlPageKnobs : UserControl
     private float _pitch;
 
     public static readonly DirectProperty<GlPageKnobs, float> PitchProperty =
-        AvaloniaProperty.RegisterDirect<GlPageKnobs, float>("Pitch", o => o.Pitch, (o, v) => o.Pitch = v);
+        MjonirProperty.RegisterDirect<GlPageKnobs, float>("Pitch", o => o.Pitch, (o, v) => o.Pitch = v);
 
     public float Pitch
     {
@@ -37,7 +37,7 @@ public partial class GlPageKnobs : UserControl
     private float _roll;
 
     public static readonly DirectProperty<GlPageKnobs, float> RollProperty =
-        AvaloniaProperty.RegisterDirect<GlPageKnobs, float>("Roll", o => o.Roll, (o, v) => o.Roll = v);
+        MjonirProperty.RegisterDirect<GlPageKnobs, float>("Roll", o => o.Roll, (o, v) => o.Roll = v);
 
     public float Roll
     {
@@ -49,7 +49,7 @@ public partial class GlPageKnobs : UserControl
     private float _disco;
 
     public static readonly DirectProperty<GlPageKnobs, float> DiscoProperty =
-        AvaloniaProperty.RegisterDirect<GlPageKnobs, float>("Disco", o => o.Disco, (o, v) => o.Disco = v);
+        MjonirProperty.RegisterDirect<GlPageKnobs, float>("Disco", o => o.Disco, (o, v) => o.Disco = v);
 
     public float Disco
     {
@@ -60,7 +60,7 @@ public partial class GlPageKnobs : UserControl
     private string _info = string.Empty;
 
     public static readonly DirectProperty<GlPageKnobs, string> InfoProperty =
-        AvaloniaProperty.RegisterDirect<GlPageKnobs, string>("Info", o => o.Info, (o, v) => o.Info = v);
+        MjonirProperty.RegisterDirect<GlPageKnobs, string>("Info", o => o.Info, (o, v) => o.Info = v);
 
     public string Info
     {

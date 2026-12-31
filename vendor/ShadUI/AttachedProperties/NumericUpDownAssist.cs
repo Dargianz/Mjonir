@@ -1,9 +1,9 @@
 using System;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
-using Avalonia.Input;
-using Avalonia.Interactivity;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Controls.Primitives;
+using Mjonir.Input;
+using Mjonir.Interactivity;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;
@@ -13,7 +13,7 @@ namespace ShadUI;
 /// </summary>
 /// <remarks>
 ///     The NumericUpDownAssist class offers attached properties that extend the functionality
-///     of NumericUpDown controls in Avalonia applications. It provides input restriction
+///     of NumericUpDown controls in Mjonir applications. It provides input restriction
 ///     capabilities that prevent users from entering non-numeric characters.
 ///     Example usage in XAML:
 ///     <code>
@@ -37,7 +37,7 @@ public class NumericUpDownAssist
     ///     and tab for focus navigation.
     /// </remarks>
     public static readonly AttachedProperty<bool> NumericOnlyProperty =
-        AvaloniaProperty.RegisterAttached<NumericUpDownAssist, NumericUpDown, bool>(
+        MjonirProperty.RegisterAttached<NumericUpDownAssist, NumericUpDown, bool>(
             "NumericOnly", false);
 
     /// <summary>
@@ -60,7 +60,7 @@ public class NumericUpDownAssist
         return element.GetValue(NumericOnlyProperty);
     }
 
-    private static void HandleNumericOnlyChanged(NumericUpDown numericUpDown, AvaloniaPropertyChangedEventArgs args)
+    private static void HandleNumericOnlyChanged(NumericUpDown numericUpDown, MjonirPropertyChangedEventArgs args)
     {
         CleanupHandlers(numericUpDown);
 
@@ -233,5 +233,5 @@ public class NumericUpDownAssist
     }
 
     private static readonly AttachedProperty<InputHandlers> InputHandlersProperty =
-        AvaloniaProperty.RegisterAttached<NumericUpDownAssist, NumericUpDown, InputHandlers>("InputHandlers");
+        MjonirProperty.RegisterAttached<NumericUpDownAssist, NumericUpDown, InputHandlers>("InputHandlers");
 }

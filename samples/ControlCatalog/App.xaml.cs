@@ -1,13 +1,13 @@
 using System;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Markup.Xaml;
-using Avalonia.Media;
-using Avalonia.Media.Immutable;
-using Avalonia.Styling;
-using Avalonia.Themes.Fluent;
-using Avalonia.Themes.Simple;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Controls.ApplicationLifetimes;
+using Mjonir.Markup.Xaml;
+using Mjonir.Media;
+using Mjonir.Media.Immutable;
+using Mjonir.Styling;
+using Mjonir.Themes.Fluent;
+using Mjonir.Themes.Simple;
 using ControlCatalog.Controls;
 using ControlCatalog.Models;
 using ControlCatalog.ViewModels;
@@ -19,7 +19,7 @@ namespace ControlCatalog
         public static readonly TransparentStyles TransparentStyles = new();
         private readonly Styles _themeStylesContainer = new();
         private FluentTheme? _fluentTheme;
-        private Avalonia.Themes.Fluent2.Fluent2Theme? _fluent2Theme;
+        private Mjonir.Themes.Fluent2.Fluent2Theme? _fluent2Theme;
         private SimpleTheme? _simpleTheme;
         private IStyle? _colorPickerFluent, _colorPickerFluent2, _colorPickerSimple;
         private MainWindowViewModel _mainWindowViewModel = new MainWindowViewModel();
@@ -33,10 +33,10 @@ namespace ControlCatalog
         {
             Styles.Add(_themeStylesContainer);
 
-            AvaloniaXamlLoader.Load(this);
+            MjonirXamlLoader.Load(this);
 
             _fluentTheme = (FluentTheme)Resources["FluentTheme"]!;
-            _fluent2Theme = (Avalonia.Themes.Fluent2.Fluent2Theme)Resources["Fluent2Theme"]!;
+            _fluent2Theme = (Mjonir.Themes.Fluent2.Fluent2Theme)Resources["Fluent2Theme"]!;
             _simpleTheme = (SimpleTheme)Resources["SimpleTheme"]!;
             _colorPickerFluent = (IStyle)Resources["ColorPickerFluent"]!;
             _colorPickerFluent2 = (IStyle)Resources["ColorPickerFluent2"]!;

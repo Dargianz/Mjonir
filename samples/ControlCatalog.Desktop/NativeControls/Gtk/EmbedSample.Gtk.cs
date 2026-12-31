@@ -1,7 +1,7 @@
 using System.IO;
 using System.Diagnostics;
-using Avalonia.Platform;
-using Avalonia.Controls.Platform;
+using Mjonir.Platform;
+using Mjonir.Controls.Platform;
 using System;
 using ControlCatalog.Pages;
 

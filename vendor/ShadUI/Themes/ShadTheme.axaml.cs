@@ -1,5 +1,5 @@
-﻿using Avalonia.Markup.Xaml;
-using Avalonia.Styling;
+﻿using Mjonir.Markup.Xaml;
+using Mjonir.Styling;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;
@@ -14,7 +14,7 @@ public class ShadTheme : Styles
     /// </summary>
     public ShadTheme()
     {
-        AvaloniaXamlLoader.Load(this);
+        MjonirXamlLoader.Load(this);
         AndroidOnScreenKeyboard.Initialize();
     }
 }

@@ -1,5 +1,5 @@
 ﻿<ResourceDictionary
-    xmlns="https://github.com/avaloniaui"
+    xmlns="https://github.com/Dargianz/Mjonir"
     xmlns:shadui="clr-namespace:ShadUI"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <ControlTheme TargetType="{x:Type shadui:CardDescription}" x:Key="{x:Type shadui:CardDescription}">

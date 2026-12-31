@@ -4,7 +4,7 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <MjonirUseCompiledBindingsByDefault>true</MjonirUseCompiledBindingsByDefault>
   </PropertyGroup>
 
   <ItemGroup>
@@ -16,11 +16,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Avalonia.Win32" />
-    <PackageReference Include="Avalonia.X11" />
+    <PackageReference Include="Mjonir.Win32" />
+    <PackageReference Include="Mjonir.X11" />
     <PackageReference Include="FSharp.Core" />
   </ItemGroup>
 
-  <Import Project="../IncludeBuildTestsAvaloniaItems.props" />
+  <Import Project="../IncludeBuildTestsMjonirItems.props" />
 
 </Project>

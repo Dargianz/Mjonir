@@ -1,4 +1,4 @@
-<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns="https://github.com/Dargianz/Mjonir"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="using:ControlCatalog.Pages"
              x:Class="ControlCatalog.Pages.TabbedPageFabPage">
@@ -140,7 +140,7 @@
                                    Foreground="{DynamicResource SystemControlForegroundBaseMediumLowBrush}" />
                       </StackPanel>
                     </StackPanel>
-                    <TextBlock Text="Just shipped dark mode support with Avalonia."
+                    <TextBlock Text="Just shipped dark mode support with Mjonir."
                                FontSize="12" TextWrapping="Wrap" />
                     <StackPanel Orientation="Horizontal" Spacing="16">
                       <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
@@ -206,7 +206,7 @@
                                    Foreground="{DynamicResource SystemControlForegroundBaseMediumLowBrush}" />
                       </StackPanel>
                     </StackPanel>
-                    <TextBlock Text="One codebase, every platform. That's Avalonia."
+                    <TextBlock Text="One codebase, every platform. That's Mjonir."
                                FontSize="12" TextWrapping="Wrap" />
                     <StackPanel Orientation="Horizontal" Spacing="16">
                       <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">

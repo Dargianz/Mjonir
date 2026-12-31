@@ -1,13 +1,13 @@
 using System;
 using System.ComponentModel;
-using Avalonia;
-using Avalonia.Media;
+using Mjonir;
+using Mjonir.Media;
 
 namespace TextTestApp
 {
     static class Program
     {
-        // Initialization code. Don't use any Avalonia, third-party APIs or any
+        // Initialization code. Don't use any Mjonir, third-party APIs or any
         // SynchronizationContext-reliant code before AppMain is called: things aren't initialized
         // yet and stuff might break.
         [STAThread]
@@ -15,11 +15,11 @@ namespace TextTestApp
         {
             TypeDescriptor.AddAttributes(typeof(FontFeatureCollection), new TypeConverterAttribute(typeof(FontFeatureCollectionConverter)));
 
-            BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+            BuildMjonirApp().StartWithClassicDesktopLifetime(args);
         }
 
-        // Avalonia configuration, don't remove; also used by visual designer.
-        public static AppBuilder BuildAvaloniaApp()
+        // Mjonir configuration, don't remove; also used by visual designer.
+        public static AppBuilder BuildMjonirApp()
         {
             return AppBuilder.Configure<App>()
                 .UsePlatformDetect()

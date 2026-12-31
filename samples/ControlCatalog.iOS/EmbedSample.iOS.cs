@@ -1,9 +1,9 @@
 using System;
-using Avalonia.Platform;
+using Mjonir.Platform;
 using CoreGraphics;
 using Foundation;
 using UIKit;
-using Avalonia.iOS;
+using Mjonir.iOS;
 using ControlCatalog.Pages;
 
 namespace ControlCatalog;

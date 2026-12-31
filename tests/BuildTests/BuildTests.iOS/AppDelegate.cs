@@ -1,7 +1,7 @@
 using Foundation;
-using Avalonia.iOS;
+using Mjonir.iOS;
 
 namespace BuildTests.iOS;
 
 [Register("AppDelegate")]
-public sealed class AppDelegate : AvaloniaAppDelegate<App>;
+public sealed class AppDelegate : MjonirAppDelegate<App>;

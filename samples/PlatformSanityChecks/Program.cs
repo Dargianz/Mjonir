@@ -3,10 +3,10 @@ using System.Diagnostics;
 using System.Reactive.Disposables;
 using System.Runtime.CompilerServices;
 using System.Threading;
-using Avalonia;
-using Avalonia.Platform;
-using Avalonia.Threading;
-using Avalonia.X11;
+using Mjonir;
+using Mjonir.Platform;
+using Mjonir.Threading;
+using Mjonir.X11;
 
 namespace PlatformSanityChecks
 {
@@ -20,7 +20,7 @@ namespace PlatformSanityChecks
             AppBuilder.Configure<App>().RuntimePlatformServicesInitializer!();
             var app = new App();
             
-            AvaloniaX11PlatformExtensions.InitializeX11Platform();
+            MjonirX11PlatformExtensions.InitializeX11Platform();
 
             CheckPlatformThreading();
         }

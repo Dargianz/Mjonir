@@ -12,7 +12,7 @@
     <EnableMsixTooling>true</EnableMsixTooling>
     <Nullable>enable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <IncludeAvaloniaGenerators>true</IncludeAvaloniaGenerators>
+    <IncludeMjonirGenerators>true</IncludeMjonirGenerators>
     <SelfContained>true</SelfContained>
     <SuppressTrimAnalysisWarnings>true</SuppressTrimAnalysisWarnings>
     <EnableTrimAnalyzer>false</EnableTrimAnalyzer>
@@ -42,14 +42,14 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\packages\Avalonia\Avalonia.csproj" />
-    <ProjectReference Include="..\..\src\Avalonia.Controls.ColorPicker\Avalonia.Controls.ColorPicker.csproj" />
-    <ProjectReference Include="..\..\src\Avalonia.Themes.Fluent\Avalonia.Themes.Fluent.csproj" />
-    <ProjectReference Include="..\..\src\Avalonia.Fonts.Inter\Avalonia.Fonts.Inter.csproj" />
-    <ProjectReference Include="..\..\src\Windows\Avalonia.Win32\Avalonia.Win32.csproj" />
-    <ProjectReference Include="..\..\src\Windows\Avalonia.WinUI\Avalonia.WinUI.csproj" />
-    <ProjectReference Include="..\..\src\HarfBuzz\Avalonia.HarfBuzz\Avalonia.HarfBuzz.csproj" />
-    <ProjectReference Include="..\..\src\Skia\Avalonia.Skia\Avalonia.Skia.csproj" />
+    <ProjectReference Include="..\..\packages\Mjonir\Mjonir.csproj" />
+    <ProjectReference Include="..\..\src\Mjonir.Controls.ColorPicker\Mjonir.Controls.ColorPicker.csproj" />
+    <ProjectReference Include="..\..\src\Mjonir.Themes.Fluent\Mjonir.Themes.Fluent.csproj" />
+    <ProjectReference Include="..\..\src\Mjonir.Fonts.Inter\Mjonir.Fonts.Inter.csproj" />
+    <ProjectReference Include="..\..\src\Windows\Mjonir.Win32\Mjonir.Win32.csproj" />
+    <ProjectReference Include="..\..\src\Windows\Mjonir.WinUI\Mjonir.WinUI.csproj" />
+    <ProjectReference Include="..\..\src\HarfBuzz\Mjonir.HarfBuzz\Mjonir.HarfBuzz.csproj" />
+    <ProjectReference Include="..\..\src\Skia\Mjonir.Skia\Mjonir.Skia.csproj" />
   </ItemGroup>
 
   <Import Project="..\..\build\SourceGenerators.props" />

@@ -1,9 +1,9 @@
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.LogicalTree;
-using Avalonia.Media;
-using Avalonia.Media.Imaging;
-using Avalonia.Media.Immutable;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.LogicalTree;
+using Mjonir.Media;
+using Mjonir.Media.Imaging;
+using Mjonir.Media.Immutable;
 
 namespace RenderDemo.Pages
 {

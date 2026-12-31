@@ -14,11 +14,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="../../src/Skia/Avalonia.Skia/Avalonia.Skia.csproj" />
-    <ProjectReference Include="../../src/Browser/Avalonia.Browser/Avalonia.Browser.csproj" />
+    <ProjectReference Include="../../src/Skia/Mjonir.Skia/Mjonir.Skia.csproj" />
+    <ProjectReference Include="../../src/Browser/Mjonir.Browser/Mjonir.Browser.csproj" />
     <ProjectReference Include="../ControlCatalog/ControlCatalog.csproj" />
   </ItemGroup>
 
-  <Import Project="../../src/Browser/Avalonia.Browser/build/Avalonia.Browser.props" />
-  <Import Project="../../src/Browser/Avalonia.Browser/build/Avalonia.Browser.targets" />
+  <Import Project="../../src/Browser/Mjonir.Browser/build/Mjonir.Browser.props" />
+  <Import Project="../../src/Browser/Mjonir.Browser/build/Mjonir.Browser.targets" />
 </Project>

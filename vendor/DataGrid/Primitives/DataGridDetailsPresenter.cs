@@ -6,14 +6,14 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
-using Avalonia.Automation.Peers;
-using Avalonia.Controls.Automation.Peers;
-using Avalonia.Media;
+using Mjonir.Automation.Peers;
+using Mjonir.Controls.Automation.Peers;
+using Mjonir.Media;
 
-namespace Avalonia.Controls.Primitives
+namespace Mjonir.Controls.Primitives
 {
     /// <summary>
-    /// Used within the template of a <see cref="T:Avalonia.Controls.DataGrid" /> to specify the location in the control's visual tree 
+    /// Used within the template of a <see cref="T:Mjonir.Controls.DataGrid" /> to specify the location in the control's visual tree
     /// where the row details are to be added.
     /// </summary>
 #if !DATAGRID_INTERNAL
@@ -22,7 +22,7 @@ namespace Avalonia.Controls.Primitives
     sealed class DataGridDetailsPresenter : Panel
     {
         public static readonly StyledProperty<double> ContentHeightProperty =
-            AvaloniaProperty.Register<DataGridDetailsPresenter, double>(nameof(ContentHeight));
+            MjonirProperty.Register<DataGridDetailsPresenter, double>(nameof(ContentHeight));
 
         /// <summary>
         /// Gets or sets the height of the content.
@@ -54,10 +54,10 @@ namespace Avalonia.Controls.Primitives
         }
 
         /// <summary>
-        /// Arranges the content of the <see cref="T:Avalonia.Controls.Primitives.DataGridDetailsPresenter" />.
+        /// Arranges the content of the <see cref="T:Mjonir.Controls.Primitives.DataGridDetailsPresenter" />.
         /// </summary>
         /// <returns>
-        /// The actual size used by the <see cref="T:Avalonia.Controls.Primitives.DataGridDetailsPresenter" />.
+        /// The actual size used by the <see cref="T:Mjonir.Controls.Primitives.DataGridDetailsPresenter" />.
         /// </returns>
         /// <param name="finalSize">
         /// The final area within the parent that this element should use to arrange itself and its children.
@@ -109,14 +109,14 @@ namespace Avalonia.Controls.Primitives
         }
 
         /// <summary>
-        /// Measures the children of a <see cref="T:Avalonia.Controls.Primitives.DataGridDetailsPresenter" /> to 
+        /// Measures the children of a <see cref="T:Mjonir.Controls.Primitives.DataGridDetailsPresenter" /> to
         /// prepare for arranging them during the <see cref="M:System.Windows.FrameworkElement.ArrangeOverride(System.Windows.Size)" /> pass.
         /// </summary>
         /// <param name="availableSize">
         /// The available size that this element can give to child elements. Indicates an upper limit that child elements should not exceed.
         /// </param>
         /// <returns>
-        /// The size that the <see cref="T:Avalonia.Controls.Primitives.DataGridDetailsPresenter" /> determines it needs during layout, based on its calculations of child object allocated sizes.
+        /// The size that the <see cref="T:Mjonir.Controls.Primitives.DataGridDetailsPresenter" /> determines it needs during layout, based on its calculations of child object allocated sizes.
         /// </returns>
         protected override Size MeasureOverride(Size availableSize)
         {

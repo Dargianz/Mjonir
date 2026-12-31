@@ -1,17 +1,17 @@
-﻿using Avalonia.Controls;
-using Avalonia.Controls.Converters;
-using Avalonia.Controls.Primitives.Converters;
-using Avalonia.Data.Converters;
-using Avalonia.Media;
+﻿using Mjonir.Controls;
+using Mjonir.Controls.Converters;
+using Mjonir.Controls.Primitives.Converters;
+using Mjonir.Data.Converters;
+using Mjonir.Media;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;
 
 /// <summary>
-///     Provides wrapper access to common Avalonia converters for use in XAML.
+///     Provides wrapper access to common Mjonir converters for use in XAML.
 /// </summary>
 /// <remarks>
-///     This class provides static properties that expose commonly used Avalonia converters
+///     This class provides static properties that expose commonly used Mjonir converters
 ///     for easy access in XAML bindings.
 /// </remarks>
 public static class BasicConverters

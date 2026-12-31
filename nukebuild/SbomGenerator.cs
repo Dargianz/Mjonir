@@ -22,7 +22,7 @@ using static Serilog.Log;
 // graph reports.
 //
 // Numerge (see numerge.json) merges several source projects' packed output into a handful of
-// the final NuGet packages (e.g. "Avalonia" absorbs Avalonia.Base, Avalonia.Controls, the
+// the final NuGet packages (e.g. "Mjonir" absorbs Mjonir.Base, Mjonir.Controls, the
 // build tasks/analyzers, etc). That merge happens on the built .nupkg files, not via MSBuild
 // ProjectReferences, so it can't be discovered by pointing CycloneDX at a single project with
 // -rs/--recursive. Instead this compares the intermediate and final package sets to work out
@@ -133,8 +133,8 @@ public static class SbomGenerator
         }
 
         // cyclonedx-dotnet only sees the MSBuild/NuGet graph. Some projects also bundle a
-        // Bun/npm-built webapp directly into their published package (e.g. Avalonia.Browser's
-        // staticwebassets, Avalonia.DesignerSupport's embedded previewer) - scan those separately
+        // Bun/npm-built webapp directly into their published package (e.g. Mjonir.Browser's
+        // staticwebassets, Mjonir.DesignerSupport's embedded previewer) - scan those separately
         // so their shipped JS dependencies aren't silently absent from the SBOM.
         var rootRef = merged["metadata"]?["component"]?["bom-ref"]?.GetValue<string>();
         foreach (var projectDir in scannedProjectDirs)
@@ -537,7 +537,7 @@ public static class SbomGenerator
     }
 
     // Cross-checks what the package actually ships against the components derived from the
-    // dependency graph. Avalonia's own merged modules (Numerge folds several projects' assemblies
+    // dependency graph. Mjonir's own merged modules (Numerge folds several projects' assemblies
     // into one package) are recorded as manufacturer-supplied components with a verifiable SHA-512
     // of the shipped bytes; any third-party binary that no restored dependency accounts for is
     // added and flagged, so a future bundling regression can't silently escape the SBOM.
@@ -590,8 +590,8 @@ public static class SbomGenerator
                 continue;
 
             var isProduct = productNames.Contains(simpleName)
-                || simpleName.StartsWith("Avalonia.", StringComparison.OrdinalIgnoreCase)
-                || simpleName.Equals("Avalonia", StringComparison.OrdinalIgnoreCase);
+                || simpleName.StartsWith("Mjonir.", StringComparison.OrdinalIgnoreCase)
+                || simpleName.Equals("Mjonir", StringComparison.OrdinalIgnoreCase);
 
             // The package's primary assembly is the root component itself - don't list it as its own subcomponent.
             if (isProduct && simpleName.Equals(finalId, StringComparison.OrdinalIgnoreCase))

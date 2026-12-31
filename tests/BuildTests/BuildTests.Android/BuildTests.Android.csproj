@@ -5,7 +5,7 @@
     <TargetFramework>net10.0-android</TargetFramework>
     <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
     <Nullable>enable</Nullable>
-    <ApplicationId>com.Avalonia.BuildTests</ApplicationId>
+    <ApplicationId>com.Mjonir.BuildTests</ApplicationId>
     <ApplicationVersion>1</ApplicationVersion>
     <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
     <AndroidPackageFormat>apk</AndroidPackageFormat>
@@ -13,9 +13,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Avalonia.Android" />
+    <PackageReference Include="Mjonir.Android" />
   </ItemGroup>
 
-  <Import Project="../IncludeBuildTestsAvaloniaItems.props" />
+  <Import Project="../IncludeBuildTestsMjonirItems.props" />
 
 </Project>

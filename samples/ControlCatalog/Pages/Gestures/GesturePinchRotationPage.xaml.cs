@@ -1,6 +1,6 @@
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Input;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Input;
 
 namespace ControlCatalog.Pages
 {

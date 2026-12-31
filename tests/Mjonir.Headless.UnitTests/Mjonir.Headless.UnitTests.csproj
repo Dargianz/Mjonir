@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>$(AvsCurrentTargetFramework)</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <Import Project="..\..\build\UnitTests.NetCore.targets" />
+  <Import Project="..\..\build\UnitTests.NetFX.props" />
+  <Import Project="..\..\build\XUnit.props" />
+  <Import Project="..\..\build\SharedVersion.props" />
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Mjonir.Themes.Simple\Mjonir.Themes.Simple.csproj" />
+    <ProjectReference Include="..\..\src\HarfBuzz\Mjonir.HarfBuzz\Mjonir.HarfBuzz.csproj" />
+    <ProjectReference Include="..\..\src\Headless\Mjonir.Headless\Mjonir.Headless.csproj" />
+    <ProjectReference Include="..\..\src\Skia\Mjonir.Skia\Mjonir.Skia.csproj" />
+  </ItemGroup>
+</Project>

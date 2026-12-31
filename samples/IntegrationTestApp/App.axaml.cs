@@ -1,11 +1,11 @@
 using System.Linq;
 using System.Windows.Input;
 
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.LogicalTree;
-using Avalonia.Markup.Xaml;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Controls.ApplicationLifetimes;
+using Mjonir.LogicalTree;
+using Mjonir.Markup.Xaml;
 using MiniMvvm;
 
 namespace IntegrationTestApp
@@ -32,7 +32,7 @@ namespace IntegrationTestApp
 
         public override void Initialize()
         {
-            AvaloniaXamlLoader.Load(this);
+            MjonirXamlLoader.Load(this);
         }
 
         public override void OnFrameworkInitializationCompleted()

@@ -1,6 +1,6 @@
 ﻿using System;
-using Avalonia.Controls;
-using Avalonia.Platform;
+using Mjonir.Controls;
+using Mjonir.Platform;
 
 namespace IntegrationTestApp.Embedding;
 
@@ -15,7 +15,7 @@ internal class NativeTextBox : NativeControlHost
     {
         _tipTextBlock = new TextBlock
         {
-            Text = "Avalonia ToolTip",
+            Text = "Mjonir ToolTip",
             Name = "NativeTextBoxToolTip",
         };
 

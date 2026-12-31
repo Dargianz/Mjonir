@@ -5,7 +5,7 @@
 
 #nullable disable
 
-using Avalonia.Collections;
+using Mjonir.Collections;
 using System;
 using System.Linq;
 using System.Collections;
@@ -15,10 +15,10 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Reflection;
 using System.ComponentModel.DataAnnotations;
-using Avalonia.Utilities;
-using Avalonia.Controls.Utils;
+using Mjonir.Utilities;
+using Mjonir.Controls.Utils;
 
-namespace Avalonia.Controls
+namespace Mjonir.Controls
 {
     internal class DataGridDataConnection
     {

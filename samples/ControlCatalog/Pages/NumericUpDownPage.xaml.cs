@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using Avalonia.Controls;
-using Avalonia.Data.Converters;
-using Avalonia.Markup.Xaml;
+using Mjonir.Controls;
+using Mjonir.Data.Converters;
+using Mjonir.Markup.Xaml;
 using MiniMvvm;
 
 namespace ControlCatalog.Pages

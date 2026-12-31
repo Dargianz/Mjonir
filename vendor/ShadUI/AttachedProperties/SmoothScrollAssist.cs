@@ -1,7 +1,7 @@
 ﻿using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using Avalonia.Controls;
-using Avalonia;
+using Mjonir.Controls;
+using Mjonir;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;
@@ -30,7 +30,7 @@ public class SmoothScrollAssist
 	///     Gets or sets whether smooth scroll should be enabled.
 	/// </summary>
 	public static readonly AttachedProperty<bool> IsEnabledProperty =
-		AvaloniaProperty.RegisterAttached<ScrollViewer, bool>("IsEnabled", typeof(SmoothScrollAssist));
+		MjonirProperty.RegisterAttached<ScrollViewer, bool>("IsEnabled", typeof(SmoothScrollAssist));
 
 	/// <summary>
 	///     Gets the value of <see cref="IsEnabledProperty" />
@@ -48,7 +48,7 @@ public class SmoothScrollAssist
 	public static void SetIsEnabled(ScrollViewer scrollViewer, bool value) =>
 		scrollViewer.SetValue(IsEnabledProperty, value);
 
-	private static void IsEnabledChanged(ScrollViewer scrollViewer, AvaloniaPropertyChangedEventArgs e)
+	private static void IsEnabledChanged(ScrollViewer scrollViewer, MjonirPropertyChangedEventArgs e)
 	{
 		if (e.NewValue is true && !Controllers.TryGetValue(scrollViewer, out _))
 		{
@@ -75,7 +75,7 @@ public class SmoothScrollAssist
 	///     Gets or sets the multiplier for each notch of the scroll wheel.
 	/// </summary>
 	public static readonly AttachedProperty<double> BaseStepSizeProperty =
-		AvaloniaProperty.RegisterAttached<ScrollViewer, double>("BaseStepSize", typeof(SmoothScrollAssist), IsMacOs ? 40 : 70);
+		MjonirProperty.RegisterAttached<ScrollViewer, double>("BaseStepSize", typeof(SmoothScrollAssist), IsMacOs ? 40 : 70);
 	
 	/// <summary>
 	///     Gets the value of <see cref="BaseStepSizeProperty" />
@@ -89,7 +89,7 @@ public class SmoothScrollAssist
 	public static void SetBaseStepSize(ScrollViewer scrollViewer, double value) =>
 		scrollViewer.SetValue(BaseStepSizeProperty, value);
 
-	private static void BaseStepSizeChanged(ScrollViewer scrollViewer, AvaloniaPropertyChangedEventArgs e)
+	private static void BaseStepSizeChanged(ScrollViewer scrollViewer, MjonirPropertyChangedEventArgs e)
 	{
 		if (e.NewValue is not double newValue || !Controllers.TryGetValue(scrollViewer, out var controller))
 			return;
@@ -102,7 +102,7 @@ public class SmoothScrollAssist
 	///     Gets or sets the smoothing intensity. Higher values feel "snappier", lower values feel "floatier".
 	/// </summary>
 	public static readonly AttachedProperty<double> SmoothingFactorProperty =
-		AvaloniaProperty.RegisterAttached<ScrollViewer, double>("SmoothingFactor", typeof(SmoothScrollAssist), IsMacOs ? 50 : 20);
+		MjonirProperty.RegisterAttached<ScrollViewer, double>("SmoothingFactor", typeof(SmoothScrollAssist), IsMacOs ? 50 : 20);
 	
 	/// <summary>
 	///     Gets the value of <see cref="SmoothingFactorProperty" />
@@ -116,7 +116,7 @@ public class SmoothScrollAssist
 	public static void SetSmoothingFactor(ScrollViewer scrollViewer, double value) =>
 		scrollViewer.SetValue(SmoothingFactorProperty, value);
 
-	private static void SmoothingFactorChanged(ScrollViewer scrollViewer, AvaloniaPropertyChangedEventArgs e)
+	private static void SmoothingFactorChanged(ScrollViewer scrollViewer, MjonirPropertyChangedEventArgs e)
 	{
 		if (e.NewValue is not double newValue || !Controllers.TryGetValue(scrollViewer, out var controller))
 			return;

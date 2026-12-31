@@ -1,11 +1,11 @@
-﻿using Avalonia;
+﻿using Mjonir;
 using MiniMvvm;
 
 namespace ControlCatalog.ViewModels
 {
     public class ExpanderPageViewModel : ViewModelBase
     {
-        private object _cornerRadius = AvaloniaProperty.UnsetValue;
+        private object _cornerRadius = MjonirProperty.UnsetValue;
         private bool _rounded;
 
         public object CornerRadius
@@ -20,7 +20,7 @@ namespace ControlCatalog.ViewModels
             set
             {
                 if (RaiseAndSetIfChanged(ref _rounded, value))
-                    CornerRadius = _rounded ? new CornerRadius(25) : AvaloniaProperty.UnsetValue;
+                    CornerRadius = _rounded ? new CornerRadius(25) : MjonirProperty.UnsetValue;
             }
         }
     }

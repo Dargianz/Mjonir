@@ -1,0 +1,5 @@
+<Project>
+  <PropertyGroup>
+    <MjonirAllowWebGl2 Condition="'$(MjonirAllowWebGl2)' == ''">true</MjonirAllowWebGl2>
+  </PropertyGroup>
+</Project>

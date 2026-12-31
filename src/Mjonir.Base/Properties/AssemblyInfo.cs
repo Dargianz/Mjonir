@@ -1,0 +1,17 @@
+using Mjonir.Metadata;
+
+[assembly: XmlnsDefinition("https://github.com/Dargianz/Mjonir", "Mjonir")]
+[assembly: XmlnsDefinition("https://github.com/Dargianz/Mjonir", "Mjonir.Animation")]
+[assembly: XmlnsDefinition("https://github.com/Dargianz/Mjonir", "Mjonir.Animation.Easings")]
+[assembly: XmlnsDefinition("https://github.com/Dargianz/Mjonir", "Mjonir.Controls")]
+[assembly: XmlnsDefinition("https://github.com/Dargianz/Mjonir", "Mjonir.Data")]
+[assembly: XmlnsDefinition("https://github.com/Dargianz/Mjonir", "Mjonir.Data.Converters")]
+[assembly: XmlnsDefinition("https://github.com/Dargianz/Mjonir", "Mjonir.Input")]
+[assembly: XmlnsDefinition("https://github.com/Dargianz/Mjonir", "Mjonir.Input.GestureRecognizers")]
+[assembly: XmlnsDefinition("https://github.com/Dargianz/Mjonir", "Mjonir.Input.TextInput")]
+[assembly: XmlnsDefinition("https://github.com/Dargianz/Mjonir", "Mjonir.Layout")]
+[assembly: XmlnsDefinition("https://github.com/Dargianz/Mjonir", "Mjonir.LogicalTree")]
+[assembly: XmlnsDefinition("https://github.com/Dargianz/Mjonir", "Mjonir.Media")]
+[assembly: XmlnsDefinition("https://github.com/Dargianz/Mjonir", "Mjonir.Media.Imaging")]
+[assembly: XmlnsDefinition("https://github.com/Dargianz/Mjonir", "Mjonir.Media.Transformation")]
+[assembly: XmlnsDefinition("https://github.com/Dargianz/Mjonir", "Mjonir.Styling")]

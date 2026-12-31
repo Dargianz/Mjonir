@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections;
-using Avalonia.Animation;
+using Mjonir.Animation;
 using MiniMvvm;
 
 namespace RenderDemo.ViewModels;

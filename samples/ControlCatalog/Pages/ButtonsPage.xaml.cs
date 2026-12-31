@@ -1,6 +1,6 @@
 using System;
 using System.Windows.Input;
-using Avalonia.Interactivity;
+using Mjonir.Interactivity;
 using ControlCatalog.Controls;
 
 namespace ControlCatalog.Pages

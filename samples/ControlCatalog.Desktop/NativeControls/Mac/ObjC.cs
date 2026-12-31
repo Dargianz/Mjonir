@@ -1,6 +1,6 @@
 using System;
 using System.Runtime.InteropServices;
-using Avalonia.Platform.Interop;
+using Mjonir.Platform.Interop;
 
 namespace ControlCatalog.Desktop;
 

@@ -1,12 +1,12 @@
-﻿using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
+﻿using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Controls.Primitives;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;
 
 /// <summary>
-///     Provides attached properties for Avalonia.Controls.MenuItem.
+///     Provides attached properties for Mjonir.Controls.MenuItem.
 /// </summary>
 public static class MenuItemAssist
 {
@@ -14,7 +14,7 @@ public static class MenuItemAssist
     ///     Add menu item label.
     /// </summary>
     public static readonly AttachedProperty<object> LabelProperty =
-        AvaloniaProperty.RegisterAttached<MenuItem, object>("Label", typeof(MenuItem));
+        MjonirProperty.RegisterAttached<MenuItem, object>("Label", typeof(MenuItem));
 
     /// <summary>
     ///     Get the value of the <see cref="LabelProperty" />.
@@ -37,7 +37,7 @@ public static class MenuItemAssist
     ///     Defines an attached property for setting the horizontal offset of a popup.
     /// </summary>
     public static readonly AttachedProperty<double> PopupHorizontalOffsetProperty =
-        AvaloniaProperty.RegisterAttached<MenuItem, double>("PopupHorizontalOffset", typeof(TemplatedControl));
+        MjonirProperty.RegisterAttached<MenuItem, double>("PopupHorizontalOffset", typeof(TemplatedControl));
 
     /// <summary>
     ///     Gets the value of the <see cref="PopupHorizontalOffsetProperty" />.
@@ -63,7 +63,7 @@ public static class MenuItemAssist
     ///     Defines an attached property for setting the vertical offset of a popup.
     /// </summary>
     public static readonly AttachedProperty<double> PopupVerticalOffsetProperty =
-        AvaloniaProperty.RegisterAttached<MenuItem, double>("PopupVerticalOffset", typeof(TemplatedControl));
+        MjonirProperty.RegisterAttached<MenuItem, double>("PopupVerticalOffset", typeof(TemplatedControl));
 
     /// <summary>
     ///     Gets the value of the <see cref="PopupVerticalOffsetProperty" />.
@@ -84,7 +84,7 @@ public static class MenuItemAssist
     ///     Defines an attached property for setting the placement mode of a popup.
     /// </summary>
     public static readonly AttachedProperty<PlacementMode> PopupPlacementProperty =
-        AvaloniaProperty.RegisterAttached<MenuItem, PlacementMode>("PopupPlacement", typeof(TemplatedControl));
+        MjonirProperty.RegisterAttached<MenuItem, PlacementMode>("PopupPlacement", typeof(TemplatedControl));
 
     /// <summary>
     ///     Gets the value of the <see cref="PopupPlacementProperty" />.

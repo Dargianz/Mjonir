@@ -1,6 +1,6 @@
 using System.Linq;
-using Avalonia;
-using Avalonia.Controls;
+using Mjonir;
+using Mjonir.Controls;
 
 namespace IntegrationTestApp.Pages;
 
@@ -13,13 +13,13 @@ public partial class DesktopPage : UserControl
         InitializeComponent();
     }
 
-    private void ToggleTrayIconVisible_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    private void ToggleTrayIconVisible_Click(object? sender, Mjonir.Interactivity.RoutedEventArgs e)
     {
         var icon = TrayIcon.GetIcons(Application.Current!)!.FirstOrDefault()!;
         icon.IsVisible = !icon.IsVisible;
     }
 
-    private void AddDockMenuItem_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    private void AddDockMenuItem_Click(object? sender, Mjonir.Interactivity.RoutedEventArgs e)
     {
         var app = (App)Application.Current!;
         _dockMenuItemCount++;

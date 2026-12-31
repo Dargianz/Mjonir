@@ -1,13 +1,13 @@
-﻿using Avalonia;
+﻿using Mjonir;
 
 namespace Sandbox
 {
     public class Program
     {
-        static void Main(string[] args) => BuildAvaloniaApp()
+        static void Main(string[] args) => BuildMjonirApp()
             .StartWithClassicDesktopLifetime(args);
 
-        public static AppBuilder BuildAvaloniaApp() =>
+        public static AppBuilder BuildMjonirApp() =>
             AppBuilder.Configure<App>()
                 .UsePlatformDetect()
 #if DEBUG

@@ -1,9 +1,9 @@
 using System;
-using Avalonia;
-using Avalonia.Logging;
-using Avalonia.OpenGL;
+using Mjonir;
+using Mjonir.Logging;
+using Mjonir.OpenGL;
 using SkiaSharp;
-using static Avalonia.OpenGL.GlConsts;
+using static Mjonir.OpenGL.GlConsts;
 namespace ControlCatalog.Pages.OpenGl;
 
 internal class OpenGlFbo : IDisposable

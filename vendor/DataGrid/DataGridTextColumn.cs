@@ -5,20 +5,20 @@
 
 #nullable disable
 
-using Avalonia.Input;
-using Avalonia.Interactivity;
-using Avalonia.Media;
+using Mjonir.Input;
+using Mjonir.Interactivity;
+using Mjonir.Media;
 using System;
 using System.ComponentModel;
-using Avalonia.Layout;
-using Avalonia.Markup.Xaml.MarkupExtensions;
-using Avalonia.Controls.Documents;
-using Avalonia.Styling;
+using Mjonir.Layout;
+using Mjonir.Markup.Xaml.MarkupExtensions;
+using Mjonir.Controls.Documents;
+using Mjonir.Styling;
 
-namespace Avalonia.Controls
+namespace Mjonir.Controls
 {
     /// <summary>
-    /// Represents a <see cref="T:Avalonia.Controls.DataGrid" /> column that hosts textual content in its cells.
+    /// Represents a <see cref="T:Mjonir.Controls.DataGrid" /> column that hosts textual content in its cells.
     /// </summary>
 #if !DATAGRID_INTERNAL
     public
@@ -29,7 +29,7 @@ namespace Avalonia.Controls
         private readonly Lazy<ControlTheme> _cellTextBlockTheme;
         
         /// <summary>
-        /// Initializes a new instance of the <see cref="T:Avalonia.Controls.DataGridTextColumn" /> class.
+        /// Initializes a new instance of the <see cref="T:Mjonir.Controls.DataGridTextColumn" /> class.
         /// </summary>
         public DataGridTextColumn()
         {
@@ -133,7 +133,7 @@ namespace Avalonia.Controls
             set => SetValue(ForegroundProperty, value);
         }
 
-        protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+        protected override void OnPropertyChanged(MjonirPropertyChangedEventArgs change)
         {
             base.OnPropertyChanged(change);
 
@@ -162,11 +162,11 @@ namespace Avalonia.Controls
         }
 
         /// <summary>
-        /// Gets a <see cref="T:Avalonia.Controls.TextBox" /> control that is bound to the column's <see cref="P:Avalonia.Controls.DataGridBoundColumn.Binding" /> property value.
+        /// Gets a <see cref="T:Mjonir.Controls.TextBox" /> control that is bound to the column's <see cref="P:Mjonir.Controls.DataGridBoundColumn.Binding" /> property value.
         /// </summary>
         /// <param name="cell">The cell that will contain the generated element.</param>
         /// <param name="dataItem">The data item represented by the row that contains the intended cell.</param>
-        /// <returns>A new <see cref="T:Avalonia.Controls.TextBox" /> control that is bound to the column's <see cref="P:Avalonia.Controls.DataGridBoundColumn.Binding" /> property value.</returns>
+        /// <returns>A new <see cref="T:Mjonir.Controls.TextBox" /> control that is bound to the column's <see cref="P:Mjonir.Controls.DataGridBoundColumn.Binding" /> property value.</returns>
         protected override Control GenerateEditingElementDirect(DataGridCell cell, object dataItem)
         {
             var textBox = new TextBox
@@ -184,11 +184,11 @@ namespace Avalonia.Controls
         }
         
         /// <summary>
-        /// Gets a read-only <see cref="T:Avalonia.Controls.TextBlock" /> element that is bound to the column's <see cref="P:Avalonia.Controls.DataGridBoundColumn.Binding" /> property value.
+        /// Gets a read-only <see cref="T:Mjonir.Controls.TextBlock" /> element that is bound to the column's <see cref="P:Mjonir.Controls.DataGridBoundColumn.Binding" /> property value.
         /// </summary>
         /// <param name="cell">The cell that will contain the generated element.</param>
         /// <param name="dataItem">The data item represented by the row that contains the intended cell.</param>
-        /// <returns>A new, read-only <see cref="T:Avalonia.Controls.TextBlock" /> element that is bound to the column's <see cref="P:Avalonia.Controls.DataGridBoundColumn.Binding" /> property value.</returns>
+        /// <returns>A new, read-only <see cref="T:Mjonir.Controls.TextBlock" /> element that is bound to the column's <see cref="P:Mjonir.Controls.DataGridBoundColumn.Binding" /> property value.</returns>
         protected override Control GenerateElement(DataGridCell cell, object dataItem)
         {
             var textBlockElement = new TextBlock
@@ -251,7 +251,7 @@ namespace Avalonia.Controls
                 throw new ArgumentNullException(nameof(element));
             }
 
-            if (element is AvaloniaObject content)
+            if (element is MjonirObject content)
             {
                 if (propertyName == nameof(FontFamily))
                 {
@@ -276,11 +276,11 @@ namespace Avalonia.Controls
             }
             else
             {
-                throw DataGridError.DataGrid.ValueIsNotAnInstanceOf("element", typeof(AvaloniaObject));
+                throw DataGridError.DataGrid.ValueIsNotAnInstanceOf("element", typeof(MjonirObject));
             }
         }
 
-        private void SyncProperties(AvaloniaObject content)
+        private void SyncProperties(MjonirObject content)
         {
             DataGridHelper.SyncColumnProperty(this, content, FontFamilyProperty);
             DataGridHelper.SyncColumnProperty(this, content, FontSizeProperty);

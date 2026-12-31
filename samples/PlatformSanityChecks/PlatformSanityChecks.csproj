@@ -6,10 +6,10 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\Avalonia.Desktop\Avalonia.Desktop.csproj" />
-    <ProjectReference Include="..\..\src\Avalonia.Fonts.Inter\Avalonia.Fonts.Inter.csproj" />
-    <ProjectReference Include="..\..\src\Avalonia.Themes.Simple\Avalonia.Themes.Simple.csproj" />
-    <ProjectReference Include="..\..\src\Avalonia.X11\Avalonia.X11.csproj" />
+    <ProjectReference Include="..\..\src\Mjonir.Desktop\Mjonir.Desktop.csproj" />
+    <ProjectReference Include="..\..\src\Mjonir.Fonts.Inter\Mjonir.Fonts.Inter.csproj" />
+    <ProjectReference Include="..\..\src\Mjonir.Themes.Simple\Mjonir.Themes.Simple.csproj" />
+    <ProjectReference Include="..\..\src\Mjonir.X11\Mjonir.X11.csproj" />
   </ItemGroup>
 
   <ItemGroup>

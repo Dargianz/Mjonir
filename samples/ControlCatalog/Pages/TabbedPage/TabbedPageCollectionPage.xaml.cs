@@ -1,6 +1,6 @@
 using System.Collections;
-using Avalonia.Controls;
-using Avalonia.Interactivity;
+using Mjonir.Controls;
+using Mjonir.Interactivity;
 
 namespace ControlCatalog.Pages
 {
@@ -28,7 +28,7 @@ namespace ControlCatalog.Pages
                 Header = $"Tab {index + 1}",
                 Content = new StackPanel
                 {
-                    Margin = new Avalonia.Thickness(16),
+                    Margin = new Mjonir.Thickness(16),
                     Spacing = 8,
                     Children =
                     {
@@ -36,14 +36,14 @@ namespace ControlCatalog.Pages
                         {
                             Text = $"Tab {index + 1}",
                             FontSize = 24,
-                            FontWeight = Avalonia.Media.FontWeight.Bold,
-                            Foreground = new Avalonia.Media.SolidColorBrush(Avalonia.Media.Color.Parse(color))
+                            FontWeight = Mjonir.Media.FontWeight.Bold,
+                            Foreground = new Mjonir.Media.SolidColorBrush(Mjonir.Media.Color.Parse(color))
                         },
                         new TextBlock
                         {
                             Text = $"This page was added dynamically (#{index + 1}).",
                             Opacity = 0.7,
-                            TextWrapping = Avalonia.Media.TextWrapping.Wrap
+                            TextWrapping = Mjonir.Media.TextWrapping.Wrap
                         }
                     }
                 }

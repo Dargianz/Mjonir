@@ -1,9 +1,9 @@
 using System.Reactive.Linq;
-using Avalonia;
-using Avalonia.Animation;
-using Avalonia.Controls;
-using Avalonia.Controls.Shapes;
-using Avalonia.Markup.Xaml;
+using Mjonir;
+using Mjonir.Animation;
+using Mjonir.Controls;
+using Mjonir.Controls.Shapes;
+using Mjonir.Markup.Xaml;
 using RenderDemo.ViewModels;
 
 namespace RenderDemo.Pages;
@@ -18,6 +18,6 @@ public class AnimationSpeedPage : UserControl
 
     private void InitializeComponent()
     {
-        AvaloniaXamlLoader.Load(this);
+        MjonirXamlLoader.Load(this);
     }
 }

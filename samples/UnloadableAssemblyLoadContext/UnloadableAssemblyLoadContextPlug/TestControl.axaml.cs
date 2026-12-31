@@ -1,20 +1,20 @@
-﻿using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
+﻿using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Controls.Primitives;
 
 namespace UnloadableAssemblyLoadContextPlug;
 
 public class TestControl : TemplatedControl
 {
     public static readonly StyledProperty<string> TextProperty =
-        AvaloniaProperty.Register<TestControl, string>(nameof(Text), "Plugin control");
+        MjonirProperty.Register<TestControl, string>(nameof(Text), "Plugin control");
 
     public static readonly DirectProperty<TestControl, int> CountProperty =
-        AvaloniaProperty.RegisterDirect<TestControl, int>(nameof(Count), control => control.Count,
+        MjonirProperty.RegisterDirect<TestControl, int>(nameof(Count), control => control.Count,
             (control, value) => control.Count = value);
 
     public static readonly AttachedProperty<int> PriorityProperty =
-        AvaloniaProperty.RegisterAttached<TestControl, Control, int>("Priority", inherits: true);
+        MjonirProperty.RegisterAttached<TestControl, Control, int>("Priority", inherits: true);
 
     private int _count;
 

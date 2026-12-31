@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Windows.Input;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Input;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Input;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;
@@ -18,7 +18,7 @@ public class SmartKeyBinding : KeyBinding, ICommand
     ///     The styled property for the smart command that will be executed.
     /// </summary>
     public static readonly StyledProperty<ICommand> SmartCommandProperty =
-        AvaloniaProperty.Register<SmartKeyBinding, ICommand>(nameof(SmartCommand));
+        MjonirProperty.Register<SmartKeyBinding, ICommand>(nameof(SmartCommand));
 
     /// <summary>
     ///     Gets or sets the command that will be executed when the key binding is triggered.

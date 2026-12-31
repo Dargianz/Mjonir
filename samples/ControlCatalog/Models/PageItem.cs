@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
-using Avalonia.Controls;
-using Avalonia.Media;
+using Mjonir.Controls;
+using Mjonir.Media;
 using ControlCatalog.Controls;
 using MiniMvvm;
 

@@ -1,11 +1,11 @@
 ﻿using Android.App;
 using Android.Runtime;
-using Avalonia.Android;
+using Mjonir.Android;
 
 namespace SafeAreaDemo.Android
 {
     [Application]
-    public class Application : AvaloniaAndroidApplication<App>
+    public class Application : MjonirAndroidApplication<App>
     {
         protected Application(nint javaReference, JniHandleOwnership transfer) : base(javaReference, transfer)
         {

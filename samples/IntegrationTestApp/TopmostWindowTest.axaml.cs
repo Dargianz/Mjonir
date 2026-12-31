@@ -1,9 +1,9 @@
 using System;
 using System.Runtime.InteropServices;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Interactivity;
-using Avalonia.Threading;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Interactivity;
+using Mjonir.Threading;
 
 namespace IntegrationTestApp;
 

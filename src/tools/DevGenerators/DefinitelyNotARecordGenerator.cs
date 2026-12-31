@@ -11,7 +11,7 @@ namespace DevGenerators;
 [Generator(LanguageNames.CSharp)]
 public class DefinitelyNotARecordGenerator : IIncrementalGenerator
 {
-    const string AttributeFullName = "global::Avalonia.SourceGenerator.DefinitelyNotARecordAttribute";
+    const string AttributeFullName = "global::Mjonir.SourceGenerator.DefinitelyNotARecordAttribute";
 
     public void Initialize(IncrementalGeneratorInitializationContext context)
     {

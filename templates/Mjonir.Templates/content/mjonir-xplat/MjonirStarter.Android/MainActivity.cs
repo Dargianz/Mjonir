@@ -1,13 +1,13 @@
 using Android.App;
 using Android.Content.PM;
 using Android.Runtime;
-using Avalonia;
-using Avalonia.Android;
+using Mjonir;
+using Mjonir.Android;
 
 namespace MjonirStarter.Android;
 
 [Application]
-public sealed class MainApplication : AvaloniaAndroidApplication<App>
+public sealed class MainApplication : MjonirAndroidApplication<App>
 {
     public MainApplication(nint handle, JniHandleOwnership ownership) : base(handle, ownership)
     {
@@ -19,6 +19,6 @@ public sealed class MainApplication : AvaloniaAndroidApplication<App>
 
 [Activity(Label = "MjonirStarter", Theme = "@android:style/Theme.Material.Light.NoActionBar",
     MainLauncher = true, ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.ScreenSize | ConfigChanges.UiMode)]
-public sealed class MainActivity : AvaloniaMainActivity
+public sealed class MainActivity : MjonirMainActivity
 {
 }

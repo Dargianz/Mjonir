@@ -4,7 +4,7 @@
     <TargetFramework>$(AvsCurrentTargetFramework)</TargetFramework>
     <NoWarn>$(NoWarn);AVP1012;AVLN3001</NoWarn>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <IncludeAvaloniaGenerators>true</IncludeAvaloniaGenerators>
+    <IncludeMjonirGenerators>true</IncludeMjonirGenerators>
   </PropertyGroup>
 
   <PropertyGroup>
@@ -15,8 +15,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <AvaloniaResource Include="$(SharedAssetsPath)\icon.ico" Link="Assets\icon.ico" />
-    <AvaloniaResource Include="Assets\*" />
+    <MjonirResource Include="$(SharedAssetsPath)\icon.ico" Link="Assets\icon.ico" />
+    <MjonirResource Include="Assets\*" />
   </ItemGroup>
 
   <ItemGroup>
@@ -25,8 +25,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\Avalonia.Themes.Fluent\Avalonia.Themes.Fluent.csproj" />
-    <ProjectReference Include="..\..\src\Avalonia.Fonts.Inter\Avalonia.Fonts.Inter.csproj" />
+    <ProjectReference Include="..\..\src\Mjonir.Themes.Fluent\Mjonir.Themes.Fluent.csproj" />
+    <ProjectReference Include="..\..\src\Mjonir.Fonts.Inter\Mjonir.Fonts.Inter.csproj" />
     <ProjectReference Include="..\MiniMvvm\MiniMvvm.csproj" />
   </ItemGroup>
 

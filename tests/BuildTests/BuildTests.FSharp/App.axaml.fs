@@ -1,14 +1,14 @@
 namespace BuildTests
 
-open Avalonia
-open Avalonia.Controls.ApplicationLifetimes
-open Avalonia.Markup.Xaml
+open Mjonir
+open Mjonir.Controls.ApplicationLifetimes
+open Mjonir.Markup.Xaml
 
 type App() =
     inherit Application()
 
     override this.Initialize() =
-        AvaloniaXamlLoader.Load(this)
+        MjonirXamlLoader.Load(this)
 
     override this.OnFrameworkInitializationCompleted() =
         match this.ApplicationLifetime with

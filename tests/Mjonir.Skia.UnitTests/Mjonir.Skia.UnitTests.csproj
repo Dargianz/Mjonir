@@ -1,0 +1,37 @@
+﻿<Project Sdk="Microsoft.NET.Sdk" ToolsVersion="15.0">
+  <PropertyGroup>
+    <TargetFramework>$(AvsCurrentTargetFramework)</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <Import Project="..\..\build\UnitTests.NetCore.targets" />
+  <Import Project="..\..\build\XUnit.props" />
+  <Import Project="..\..\build\SharedVersion.props" />
+  <Import Project="..\..\build\NullableEnable.props" />
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Reactive.Testing" />
+    <PackageReference Include="Moq" />
+    <PackageReference Include="System.Reactive" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\Mjonir.RenderTests\Assets\**\*.ttf" LinkBase="Assets" />
+    <None Remove="Fonts\**\*.ttf" />
+    <EmbeddedResource Include="Fonts\**\*.ttf" />
+    <!-- A Type 1 font has no table directory, which FreeType loads on Linux only. -->
+    <EmbeddedResource Include="Fonts\**\*.pfa" />
+    <!-- The headless platform's default font, reused here to cover fonts without a space glyph. -->
+    <EmbeddedResource Include="..\..\src\Headless\Mjonir.Headless\BareMinimum.ttf" LinkBase="Fonts" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Mjonir.Base\Mjonir.Base.csproj" />
+    <ProjectReference Include="..\..\src\Mjonir.Controls\Mjonir.Controls.csproj" />
+    <ProjectReference Include="..\..\src\Mjonir.Fonts.Inter\Mjonir.Fonts.Inter.csproj" />
+    <ProjectReference Include="..\..\src\Skia\Mjonir.Skia\Mjonir.Skia.csproj" />
+    <ProjectReference Include="..\Mjonir.UnitTests\Mjonir.UnitTests.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Update="..\Mjonir.RenderTests\Assets\Inter-Regular.ttf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </EmbeddedResource>
+  </ItemGroup>
+</Project>

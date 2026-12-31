@@ -3,12 +3,12 @@
 // Please see http://go.microsoft.com/fwlink/?LinkID=131993 for details.
 // All other rights reserved.
 
-using Avalonia.Utilities;
+using Mjonir.Utilities;
 using System;
 using System.ComponentModel;
 using System.Globalization;
 
-namespace Avalonia.Controls
+namespace Mjonir.Controls
 {
 #if !DATAGRID_INTERNAL
     public
@@ -23,7 +23,7 @@ namespace Avalonia.Controls
     }
 
     /// <summary>
-    /// Represents the lengths of elements within the <see cref="T:Avalonia.Controls.DataGrid" /> control.
+    /// Represents the lengths of elements within the <see cref="T:Mjonir.Controls.DataGrid" /> control.
     /// </summary>
     [TypeConverter(typeof(DataGridLengthConverter))]
 #if !DATAGRID_INTERNAL
@@ -46,7 +46,7 @@ namespace Avalonia.Controls
         internal const double DATAGRIDLENGTH_DefaultValue = 1.0;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="T:Avalonia.Controls.DataGridLength" /> class. 
+        /// Initializes a new instance of the <see cref="T:Mjonir.Controls.DataGridLength" /> class.
         /// </summary>
         /// <param name="value"></param>
         public DataGridLength(double value)
@@ -137,10 +137,10 @@ namespace Avalonia.Controls
         }
 
         /// <summary>
-        /// Gets a <see cref="T:Avalonia.Controls.DataGridLength" /> structure that represents the standard automatic sizing mode.
+        /// Gets a <see cref="T:Mjonir.Controls.DataGridLength" /> structure that represents the standard automatic sizing mode.
         /// </summary>
         /// <returns>
-        /// A <see cref="T:Avalonia.Controls.DataGridLength" /> structure that represents the standard automatic sizing mode.
+        /// A <see cref="T:Mjonir.Controls.DataGridLength" /> structure that represents the standard automatic sizing mode.
         /// </returns>
         public static DataGridLength Auto
         {
@@ -231,10 +231,10 @@ namespace Avalonia.Controls
         }
 
         /// <summary>
-        /// Gets a <see cref="T:Avalonia.Controls.DataGridLength" /> structure that represents the cell-based automatic sizing mode.
+        /// Gets a <see cref="T:Mjonir.Controls.DataGridLength" /> structure that represents the cell-based automatic sizing mode.
         /// </summary>
         /// <returns>
-        /// A <see cref="T:Avalonia.Controls.DataGridLength" /> structure that represents the cell-based automatic sizing mode.
+        /// A <see cref="T:Mjonir.Controls.DataGridLength" /> structure that represents the cell-based automatic sizing mode.
         /// </returns>
         public static DataGridLength SizeToCells
         {
@@ -245,10 +245,10 @@ namespace Avalonia.Controls
         }
 
         /// <summary>
-        /// Gets a <see cref="T:Avalonia.Controls.DataGridLength" /> structure that represents the header-based automatic sizing mode.
+        /// Gets a <see cref="T:Mjonir.Controls.DataGridLength" /> structure that represents the header-based automatic sizing mode.
         /// </summary>
         /// <returns>
-        /// A <see cref="T:Avalonia.Controls.DataGridLength" /> structure that represents the header-based automatic sizing mode.
+        /// A <see cref="T:Mjonir.Controls.DataGridLength" /> structure that represents the header-based automatic sizing mode.
         /// </returns>
         public static DataGridLength SizeToHeader
         {
@@ -259,7 +259,7 @@ namespace Avalonia.Controls
         }
 
         /// <summary>
-        /// Gets the <see cref="T:Avalonia.Controls.DataGridLengthUnitType" /> that represents the current sizing mode.
+        /// Gets the <see cref="T:Mjonir.Controls.DataGridLengthUnitType" /> that represents the current sizing mode.
         /// </summary>
         public DataGridLengthUnitType UnitType
         {
@@ -270,10 +270,10 @@ namespace Avalonia.Controls
         }
 
         /// <summary>
-        /// Gets the absolute value of the <see cref="T:Avalonia.Controls.DataGridLength" /> in pixels.
+        /// Gets the absolute value of the <see cref="T:Mjonir.Controls.DataGridLength" /> in pixels.
         /// </summary>
         /// <returns>
-        /// The absolute value of the <see cref="T:Avalonia.Controls.DataGridLength" /> in pixels.
+        /// The absolute value of the <see cref="T:Mjonir.Controls.DataGridLength" /> in pixels.
         /// </returns>
         public double Value
         {

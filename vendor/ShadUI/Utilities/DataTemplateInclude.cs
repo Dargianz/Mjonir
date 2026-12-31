@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Linq;
-using Avalonia.Controls;
-using Avalonia.Controls.Templates;
-using Avalonia.Markup.Xaml;
+using Mjonir.Controls;
+using Mjonir.Controls.Templates;
+using Mjonir.Markup.Xaml;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;
@@ -31,7 +31,7 @@ public class DataTemplateInclude : IDataTemplate
             if (_loaded != null) return _loaded;
 
             _isLoading = true;
-            _loaded = (DataTemplates)AvaloniaXamlLoader.Load(Source);
+            _loaded = (DataTemplates)MjonirXamlLoader.Load(Source);
             _isLoading = false;
 
             return _loaded;

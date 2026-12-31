@@ -1,13 +1,13 @@
 using System;
 using System.Diagnostics;
 using System.Linq;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Media;
-using Avalonia.Platform;
-using Avalonia.Rendering.SceneGraph;
-using Avalonia.Skia;
-using Avalonia.Threading;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Media;
+using Mjonir.Platform;
+using Mjonir.Rendering.SceneGraph;
+using Mjonir.Skia;
+using Mjonir.Threading;
 using SkiaSharp;
 
 namespace RenderDemo.Pages

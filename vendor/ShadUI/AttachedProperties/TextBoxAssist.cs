@@ -1,7 +1,7 @@
 ﻿using System.Linq;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Data;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Data;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;
@@ -11,7 +11,7 @@ namespace ShadUI;
 /// </summary>
 /// <remarks>
 ///     The TextBoxAssist class offers attached properties that can be used to extend the functionality
-///     of standard TextBox controls in Avalonia applications. Currently, it provides number formatting
+///     of standard TextBox controls in Mjonir applications. Currently, it provides number formatting
 ///     capabilities that automatically format numeric input according to specified format strings when
 ///     the TextBox loses focus.
 ///     Example usage in XAML:
@@ -37,7 +37,7 @@ public class TextBoxAssist
     ///     Supports standard numeric format strings including currency (C), percentage (P), etc.
     /// </remarks>
     public static readonly AttachedProperty<string> FormatNumberProperty =
-        AvaloniaProperty.RegisterAttached<TextBoxAssist, TextBox, string>(
+        MjonirProperty.RegisterAttached<TextBoxAssist, TextBox, string>(
             "FormatNumber", string.Empty, false, BindingMode.OneTime);
 
     /// <summary>
@@ -45,7 +45,7 @@ public class TextBoxAssist
     /// </summary>
     /// <param name="element">The TextBox element to set the format on.</param>
     /// <param name="value">The format string to apply (e.g., "C2", "P0", "N1").</param>
-    public static void SetFormatNumber(AvaloniaObject element, string value)
+    public static void SetFormatNumber(MjonirObject element, string value)
     {
         element.SetValue(FormatNumberProperty, value);
     }
@@ -55,12 +55,12 @@ public class TextBoxAssist
     /// </summary>
     /// <param name="element">The TextBox element to get the format from.</param>
     /// <returns>The format string applied to the TextBox.</returns>
-    public static string GetFormatNumber(AvaloniaObject element)
+    public static string GetFormatNumber(MjonirObject element)
     {
         return element.GetValue(FormatNumberProperty);
     }
 
-    private static void HandleFormatNumberChanged(AvaloniaObject element, AvaloniaPropertyChangedEventArgs args)
+    private static void HandleFormatNumberChanged(MjonirObject element, MjonirPropertyChangedEventArgs args)
     {
         if (element is not TextBox textBox) return;
 
@@ -112,7 +112,7 @@ public class TextBoxAssist
     /// </code>
     /// </remarks>
     public static readonly AttachedProperty<bool> ClearableProperty =
-        AvaloniaProperty.RegisterAttached<TextBoxAssist, TextBox, bool>("Clearable");
+        MjonirProperty.RegisterAttached<TextBoxAssist, TextBox, bool>("Clearable");
 
     /// <summary>
     ///     Sets whether the specified TextBox should display a clear button.

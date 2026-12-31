@@ -1,6 +1,6 @@
 using System;
-using Avalonia;
-using Avalonia.Controls;
+using Mjonir;
+using Mjonir.Controls;
 
 namespace ControlCatalog.Controls
 {
@@ -13,7 +13,7 @@ namespace ControlCatalog.Controls
     public class SamplePage : ContentPage
     {
         public static readonly StyledProperty<string?> DescriptionProperty =
-            AvaloniaProperty.Register<SamplePage, string?>(nameof(Description));
+            MjonirProperty.Register<SamplePage, string?>(nameof(Description));
 
         /// <summary>
         /// One or two sentences saying what the control is for. Shown under the page title.

@@ -4,17 +4,17 @@ using System.Globalization;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Headless;
-using Avalonia.LinuxFramebuffer;
-using Avalonia.LinuxFramebuffer.Output;
-using Avalonia.LogicalTree;
-using Avalonia.Platform;
-using Avalonia.Rendering.Composition;
-using Avalonia.Threading;
-using Avalonia.Vulkan;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Controls.ApplicationLifetimes;
+using Mjonir.Headless;
+using Mjonir.LinuxFramebuffer;
+using Mjonir.LinuxFramebuffer.Output;
+using Mjonir.LogicalTree;
+using Mjonir.Platform;
+using Mjonir.Rendering.Composition;
+using Mjonir.Threading;
+using Mjonir.Vulkan;
 using ControlCatalog.Pages;
 
 namespace ControlCatalog.Desktop
@@ -35,7 +35,7 @@ namespace ControlCatalog.Desktop
                 }
             }
 
-            var builder = BuildAvaloniaApp();
+            var builder = BuildMjonirApp();
 
             double GetScaling()
             {
@@ -75,7 +75,7 @@ namespace ControlCatalog.Desktop
             else if (args.Contains("--full-headless"))
             {
                 return builder
-                    .UseHeadless(new AvaloniaHeadlessPlatformOptions
+                    .UseHeadless(new MjonirHeadlessPlatformOptions
                     {
                         UseHeadlessDrawing = true
                     })
@@ -139,7 +139,7 @@ namespace ControlCatalog.Desktop
         /// <summary>
         /// This method is needed for IDE previewer infrastructure
         /// </summary>
-        public static AppBuilder BuildAvaloniaApp()
+        public static AppBuilder BuildMjonirApp()
             => AppBuilder.Configure<App>()
                 .UsePlatformDetect()
                 .WithDataAnnotationsValidation()

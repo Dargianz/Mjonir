@@ -1,7 +1,7 @@
 using System.Linq;
-using Avalonia.Controls;
-using Avalonia.Input.GestureRecognizers;
-using Avalonia.Interactivity;
+using Mjonir.Controls;
+using Mjonir.Input.GestureRecognizers;
+using Mjonir.Interactivity;
 
 namespace ControlCatalog.Pages
 {

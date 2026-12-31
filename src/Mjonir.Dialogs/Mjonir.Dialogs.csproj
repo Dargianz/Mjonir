@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(AvsCurrentTargetFramework);$(AvsLegacyTargetFrameworks)</TargetFrameworks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <MjonirResource Include="**/*.xaml" />
+  </ItemGroup>
+
+  <Import Project="..\..\build\BuildTargets.targets" />
+
+  <ItemGroup>
+    <ProjectReference Include="..\Markup\Mjonir.Markup.Xaml\Mjonir.Markup.Xaml.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- For managed dialogs dev testing -->
+    <InternalsVisibleTo Include="ControlCatalog, PublicKey=$(MjonirPublicKey)" />
+    <InternalsVisibleTo Include="Mjonir.X11, PublicKey=$(MjonirPublicKey)" />
+    <InternalsVisibleTo Include="Mjonir.Wayland, PublicKey=$(MjonirPublicKey)" />
+  </ItemGroup>
+
+  <Import Project="..\..\build\DevAnalyzers.props" />
+  <Import Project="..\..\build\TrimmingEnable.props" />
+  <Import Project="..\..\build\NullableEnable.props" />
+</Project>

@@ -1,4 +1,4 @@
-﻿using Avalonia.Controls.Primitives;
+﻿using Mjonir.Controls.Primitives;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;

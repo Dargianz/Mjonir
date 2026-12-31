@@ -1,10 +1,10 @@
 using System.Collections.ObjectModel;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.Templates;
-using Avalonia.Interactivity;
-using Avalonia.Layout;
-using Avalonia.Media;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Controls.Templates;
+using Mjonir.Interactivity;
+using Mjonir.Layout;
+using Mjonir.Media;
 
 namespace ControlCatalog.Pages
 {

@@ -1,7 +1,7 @@
-using Avalonia.Automation.Peers;
-using Avalonia.Controls.Primitives;
+using Mjonir.Automation.Peers;
+using Mjonir.Controls.Primitives;
 
-namespace Avalonia.Controls.Automation.Peers;
+namespace Mjonir.Controls.Automation.Peers;
 
 #if !DATAGRID_INTERNAL
 public

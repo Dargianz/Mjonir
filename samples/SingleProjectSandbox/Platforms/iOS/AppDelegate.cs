@@ -1,6 +1,6 @@
 using Foundation;
-using Avalonia;
-using Avalonia.iOS;
+using Mjonir;
+using Mjonir.iOS;
 using UIKit;
 
 namespace SingleProjectSandbox;
@@ -9,10 +9,10 @@ namespace SingleProjectSandbox;
 // User Interface of the application, as well as listening (and optionally responding) to 
 // application events from iOS.
 [Register("AppDelegate")]
-public class AppDelegate : AvaloniaAppDelegate<App>
+public class AppDelegate : MjonirAppDelegate<App>
 {
     protected override AppBuilder CreateAppBuilder() =>
-        App.BuildAvaloniaApp().UseiOS();
+        App.BuildMjonirApp().UseiOS();
 
     // This is the main entry point of the application.
     internal static void Main(string[] args)

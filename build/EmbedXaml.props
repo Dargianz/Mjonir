@@ -5,8 +5,8 @@
       <DependentUpon>%(Filename)</DependentUpon>
     </Compile>
     <None Remove="**\*.xaml"/>
-    <AvaloniaResource Include="**\*.xaml">
+    <MjonirResource Include="**\*.xaml">
       <SubType>Designer</SubType>
-    </AvaloniaResource>
+    </MjonirResource>
   </ItemGroup>
 </Project>

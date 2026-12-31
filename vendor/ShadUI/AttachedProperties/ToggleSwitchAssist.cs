@@ -1,11 +1,11 @@
-using Avalonia;
-using Avalonia.Controls;
+using Mjonir;
+using Mjonir.Controls;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;
 
 /// <summary>
-///     Useful extensions for the <see cref="Avalonia.Controls.ToggleSwitch" /> class.
+///     Useful extensions for the <see cref="Mjonir.Controls.ToggleSwitch" /> class.
 /// </summary>
 public static class ToggleSwitchAssist
 {
@@ -13,7 +13,7 @@ public static class ToggleSwitchAssist
     ///     Determines whether the toggle switch on/of content is right-aligned.
     /// </summary>
     public static readonly AttachedProperty<bool> RightAlignedContentProperty =
-        AvaloniaProperty.RegisterAttached<ToggleSwitch, bool>("RightAlignedContent",
+        MjonirProperty.RegisterAttached<ToggleSwitch, bool>("RightAlignedContent",
             typeof(ToggleSwitch));
 
     /// <summary>

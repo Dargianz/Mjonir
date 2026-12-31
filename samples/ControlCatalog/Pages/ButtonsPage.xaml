@@ -1,4 +1,4 @@
-<controls:SamplePage xmlns="https://github.com/avaloniaui"
+<controls:SamplePage xmlns="https://github.com/Dargianz/Mjonir"
                      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                      xmlns:controls="using:ControlCatalog.Controls"
                      xmlns:pages="using:ControlCatalog.Pages"
@@ -141,13 +141,13 @@
 
       <controls:SampleSection Header="HyperlinkButton"
                                     Description="A link-styled button that opens NavigateUri in the default browser and remembers whether it has been visited."
-                                    Code="&lt;HyperlinkButton Content=&quot;Avalonia Docs&quot; NavigateUri=&quot;https://docs.avaloniaui.net&quot; /&gt;">
+                                    Code="&lt;HyperlinkButton Content=&quot;Mjonir Docs&quot; NavigateUri=&quot;https://docs.avaloniaui.net&quot; /&gt;">
               <StackPanel Spacing="8">
                 <StackPanel Orientation="Horizontal" Spacing="12">
                   <HyperlinkButton x:Name="EnabledHyperlinkButton"
                                    VerticalAlignment="Center"
                                    NavigateUri="https://docs.avaloniaui.net/docs/welcome">
-                    <TextBlock Text="Avalonia Docs" />
+                    <TextBlock Text="Mjonir Docs" />
                 </HyperlinkButton>
                 <CheckBox IsChecked="{Binding #EnabledHyperlinkButton.IsVisited}"
                           Content="IsVisited"

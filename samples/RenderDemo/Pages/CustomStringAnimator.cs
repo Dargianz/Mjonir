@@ -1,6 +1,6 @@
 ﻿using System;
-using Avalonia.Animation;
-using Avalonia.Animation.Animators;
+using Mjonir.Animation;
+using Mjonir.Animation.Animators;
 
 namespace RenderDemo.Pages
 {

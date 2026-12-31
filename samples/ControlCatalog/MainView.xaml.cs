@@ -1,9 +1,9 @@
 using System;
 using System.Threading.Tasks;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Input;
-using Avalonia.Styling;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Input;
+using Mjonir.Styling;
 using ControlCatalog.ViewModels;
 
 namespace ControlCatalog
@@ -23,7 +23,7 @@ namespace ControlCatalog
 
         protected override Type StyleKeyOverride => typeof(MainView);
 
-        private void MainView_Loaded(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        private void MainView_Loaded(object? sender, Mjonir.Interactivity.RoutedEventArgs e)
         {
             if (DataContext is not MainWindowViewModel vm)
                 return;
@@ -37,7 +37,7 @@ namespace ControlCatalog
             }
         }
 
-        private void MainView_Unloaded(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        private void MainView_Unloaded(object? sender, Mjonir.Interactivity.RoutedEventArgs e)
         {
             SizeChanged -= OnDrawerSizeChanged;
             _lastAppliedMode = null;
@@ -148,7 +148,7 @@ namespace ControlCatalog
             }
         }
 
-        private async void AvaloniaIcon_OnTapped(object? sender, TappedEventArgs e)
+        private async void MjonirIcon_OnTapped(object? sender, TappedEventArgs e)
         {
             await TopLevel.GetTopLevel(this)!.Launcher.LaunchUriAsync(new Uri("https://avaloniaui.net/"));
         }

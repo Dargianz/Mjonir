@@ -1,12 +1,12 @@
-using Avalonia;
+using Mjonir;
 
 namespace SingleProjectSandbox;
 
 internal static class Program
 {
     internal static int Main(string[] args) =>
-        App.BuildAvaloniaApp()
-            .UseAvaloniaNative()
+        App.BuildMjonirApp()
+            .UseMjonirNative()
             .UseSkia()
             .StartWithClassicDesktopLifetime(args);
 }

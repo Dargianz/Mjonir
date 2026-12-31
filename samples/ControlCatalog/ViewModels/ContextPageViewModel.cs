@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Threading.Tasks;
-using Avalonia.Controls;
-using Avalonia.VisualTree;
+using Mjonir.Controls;
+using Mjonir.VisualTree;
 using MiniMvvm;
 
 namespace ControlCatalog.ViewModels
@@ -53,7 +53,7 @@ namespace ControlCatalog.ViewModels
             if (window == null)
                 return;
 
-            var result = await window.StorageProvider.OpenFilePickerAsync(new Avalonia.Platform.Storage.FilePickerOpenOptions() { AllowMultiple = true });
+            var result = await window.StorageProvider.OpenFilePickerAsync(new Mjonir.Platform.Storage.FilePickerOpenOptions() { AllowMultiple = true });
 
             foreach (var file in result)
             {

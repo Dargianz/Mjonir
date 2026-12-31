@@ -20,14 +20,14 @@ namespace DevGenerators;
 [Generator(LanguageNames.CSharp)]
 public sealed class CrossThreadProxyGenerator : IIncrementalGenerator
 {
-    private const string ProxyAttributeName = "Avalonia.SourceGenerator.GenerateCrossThreadProxyAttribute";
-    private const string ReturnTaskAttributeName = "global::Avalonia.SourceGenerator.GenerateCrossThreadProxyReturnTaskAttribute";
+    private const string ProxyAttributeName = "Mjonir.SourceGenerator.GenerateCrossThreadProxyAttribute";
+    private const string ReturnTaskAttributeName = "global::Mjonir.SourceGenerator.GenerateCrossThreadProxyReturnTaskAttribute";
 
     private static readonly DiagnosticDescriptor MarshallerMismatchDescriptor = new(
         id: "AVPROXY001",
         title: "Cross-thread proxy marshaller type mismatch",
         messageFormat: "Parameter '{0}' of method '{1}' has type '{2}' which uses marshaller type '{3}', but the containing interface uses '{4}'. Interfaces with different marshaller types belong to different threads and cannot be passed across proxy boundaries.",
-        category: "Avalonia.SourceGenerator",
+        category: "Mjonir.SourceGenerator",
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
 

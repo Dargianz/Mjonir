@@ -1,0 +1,15 @@
+{
+  "profiles": {
+    "Mjonir.Benchmarks": {
+      "commandName": "Project"
+    },
+    "Mjonir.Benchmarks (in-process)": {
+      "commandName": "Project",
+      "commandLineArgs": "--inprocess"
+    },
+    "Mjonir.Benchmarks (debug)": {
+      "commandName": "Project",
+      "commandLineArgs": "--debug"
+    }
+  }
+}

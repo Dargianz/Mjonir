@@ -1,9 +1,9 @@
 ﻿using System;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Media;
-using Avalonia.Rendering.SceneGraph;
-using Avalonia.Threading;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Media;
+using Mjonir.Rendering.SceneGraph;
+using Mjonir.Threading;
 
 namespace RenderDemo.Controls
 {
@@ -23,7 +23,7 @@ namespace RenderDemo.Controls
         }
 
         public static readonly StyledProperty<double> AngleProperty =
-            AvaloniaProperty.Register<LineBoundsDemoControl, double>(nameof(Angle));        
+            MjonirProperty.Register<LineBoundsDemoControl, double>(nameof(Angle));
 
         public double Angle
         {

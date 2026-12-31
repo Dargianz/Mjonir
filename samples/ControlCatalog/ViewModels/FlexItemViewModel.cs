@@ -1,7 +1,7 @@
 ﻿using System;
-using Avalonia.Controls;
-using Avalonia.Layout;
-using Avalonia.Media;
+using Mjonir.Controls;
+using Mjonir.Layout;
+using Mjonir.Media;
 using MiniMvvm;
 
 namespace ControlCatalog.ViewModels

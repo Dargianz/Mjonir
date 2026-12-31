@@ -1,5 +1,5 @@
-using Avalonia.Controls;
-using Avalonia.Media;
+using Mjonir.Controls;
+using Mjonir.Media;
 
 namespace ControlCatalog.Pages
 {
@@ -26,8 +26,8 @@ namespace ControlCatalog.Pages
                 case "Gradient":
                     LiveBar.Background = new LinearGradientBrush
                     {
-                        StartPoint = new Avalonia.RelativePoint(0, 0, Avalonia.RelativeUnit.Relative),
-                        EndPoint = new Avalonia.RelativePoint(1, 0, Avalonia.RelativeUnit.Relative),
+                        StartPoint = new Mjonir.RelativePoint(0, 0, Mjonir.RelativeUnit.Relative),
+                        EndPoint = new Mjonir.RelativePoint(1, 0, Mjonir.RelativeUnit.Relative),
                         GradientStops =
                         {
                             new GradientStop(Color.Parse("#3F51B5"), 0),
@@ -58,23 +58,23 @@ namespace ControlCatalog.Pages
             LiveBar.ClearValue(ForegroundProperty);
         }
 
-        private void OnRadiusChanged(object? sender, Avalonia.Controls.Primitives.RangeBaseValueChangedEventArgs e)
+        private void OnRadiusChanged(object? sender, Mjonir.Controls.Primitives.RangeBaseValueChangedEventArgs e)
         {
             if (LiveBar == null)
                 return;
             
             var r = (int)RadiusSlider.Value;
-            LiveBar.CornerRadius = new Avalonia.CornerRadius(r);
+            LiveBar.CornerRadius = new Mjonir.CornerRadius(r);
             RadiusLabel.Text = $"{r}";
         }
 
-        private void OnBorderChanged(object? sender, Avalonia.Controls.Primitives.RangeBaseValueChangedEventArgs e)
+        private void OnBorderChanged(object? sender, Mjonir.Controls.Primitives.RangeBaseValueChangedEventArgs e)
         {
             if (LiveBar == null)
                 return;
             
             var t = (int)BorderSlider.Value;
-            LiveBar.BorderThickness = new Avalonia.Thickness(t);
+            LiveBar.BorderThickness = new Mjonir.Thickness(t);
             BorderLabel.Text = $"{t}";
             if (t > 0)
                 LiveBar.BorderBrush = Brushes.Gray;

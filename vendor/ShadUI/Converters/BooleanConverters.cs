@@ -1,5 +1,5 @@
-﻿using Avalonia.Controls;
-using Avalonia.Data.Converters;
+﻿using Mjonir.Controls;
+using Mjonir.Data.Converters;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;

@@ -6,7 +6,7 @@
 using System;
 using System.Globalization;
 
-namespace Avalonia.Controls
+namespace Mjonir.Controls
 {
 
     internal static class DataGridError

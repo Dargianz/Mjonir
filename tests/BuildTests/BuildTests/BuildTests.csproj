@@ -3,10 +3,10 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
-    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <MjonirUseCompiledBindingsByDefault>true</MjonirUseCompiledBindingsByDefault>
     <EnableDefaultItems>false</EnableDefaultItems>
   </PropertyGroup>
 
-  <Import Project="../IncludeBuildTestsAvaloniaItems.props" />
+  <Import Project="../IncludeBuildTestsMjonirItems.props" />
 
 </Project>

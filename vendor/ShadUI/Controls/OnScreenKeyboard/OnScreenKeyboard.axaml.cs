@@ -2,15 +2,15 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
-using Avalonia;
-using Avalonia.Automation;
-using Avalonia.Controls;
-using Avalonia.Input;
-using Avalonia.Media;
-using Avalonia.Styling;
-using Avalonia.Threading;
-using Avalonia.VisualTree;
-using IconPath = Avalonia.Controls.Shapes.Path;
+using Mjonir;
+using Mjonir.Automation;
+using Mjonir.Controls;
+using Mjonir.Input;
+using Mjonir.Media;
+using Mjonir.Styling;
+using Mjonir.Threading;
+using Mjonir.VisualTree;
+using IconPath = Mjonir.Controls.Shapes.Path;
 
 namespace ShadUI;
 
@@ -23,7 +23,7 @@ public enum OnScreenKeyboardMode
     Symbols
 }
 
-/// <summary>A dockable touch keyboard that edits an Avalonia <see cref="TextBox"/>.</summary>
+/// <summary>A dockable touch keyboard that edits an Mjonir <see cref="TextBox"/>.</summary>
 public sealed partial class OnScreenKeyboard : UserControl
 {
     private const double AlternativeKeyHeight = 30;
@@ -32,19 +32,19 @@ public sealed partial class OnScreenKeyboard : UserControl
 
     /// <summary>Defines <see cref="Target"/>.</summary>
     public static readonly StyledProperty<TextBox?> TargetProperty =
-        AvaloniaProperty.Register<OnScreenKeyboard, TextBox?>(nameof(Target));
+        MjonirProperty.Register<OnScreenKeyboard, TextBox?>(nameof(Target));
 
     /// <summary>Defines <see cref="NextTarget"/>.</summary>
     public static readonly StyledProperty<TextBox?> NextTargetProperty =
-        AvaloniaProperty.Register<OnScreenKeyboard, TextBox?>(nameof(NextTarget));
+        MjonirProperty.Register<OnScreenKeyboard, TextBox?>(nameof(NextTarget));
 
     /// <summary>Defines <see cref="Mode"/>.</summary>
     public static readonly StyledProperty<OnScreenKeyboardMode> ModeProperty =
-        AvaloniaProperty.Register<OnScreenKeyboard, OnScreenKeyboardMode>(nameof(Mode));
+        MjonirProperty.Register<OnScreenKeyboard, OnScreenKeyboardMode>(nameof(Mode));
 
     /// <summary>Defines <see cref="KeyHeight"/>.</summary>
     public static readonly StyledProperty<double> KeyHeightProperty =
-        AvaloniaProperty.Register<OnScreenKeyboard, double>(nameof(KeyHeight), 42,
+        MjonirProperty.Register<OnScreenKeyboard, double>(nameof(KeyHeight), 42,
             validate: value => double.IsFinite(value) && value > 0);
 
     private static readonly string[][] Letters =
@@ -122,7 +122,7 @@ public sealed partial class OnScreenKeyboard : UserControl
         base.OnDetachedFromVisualTree(e);
     }
 
-    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    protected override void OnPropertyChanged(MjonirPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
         if (_keys is not { Count: > 0 }) return;
@@ -147,7 +147,7 @@ public sealed partial class OnScreenKeyboard : UserControl
         if (_observedTarget != null) _observedTarget.PropertyChanged += TargetChanged;
     }
 
-    private void TargetChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
+    private void TargetChanged(object? sender, MjonirPropertyChangedEventArgs e)
     {
         if (e.Property == TextBox.AcceptsReturnProperty || e.Property == TextBox.IsReadOnlyProperty ||
             e.Property == IsEffectivelyEnabledProperty)

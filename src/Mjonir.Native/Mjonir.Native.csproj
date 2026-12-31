@@ -1,0 +1,50 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="..\..\build\MjonirNative.props" />
+
+  <PropertyGroup>
+    <TargetFrameworks>$(AvsCurrentTargetFramework);$(AvsLegacyTargetFrameworks)</TargetFrameworks>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <UseMicroComGeneratorRoslyn>true</UseMicroComGeneratorRoslyn>
+
+    <!-- Include libMjonirNative.dylib, only if we are on macOS host or dylib was manually copied -->
+    <IncludeMjonirDylib Condition="'$(IncludeMjonirDylib)' == '' AND Exists($(MjonirNativeDylibPath))">true</IncludeMjonirDylib>
+    <IncludeMjonirDylib Condition="'$(IncludeMjonirDylib)' == ''">$([MSBuild]::IsOSPlatform(OSX))</IncludeMjonirDylib>
+
+    <!-- It only makes sense to pack Mjonir.Native, if it includes dylib, of if it was enforced -->
+    <IsPackable>$(IncludeMjonirDylib)</IsPackable>
+    <IsPackable Condition="'$(ForcePackMjonirNative)' == 'True'">True</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <MicroComIdl Include="avn.idl" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(IncludeMjonirDylib)' == 'true'">
+    <Content Include="$(MjonirNativeDylibPath)">
+      <Link>libMjonirNative.dylib</Link>
+      <PackagePath>runtimes/osx/native/libMjonirNative.dylib</PackagePath>
+      <Pack>true</Pack>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Generates avalonia-native.h and, on macOS, libMjonir.Native.OSX.dylib.
+         TargetFramework is undefined so that this builds once, not once per inner build. -->
+    <ProjectReference Include="..\..\native\Mjonir.Native\Mjonir.Native.macOS.proj"
+                      ReferenceOutputAssembly="false"
+                      SkipGetTargetFrameworkProperties="true"
+                      UndefineProperties="TargetFramework"
+                      PrivateAssets="all"
+                      Private="false" />
+
+    <ProjectReference Include="..\..\packages\Mjonir\Mjonir.csproj" />
+    <ProjectReference Include="..\Mjonir.Dialogs\Mjonir.Dialogs.csproj" />
+  </ItemGroup>
+
+  <Import Project="..\..\build\MicroCOM.props" />
+  <Import Project="..\..\build\DevAnalyzers.props" />
+  <Import Project="..\..\build\TrimmingEnable.props" />
+  <Import Project="..\..\build\NullableEnable.props" />
+</Project>

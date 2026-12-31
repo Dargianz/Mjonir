@@ -3,14 +3,14 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
-using Avalonia.Controls;
-using Avalonia.Input;
-using Avalonia.Markup.Xaml;
-using Avalonia.Media;
-using Avalonia.Media.Imaging;
-using Avalonia.Platform;
+using Mjonir.Controls;
+using Mjonir.Input;
+using Mjonir.Markup.Xaml;
+using Mjonir.Media;
+using Mjonir.Media.Imaging;
+using Mjonir.Platform;
 
-using Avalonia.Platform.Storage;
+using Mjonir.Platform.Storage;
 
 namespace ControlCatalog.Pages
 {

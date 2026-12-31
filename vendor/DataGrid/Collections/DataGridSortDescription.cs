@@ -6,9 +6,9 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Globalization;
 using System.Linq;
-using Avalonia.Controls.Utils;
+using Mjonir.Controls.Utils;
 
-namespace Avalonia.Collections
+namespace Mjonir.Collections
 {
 #if !DATAGRID_INTERNAL
     public
@@ -330,6 +330,6 @@ namespace Avalonia.Collections
 #if !DATAGRID_INTERNAL
     public
 #endif
-    class DataGridSortDescriptionCollection : AvaloniaList<DataGridSortDescription>
+    class DataGridSortDescriptionCollection : MjonirList<DataGridSortDescription>
     { }
 }

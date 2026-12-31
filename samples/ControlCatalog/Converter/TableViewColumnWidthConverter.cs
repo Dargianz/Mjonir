@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Globalization;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Data.Converters;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Data.Converters;
 
 namespace ControlCatalog.Converter;
 
@@ -19,7 +19,7 @@ public sealed class TableViewColumnWidthConverter : IValueConverter
                 new GridLength(baseWidth * 100, GridUnitType.Pixel);
         }
 
-        return AvaloniaProperty.UnsetValue;
+        return MjonirProperty.UnsetValue;
     }
 
     object? IValueConverter.ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)

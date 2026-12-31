@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Layout;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Layout;
 using MiniMvvm;
 
 namespace ControlCatalog.ViewModels;

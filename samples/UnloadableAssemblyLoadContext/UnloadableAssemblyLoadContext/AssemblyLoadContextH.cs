@@ -4,8 +4,8 @@ using System;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.Loader;
-using Avalonia;
-using Avalonia.Platform;
+using Mjonir;
+using Mjonir.Platform;
 
 #endregion
 
@@ -21,7 +21,7 @@ public class AssemblyLoadContextH : AssemblyLoadContext
         Unloading += sender =>
         {
             var assemblies = sender.Assemblies.ToArray();
-            if (!AvaloniaPropertyRegistry.Instance.UnregisterByModule(assemblies.SelectMany(assembly => assembly.DefinedTypes)))
+            if (!MjonirPropertyRegistry.Instance.UnregisterByModule(assemblies.SelectMany(assembly => assembly.DefinedTypes)))
                 throw new InvalidOperationException("Plugin property cleanup failed.");
             foreach (var assembly in assemblies)
                 AssetLoader.InvalidateAssemblyCache(assembly.GetName().Name!);
@@ -31,7 +31,7 @@ public class AssemblyLoadContextH : AssemblyLoadContext
     protected override Assembly? Load(AssemblyName assemblyName)
     {
         var name = assemblyName.Name ?? string.Empty;
-        if (name.StartsWith("Avalonia", StringComparison.Ordinal) ||
+        if (name.StartsWith("Mjonir", StringComparison.Ordinal) ||
             name is "WinRT.Runtime" or "Microsoft.Windows.SDK.NET")
             return null;
 

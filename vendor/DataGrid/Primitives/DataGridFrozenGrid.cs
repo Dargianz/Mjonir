@@ -7,10 +7,10 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Avalonia.Controls.Primitives
+namespace Mjonir.Controls.Primitives
 {
     /// <summary>
-    /// Represents a non-scrollable grid that contains <see cref="T:Avalonia.Controls.DataGrid" /> row headers.
+    /// Represents a non-scrollable grid that contains <see cref="T:Mjonir.Controls.DataGrid" /> row headers.
     /// </summary>
 #if !DATAGRID_INTERNAL
     public
@@ -18,13 +18,13 @@ namespace Avalonia.Controls.Primitives
     class DataGridFrozenGrid : Grid
     {
         public static readonly StyledProperty<bool> IsFrozenProperty =
-            AvaloniaProperty.RegisterAttached<DataGridFrozenGrid, Control, bool>("IsFrozen");
+            MjonirProperty.RegisterAttached<DataGridFrozenGrid, Control, bool>("IsFrozen");
 
         /// <summary>
         /// Gets a value that indicates whether the grid is frozen.
         /// </summary>
         /// <param name="element">
-        /// The object to get the <see cref="P:Avalonia.Controls.Primitives.DataGridFrozenGrid.IsFrozen" /> value from.
+        /// The object to get the <see cref="P:Mjonir.Controls.Primitives.DataGridFrozenGrid.IsFrozen" /> value from.
         /// </param>
         /// <returns>true if the grid is frozen; otherwise, false. The default is true.</returns>
         public static bool GetIsFrozen(Control element)
@@ -35,7 +35,7 @@ namespace Avalonia.Controls.Primitives
         /// <summary>
         /// Sets a value that indicates whether the grid is frozen.
         /// </summary>
-        /// <param name="element">The object to set the <see cref="P:Avalonia.Controls.Primitives.DataGridFrozenGrid.IsFrozen" /> value on.</param>
+        /// <param name="element">The object to set the <see cref="P:Mjonir.Controls.Primitives.DataGridFrozenGrid.IsFrozen" /> value on.</param>
         /// <param name="value">true if <paramref name="element" /> is frozen; otherwise, false.</param>
         /// <exception cref="T:System.ArgumentNullException"><paramref name="element" /> is null.</exception>
         public static void SetIsFrozen(Control element, bool value)

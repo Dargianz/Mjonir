@@ -1,9 +1,9 @@
 ﻿using System;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Media;
-using Avalonia.Styling;
-using Avalonia.Threading;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Media;
+using Mjonir.Styling;
+using Mjonir.Threading;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;
@@ -19,7 +19,7 @@ public class ThemeWatcher
     /// <summary>
     ///     Initializes a new instance of the <see cref="ThemeWatcher" /> class.
     /// </summary>
-    /// <param name="app">The Avalonia application instance to watch for theme changes.</param>
+    /// <param name="app">The Mjonir application instance to watch for theme changes.</param>
     public ThemeWatcher(Application app)
     {
         _app = app;

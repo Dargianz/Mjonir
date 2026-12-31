@@ -1,11 +1,11 @@
 using System;
 using System.Threading.Tasks;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.OpenGL;
-using Avalonia.Rendering.Composition;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.OpenGL;
+using Mjonir.Rendering.Composition;
 using ControlCatalog.Pages.OpenGl;
-using static Avalonia.OpenGL.GlConsts;
+using static Mjonir.OpenGL.GlConsts;
 
 namespace ControlCatalog.Pages;
 
@@ -129,7 +129,7 @@ public partial class OpenGlInteropPage : ContentPage
 
     private void OnViewportSizeChanged(object? sender, SizeChangedEventArgs e) => QueueUpdate();
 
-    private void KnobsPropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
+    private void KnobsPropertyChanged(object? sender, MjonirPropertyChangedEventArgs e)
     {
         if (e.Property == GlPageKnobs.YawProperty
             || e.Property == GlPageKnobs.RollProperty

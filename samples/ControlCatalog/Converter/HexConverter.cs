@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Globalization;
-using Avalonia;
-using Avalonia.Data.Converters;
+using Mjonir;
+using Mjonir.Data.Converters;
 
 namespace ControlCatalog.Converter;
 
@@ -11,10 +11,10 @@ public class HexConverter : IValueConverter
     {
         var str = value?.ToString();
         if (str == null)
-            return AvaloniaProperty.UnsetValue;
+            return MjonirProperty.UnsetValue;
         if (int.TryParse(str, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out int x))
             return (decimal)x;
-        return AvaloniaProperty.UnsetValue;
+        return MjonirProperty.UnsetValue;
 
     }
 
@@ -24,11 +24,11 @@ public class HexConverter : IValueConverter
         {
             if (value is decimal d)
                 return ((int)d).ToString("X8");
-            return AvaloniaProperty.UnsetValue;
+            return MjonirProperty.UnsetValue;
         }
         catch
         {
-            return AvaloniaProperty.UnsetValue;
+            return MjonirProperty.UnsetValue;
         }
     }
 }

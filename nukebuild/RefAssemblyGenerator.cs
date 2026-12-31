@@ -66,7 +66,7 @@ public class RefAssemblyGenerator
     }
 
     static bool HasPrivateApi(IEnumerable<CustomAttribute> attrs) => attrs.Any(a =>
-        a.AttributeType.FullName == "Avalonia.Metadata.PrivateApiAttribute");
+        a.AttributeType.FullName == "Mjonir.Metadata.PrivateApiAttribute");
     
     static void ProcessType(TypeDefinition type, MethodReference obsoleteCtor)
     {
@@ -75,7 +75,7 @@ public class RefAssemblyGenerator
 
         var injectMethod = hideMembers
                            || type.CustomAttributes.Any(a =>
-                               a.AttributeType.FullName == "Avalonia.Metadata.NotClientImplementableAttribute");
+                               a.AttributeType.FullName == "Mjonir.Metadata.NotClientImplementableAttribute");
 
 
         
@@ -91,7 +91,7 @@ public class RefAssemblyGenerator
         }
 
         var forceUnstable = type.CustomAttributes.FirstOrDefault(a =>
-            a.AttributeType.FullName == "Avalonia.Metadata.UnstableAttribute");
+            a.AttributeType.FullName == "Mjonir.Metadata.UnstableAttribute");
 
         foreach (var m in type.Methods)
         {
@@ -147,7 +147,7 @@ public class RefAssemblyGenerator
             return;
 
         unstableAttribute = def.CustomAttributes.FirstOrDefault(a =>
-            a.AttributeType.FullName == "Avalonia.Metadata.UnstableAttribute") ?? unstableAttribute;
+            a.AttributeType.FullName == "Mjonir.Metadata.UnstableAttribute") ?? unstableAttribute;
 
         if (unstableAttribute is null)
             return;

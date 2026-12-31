@@ -1,12 +1,12 @@
 #nullable enable
 using System;
 using System.Collections.Generic;
-using Avalonia.Collections.Pooled;
-using Avalonia.Controls.Platform;
-using Avalonia.Input.Raw;
-using Avalonia.Threading;
+using Mjonir.Collections.Pooled;
+using Mjonir.Controls.Platform;
+using Mjonir.Input.Raw;
+using Mjonir.Threading;
 
-namespace Avalonia;
+namespace Mjonir;
 
 /*
   This helper maintains an input queue for backends that handle input asynchronously.

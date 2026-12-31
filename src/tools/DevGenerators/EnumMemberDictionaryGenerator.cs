@@ -11,8 +11,8 @@ namespace DevGenerators;
 [Generator(LanguageNames.CSharp)]
 public class EnumMemberDictionaryGenerator : IIncrementalGenerator
 {
-    const string DictionaryAttributeFullName = "global::Avalonia.SourceGenerator.GenerateEnumValueDictionaryAttribute";
-    const string ListAttributeFullName = "global::Avalonia.SourceGenerator.GenerateEnumValueListAttribute";
+    const string DictionaryAttributeFullName = "global::Mjonir.SourceGenerator.GenerateEnumValueDictionaryAttribute";
+    const string ListAttributeFullName = "global::Mjonir.SourceGenerator.GenerateEnumValueListAttribute";
     
     public void Initialize(IncrementalGeneratorInitializationContext context)
     {

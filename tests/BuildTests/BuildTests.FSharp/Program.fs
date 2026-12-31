@@ -1,12 +1,12 @@
 ﻿namespace BuildTests
 
 open System
-open Avalonia
+open Mjonir
 
 module Program =
 
-    [<CompiledName "BuildAvaloniaApp">] 
-    let buildAvaloniaApp () = 
+    [<CompiledName "BuildMjonirApp">]
+    let buildMjonirApp () =
         AppBuilder
             .Configure<App>()
             .UseSkia()
@@ -15,4 +15,4 @@ module Program =
 
     [<EntryPoint; STAThread>]
     let main argv =
-        buildAvaloniaApp().StartWithClassicDesktopLifetime(argv)
+        buildMjonirApp().StartWithClassicDesktopLifetime(argv)

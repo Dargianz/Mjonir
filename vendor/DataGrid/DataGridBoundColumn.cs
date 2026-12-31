@@ -5,17 +5,17 @@
 
 #nullable disable
 
-using Avalonia.Data;
+using Mjonir.Data;
 using System;
-using Avalonia.Controls.Utils;
-using Avalonia.Markup.Xaml.MarkupExtensions;
-using Avalonia.Metadata;
-using Avalonia.Reactive;
+using Mjonir.Controls.Utils;
+using Mjonir.Markup.Xaml.MarkupExtensions;
+using Mjonir.Metadata;
+using Mjonir.Reactive;
 
-namespace Avalonia.Controls
+namespace Mjonir.Controls
 {
     /// <summary>
-    /// Represents a <see cref="T:Avalonia.Controls.DataGrid" /> column that can 
+    /// Represents a <see cref="T:Mjonir.Controls.DataGrid" /> column that can
     /// bind to a property in the grid's data source.
     /// </summary>
 #if !DATAGRID_INTERNAL
@@ -133,7 +133,7 @@ namespace Avalonia.Controls
 
         protected abstract Control GenerateEditingElementDirect(DataGridCell cell, object dataItem); 
 
-        protected AvaloniaProperty BindingTarget { get; set; } 
+        protected MjonirProperty BindingTarget { get; set; }
 
         internal void SetHeaderFromBinding()
         {

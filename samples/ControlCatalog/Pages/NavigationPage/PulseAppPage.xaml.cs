@@ -1,11 +1,11 @@
 using System;
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
-using Avalonia;
-using Avalonia.Animation;
-using Avalonia.Controls;
-using Avalonia.Interactivity;
-using Avalonia.Media;
+using Mjonir;
+using Mjonir.Animation;
+using Mjonir.Controls;
+using Mjonir.Interactivity;
+using Mjonir.Media;
 
 namespace ControlCatalog.Pages;
 
@@ -40,7 +40,7 @@ public partial class PulseAppPage : UserControl
         UpdateInfoPanelVisibility();
     }
 
-    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    protected override void OnPropertyChanged(MjonirPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
         if (change.Property == BoundsProperty)

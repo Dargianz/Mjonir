@@ -6,9 +6,9 @@ using System.Reactive.Linq;
 using System.Threading.Tasks;
 using System.Threading;
 using MiniMvvm;
-using Avalonia.Controls;
-using Avalonia.Metadata;
-using Avalonia.Controls.Selection;
+using Mjonir.Controls;
+using Mjonir.Metadata;
+using Mjonir.Controls.Selection;
 
 namespace BindingDemo.ViewModels
 {

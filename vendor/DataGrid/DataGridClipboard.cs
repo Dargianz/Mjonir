@@ -6,7 +6,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Avalonia.Controls
+namespace Mjonir.Controls
 {
     /// <summary>
     /// Defines modes that indicates how DataGrid content is copied to the Clipboard. 

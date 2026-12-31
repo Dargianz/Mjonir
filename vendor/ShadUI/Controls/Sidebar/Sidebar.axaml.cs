@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Threading;
 using System.Threading.Tasks;
-using Avalonia;
-using Avalonia.Animation.Easings;
-using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
+using Mjonir;
+using Mjonir.Animation.Easings;
+using Mjonir.Controls;
+using Mjonir.Controls.Primitives;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;
@@ -23,7 +23,7 @@ public class Sidebar : ContentControl
     /// <summary>
     ///     Defines the <see cref="Expanded" /> property.
     /// </summary>
-    public static readonly StyledProperty<bool> ExpandedProperty = AvaloniaProperty.Register<Sidebar, bool>(
+    public static readonly StyledProperty<bool> ExpandedProperty = MjonirProperty.Register<Sidebar, bool>(
         nameof(Expanded), true);
 
     /// <summary>
@@ -38,7 +38,7 @@ public class Sidebar : ContentControl
     /// <summary>
     ///     Defines the <see cref="Header" /> property.
     /// </summary>
-    public static readonly StyledProperty<object?> HeaderProperty = AvaloniaProperty.Register<Sidebar, object?>(
+    public static readonly StyledProperty<object?> HeaderProperty = MjonirProperty.Register<Sidebar, object?>(
         nameof(Header));
 
     /// <summary>
@@ -53,7 +53,7 @@ public class Sidebar : ContentControl
     /// <summary>
     ///     Defines the <see cref="Footer" /> property.
     /// </summary>
-    public static readonly StyledProperty<object?> FooterProperty = AvaloniaProperty.Register<Sidebar, object?>(
+    public static readonly StyledProperty<object?> FooterProperty = MjonirProperty.Register<Sidebar, object?>(
         nameof(Footer));
 
     /// <summary>
@@ -69,7 +69,7 @@ public class Sidebar : ContentControl
     ///     Defines the <see cref="ItemIconContentSpacing" /> property.
     /// </summary>
     public static readonly StyledProperty<double> ItemIconContentSpacingProperty =
-        AvaloniaProperty.Register<Sidebar, double>(
+        MjonirProperty.Register<Sidebar, double>(
             nameof(ItemIconContentSpacing));
 
     /// <summary>
@@ -85,7 +85,7 @@ public class Sidebar : ContentControl
     ///     Defines the <see cref="DefaultItemsSharedSizeGroup" /> property.
     /// </summary>
     public static readonly StyledProperty<string> DefaultItemsSharedSizeGroupProperty =
-        AvaloniaProperty.Register<Sidebar, string>(
+        MjonirProperty.Register<Sidebar, string>(
             nameof(DefaultItemsSharedSizeGroup));
 
     /// <summary>
@@ -101,7 +101,7 @@ public class Sidebar : ContentControl
     ///     Defines the <see cref="DefaultItemsGroup" /> property.
     /// </summary>
     public static readonly StyledProperty<string> DefaultItemsGroupProperty =
-        AvaloniaProperty.Register<Sidebar, string>(
+        MjonirProperty.Register<Sidebar, string>(
             nameof(DefaultItemsGroup));
 
     /// <summary>
@@ -116,7 +116,7 @@ public class Sidebar : ContentControl
     /// <summary>
     ///     Defines the <see cref="ExpandEasing" /> property.
     /// </summary>
-    public static readonly StyledProperty<Easing> ExpandEasingProperty = AvaloniaProperty.Register<Sidebar, Easing>(
+    public static readonly StyledProperty<Easing> ExpandEasingProperty = MjonirProperty.Register<Sidebar, Easing>(
         nameof(ExpandEasing), new EaseInOut());
 
     /// <summary>
@@ -132,7 +132,7 @@ public class Sidebar : ContentControl
     ///     Defines the <see cref="ExpandAnimationDuration" /> property.
     /// </summary>
     public static readonly StyledProperty<double> ExpandAnimationDurationProperty =
-        AvaloniaProperty.Register<Sidebar, double>(
+        MjonirProperty.Register<Sidebar, double>(
             nameof(ExpandAnimationDuration), 300);
 
     /// <summary>
@@ -147,7 +147,7 @@ public class Sidebar : ContentControl
     /// <summary>
     ///     Defines the <see cref="CollapseEasing" /> property.
     /// </summary>
-    public static readonly StyledProperty<Easing> CollapseEasingProperty = AvaloniaProperty.Register<Sidebar, Easing>(
+    public static readonly StyledProperty<Easing> CollapseEasingProperty = MjonirProperty.Register<Sidebar, Easing>(
         nameof(CollapseEasing), new EaseOut());
 
     /// <summary>
@@ -163,7 +163,7 @@ public class Sidebar : ContentControl
     ///     Defines the <see cref="CollapseAnimationDuration" /> property.
     /// </summary>
     public static readonly StyledProperty<double> CollapseAnimationDurationProperty =
-        AvaloniaProperty.Register<Sidebar, double>(
+        MjonirProperty.Register<Sidebar, double>(
             nameof(CollapseAnimationDuration), 200);
 
     /// <summary>
@@ -178,7 +178,7 @@ public class Sidebar : ContentControl
     /// <summary>
     ///     Defines the <see cref="CurrentRoute" /> property.
     /// </summary>
-    public static readonly StyledProperty<string> CurrentRouteProperty = AvaloniaProperty.Register<Sidebar, string>(
+    public static readonly StyledProperty<string> CurrentRouteProperty = MjonirProperty.Register<Sidebar, string>(
         nameof(CurrentRoute));
 
     /// <summary>
@@ -238,7 +238,7 @@ public class Sidebar : ContentControl
     ///     Called when a property value changes.
     /// </summary>
     /// <param name="change">The property change event arguments containing information about the changed property.</param>
-    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    protected override void OnPropertyChanged(MjonirPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
 

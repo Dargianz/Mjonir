@@ -1,9 +1,9 @@
 using System;
 using System.Globalization;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Media;
-using Avalonia.Threading;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Media;
+using Mjonir.Threading;
 
 namespace ControlCatalog.Pages
 {
@@ -15,7 +15,7 @@ namespace ControlCatalog.Pages
         {
             var button = new Button();
             button.Content = "Request ScreenDetails";
-            button.VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top;
+            button.VerticalAlignment = Mjonir.Layout.VerticalAlignment.Top;
             button.SetValue(DockPanel.DockProperty, Dock.Top);
             button.Click += async (sender, args) =>
             {

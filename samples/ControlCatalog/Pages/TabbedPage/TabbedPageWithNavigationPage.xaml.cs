@@ -1,7 +1,7 @@
-using Avalonia.Controls;
-using Avalonia.Interactivity;
-using Avalonia.Layout;
-using Avalonia.Media;
+using Mjonir.Controls;
+using Mjonir.Interactivity;
+using Mjonir.Layout;
+using Mjonir.Media;
 
 namespace ControlCatalog.Pages
 {
@@ -30,7 +30,7 @@ namespace ControlCatalog.Pages
         {
             var list = new ListBox
             {
-                Margin = new Avalonia.Thickness(8),
+                Margin = new Mjonir.Thickness(8),
                 Items =
                 {
                     $"{listTitle} item 1",
@@ -70,7 +70,7 @@ namespace ControlCatalog.Pages
                                 FontSize = 13,
                                 Opacity = 0.7,
                                 TextWrapping = TextWrapping.Wrap,
-                                TextAlignment = Avalonia.Media.TextAlignment.Center,
+                                TextAlignment = Mjonir.Media.TextAlignment.Center,
                                 MaxWidth = 280
                             }
                         }

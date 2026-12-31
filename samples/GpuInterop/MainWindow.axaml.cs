@@ -1,8 +1,8 @@
 using System;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Markup.Xaml;
-using Avalonia.Rendering;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Markup.Xaml;
+using Mjonir.Rendering;
 using GpuInterop.D3DDemo;
 using GpuInterop.VulkanDemo;
 
@@ -36,7 +36,7 @@ namespace GpuInterop
 
         private void InitializeComponent()
         {
-            AvaloniaXamlLoader.Load(this);
+            MjonirXamlLoader.Load(this);
         }
     }
 }

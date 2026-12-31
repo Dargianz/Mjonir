@@ -5,13 +5,13 @@
 
 #nullable disable
 
-using Avalonia.Input;
-using Avalonia.Interactivity;
-using Avalonia.Layout;
+using Mjonir.Input;
+using Mjonir.Interactivity;
+using Mjonir.Layout;
 using System;
 using System.Collections.Specialized;
 
-namespace Avalonia.Controls
+namespace Mjonir.Controls
 {
     /// <summary>
     /// Represents a <see cref="T:System.Windows.Controls.DataGrid" /> column that hosts 
@@ -51,7 +51,7 @@ namespace Avalonia.Controls
             set => SetValue(IsThreeStateProperty, value);
         }
 
-        protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+        protected override void OnPropertyChanged(MjonirPropertyChangedEventArgs change)
         {
             base.OnPropertyChanged(change);
 

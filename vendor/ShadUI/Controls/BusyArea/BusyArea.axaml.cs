@@ -1,5 +1,5 @@
-﻿using Avalonia;
-using Avalonia.Controls;
+﻿using Mjonir;
+using Mjonir.Controls;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;
@@ -13,7 +13,7 @@ public class BusyArea : ContentControl
     ///     Defines the <see cref="LoadingSize" /> property.
     /// </summary>
     public static readonly StyledProperty<double> LoadingSizeProperty =
-        AvaloniaProperty.Register<BusyArea, double>(nameof(LoadingSize));
+        MjonirProperty.Register<BusyArea, double>(nameof(LoadingSize));
 
     /// <summary>
     ///     Gets or sets the size of the loading indicator.
@@ -28,7 +28,7 @@ public class BusyArea : ContentControl
     ///     Defines the <see cref="IsBusy" /> property.
     /// </summary>
     public static readonly StyledProperty<bool> IsBusyProperty =
-        AvaloniaProperty.Register<BusyArea, bool>(nameof(IsBusy));
+        MjonirProperty.Register<BusyArea, bool>(nameof(IsBusy));
 
     /// <summary>
     ///     Gets or sets a value indicating whether the control is busy.

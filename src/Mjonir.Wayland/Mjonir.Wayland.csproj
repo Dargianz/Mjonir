@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(AvsCurrentTargetFramework);$(AvsLegacyTargetFrameworks)</TargetFrameworks>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableRuntimeMarshalling>true</EnableRuntimeMarshalling>
+  </PropertyGroup>
+
+  <ItemGroup Label="InternalsVisibleTo">
+    <InternalsVisibleTo Include="Mjonir.Wayland.UnitTests, PublicKey=$(MjonirPublicKey)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NWayland" />
+    <ProjectReference Include="..\..\packages\Mjonir\Mjonir.csproj" />
+    <ProjectReference Include="..\Mjonir.Dialogs\Mjonir.Dialogs.csproj" />
+    <ProjectReference Include="..\Mjonir.FreeDesktop\Mjonir.FreeDesktop.csproj" />
+    <Compile Include="..\Shared\RawEventGrouping.cs" />
+    <Compile Include="..\Mjonir.X11\X11IconLoader.cs" />
+    <Compile Include="..\Mjonir.X11\Selections\UriListHelper.cs" />
+    <Compile Include="..\Mjonir.X11\Interop\Glib.cs" Link="Dispatching\Glib.cs" />
+    <Compile Include="..\Mjonir.X11\Dispatching\GlibDispatcherImplBase.cs" Link="Dispatching\GlibDispatcherImplBase.cs" />
+  </ItemGroup>
+  <Import Project="..\..\build\SourceGenerators.props" />
+  <Import Project="..\..\build\TrimmingEnable.props" />
+  <Import Project="..\..\build\NullableEnable.props" />
+
+  <ItemGroup>
+    <Compile Remove="..\Shared\SourceGeneratorAttributes.cs"/>
+    <None Include="..\Shared\SourceGeneratorAttributes.cs" Visible="false"/>
+  </ItemGroup>
+</Project>

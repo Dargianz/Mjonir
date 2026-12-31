@@ -5,7 +5,7 @@ namespace ControlGallery.WinUI
         public MainWindow()
         {
             InitializeComponent();
-            AvaloniaPanel.Content = App.Lifetime.MainView;
+            MjonirPanel.Content = App.Lifetime.MainView;
         }
     }
 }

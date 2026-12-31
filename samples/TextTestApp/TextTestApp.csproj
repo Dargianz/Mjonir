@@ -5,12 +5,12 @@
     <TargetFramework>$(AvsCurrentTargetFramework)</TargetFramework>
     <TargetLatestRuntimePatch>true</TargetLatestRuntimePatch>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <IncludeAvaloniaGenerators>true</IncludeAvaloniaGenerators>
+    <IncludeMjonirGenerators>true</IncludeMjonirGenerators>
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\Avalonia.Fonts.Inter\Avalonia.Fonts.Inter.csproj" />
-    <ProjectReference Include="..\..\src\Avalonia.Themes.Fluent\Avalonia.Themes.Fluent.csproj" />
+    <ProjectReference Include="..\..\src\Mjonir.Fonts.Inter\Mjonir.Fonts.Inter.csproj" />
+    <ProjectReference Include="..\..\src\Mjonir.Themes.Fluent\Mjonir.Themes.Fluent.csproj" />
   </ItemGroup>
 
   <Import Project="..\..\build\SampleApp.props" />

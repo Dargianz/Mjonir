@@ -1,5 +1,5 @@
 <ContentPage Theme="{StaticResource ScrollPage}" x:Class="ControlCatalog.Pages.ConnectedAnimationDemoPage"
-             xmlns="https://github.com/avaloniaui"
+             xmlns="https://github.com/Dargianz/Mjonir"
              Header="Connected Animations"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <Grid>

@@ -1,9 +1,9 @@
 ﻿using System;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
-using Avalonia.Data;
-using Avalonia.Input;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Controls.Primitives;
+using Mjonir.Data;
+using Mjonir.Input;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;
@@ -15,7 +15,7 @@ public class ElementAssist
 {
     static ElementAssist()
     {
-        ClassesProperty.Changed.AddClassHandler<AvaloniaObject>(HandleClassesChanged);
+        ClassesProperty.Changed.AddClassHandler<MjonirObject>(HandleClassesChanged);
         FocusOnLoadProperty.Changed.AddClassHandler<Control>(HandleFocusOnLoadChanged);
         AttachFocusProperty.Changed.AddClassHandler<Control>(HandleAttachFocusChanged);
     }
@@ -24,10 +24,10 @@ public class ElementAssist
     ///     Set the classes of the element using <see cref="string" />.
     /// </summary>
     public static readonly AttachedProperty<string> ClassesProperty =
-        AvaloniaProperty.RegisterAttached<ElementAssist, StyledElement, string>(
+        MjonirProperty.RegisterAttached<ElementAssist, StyledElement, string>(
             "Classes", "", false, BindingMode.OneTime);
 
-    private static void HandleClassesChanged(AvaloniaObject element, AvaloniaPropertyChangedEventArgs args)
+    private static void HandleClassesChanged(MjonirObject element, MjonirPropertyChangedEventArgs args)
     {
         if (element is not StyledElement styled) return;
 
@@ -42,7 +42,7 @@ public class ElementAssist
     /// </summary>
     /// <param name="element"></param>
     /// <param name="value"></param>
-    public static void SetClasses(AvaloniaObject element, string value)
+    public static void SetClasses(MjonirObject element, string value)
     {
         element.SetValue(ClassesProperty, value);
     }
@@ -52,7 +52,7 @@ public class ElementAssist
     /// </summary>
     /// <param name="element"></param>
     /// <returns></returns>
-    public static string GetClasses(AvaloniaObject element)
+    public static string GetClasses(MjonirObject element)
     {
         return element.GetValue(ClassesProperty);
     }
@@ -61,13 +61,13 @@ public class ElementAssist
     ///     Gets whether the element should be focused when loaded.
     /// </summary>
     public static readonly AttachedProperty<bool> FocusOnLoadProperty =
-        AvaloniaProperty.RegisterAttached<ElementAssist, Control, bool>(
+        MjonirProperty.RegisterAttached<ElementAssist, Control, bool>(
             "FocusOnLoad", false, false, BindingMode.OneTime);
 
     /// <summary>
     ///     Sets whether the element should be focused when loaded.
     /// </summary>
-    public static void SetFocusOnLoad(AvaloniaObject element, bool value)
+    public static void SetFocusOnLoad(MjonirObject element, bool value)
     {
         element.SetValue(FocusOnLoadProperty, value);
     }
@@ -75,12 +75,12 @@ public class ElementAssist
     /// <summary>
     ///     Gets whether the element should be focused when loaded.
     /// </summary>
-    public static bool GetFocusOnLoad(AvaloniaObject element)
+    public static bool GetFocusOnLoad(MjonirObject element)
     {
         return element.GetValue(FocusOnLoadProperty);
     }
 
-    private static void HandleFocusOnLoadChanged(AvaloniaObject element, AvaloniaPropertyChangedEventArgs args)
+    private static void HandleFocusOnLoadChanged(MjonirObject element, MjonirPropertyChangedEventArgs args)
     {
         if (element is not Control control) return;
 
@@ -99,7 +99,7 @@ public class ElementAssist
     ///     will be set to "active" or "inactive" respectively.
     /// </summary>
     public static readonly AttachedProperty<string> AttachFocusProperty =
-        AvaloniaProperty.RegisterAttached<ElementAssist, Control, string>("AttachFocus");
+        MjonirProperty.RegisterAttached<ElementAssist, Control, string>("AttachFocus");
 
     /// <summary>
     ///     Sets the name of the child element whose focus state should be tracked by the parent element.
@@ -121,7 +121,7 @@ public class ElementAssist
         return obj.GetValue(AttachFocusProperty);
     }
 
-    private static void HandleAttachFocusChanged(Control element, AvaloniaPropertyChangedEventArgs e)
+    private static void HandleAttachFocusChanged(Control element, MjonirPropertyChangedEventArgs e)
     {
         var childName = e.NewValue as string;
 
@@ -202,5 +202,5 @@ public class ElementAssist
 
     // Private attached property to store event handlers
     private static readonly AttachedProperty<FocusHandlers> FocusHandlersProperty =
-        AvaloniaProperty.RegisterAttached<ElementAssist, Control, FocusHandlers>("FocusHandlers");
+        MjonirProperty.RegisterAttached<ElementAssist, Control, FocusHandlers>("FocusHandlers");
 }

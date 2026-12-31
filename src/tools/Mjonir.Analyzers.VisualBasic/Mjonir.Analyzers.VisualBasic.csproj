@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <DebugType>embedded</DebugType>
+    <IsPackable>true</IsPackable>
+    <IncludeSymbols>false</IncludeSymbols>
+    <RootNamespace>Mjonir.Analyzers</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.VisualBasic" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="$(OutputPath)/$(AssemblyName).dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="../Mjonir.Analyzers.CSharp/MjonirAnalysisException.cs" />
+    <Compile Include="../Mjonir.Analyzers.CSharp/MjonirPropertyAnalyzer.CompileAnalyzer.cs" />
+    <Compile Include="../Mjonir.Analyzers.CSharp/MjonirPropertyAnalyzer.cs" />
+    <Compile Include="..\Mjonir.Analyzers.CSharp\DiagnosticIds.cs">
+      <Link>DiagnosticIds.cs</Link>
+    </Compile>
+  </ItemGroup>
+
+  <Import Project="../../../build/TrimmingEnable.props" />
+  <Import Project="../../../build/NullableEnable.props" />
+  <Import Project="../../../build/AnalyzerProject.targets" />
+
+</Project>

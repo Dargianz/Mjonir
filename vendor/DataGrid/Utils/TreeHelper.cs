@@ -3,11 +3,11 @@
 // Please see http://go.microsoft.com/fwlink/?LinkID=131993 for details.
 // All other rights reserved.
 
-using Avalonia.Input;
-using Avalonia.VisualTree;
-using Avalonia.Controls;
+using Mjonir.Input;
+using Mjonir.VisualTree;
+using Mjonir.Controls;
 
-namespace Avalonia.Controls.Utils
+namespace Mjonir.Controls.Utils
 {
     internal static class TreeHelper
     {
@@ -47,7 +47,7 @@ namespace Avalonia.Controls.Utils
 
         /// <summary>
         /// Walks the visual tree to determine if the currently focused element is contained within
-        /// a parent AvaloniaObject.  The FocusManager's Current property is used to determine
+        /// a parent MjonirObject.  The FocusManager's Current property is used to determine
         /// the currently focused element, which is updated synchronously.
         /// </summary>
         /// <param name="element">Parent Visual</param>

@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Avalonia.Controls.Utils;
+namespace Mjonir.Controls.Utils;
 
 internal static class ObservableExtensions
 {

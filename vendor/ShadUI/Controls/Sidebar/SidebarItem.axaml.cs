@@ -1,11 +1,11 @@
 ﻿using System;
-using Avalonia;
-using Avalonia.Animation.Easings;
-using Avalonia.Controls;
-using Avalonia.Controls.Metadata;
-using Avalonia.Controls.Presenters;
-using Avalonia.Controls.Primitives;
-using Avalonia.Media;
+using Mjonir;
+using Mjonir.Animation.Easings;
+using Mjonir.Controls;
+using Mjonir.Controls.Metadata;
+using Mjonir.Controls.Presenters;
+using Mjonir.Controls.Primitives;
+using Mjonir.Media;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;
@@ -23,7 +23,7 @@ public class SidebarItem : RadioButton
     ///     Icon property.
     /// </summary>
     public static readonly StyledProperty<object?> IconProperty =
-        AvaloniaProperty.Register<SidebarItem, object?>(nameof(Icon));
+        MjonirProperty.Register<SidebarItem, object?>(nameof(Icon));
 
     /// <summary>
     ///     Gets or sets the icon of the menu item.
@@ -37,7 +37,7 @@ public class SidebarItem : RadioButton
     /// <summary>
     ///     Defines the <see cref="Expanded" /> property.
     /// </summary>
-    public static readonly StyledProperty<bool> ExpandedProperty = AvaloniaProperty.Register<SidebarItem, bool>(
+    public static readonly StyledProperty<bool> ExpandedProperty = MjonirProperty.Register<SidebarItem, bool>(
         nameof(Expanded), true);
 
     /// <summary>
@@ -52,7 +52,7 @@ public class SidebarItem : RadioButton
     /// <summary>
     ///     Defines the <see cref="Spacing" /> property.
     /// </summary>
-    public static readonly StyledProperty<double> SpacingProperty = AvaloniaProperty.Register<SidebarItem, double>(
+    public static readonly StyledProperty<double> SpacingProperty = MjonirProperty.Register<SidebarItem, double>(
         nameof(Spacing));
 
     /// <summary>
@@ -68,7 +68,7 @@ public class SidebarItem : RadioButton
     ///     Defines the <see cref="SharedSizeGroup" /> property.
     /// </summary>
     public static readonly StyledProperty<string?> SharedSizeGroupProperty =
-        AvaloniaProperty.Register<SidebarItem, string?>(
+        MjonirProperty.Register<SidebarItem, string?>(
             nameof(SharedSizeGroup));
 
     /// <summary>
@@ -86,7 +86,7 @@ public class SidebarItem : RadioButton
     /// <summary>
     ///     Defines the <see cref="HasIcon" /> property.
     /// </summary>
-    public static readonly StyledProperty<bool> HasIconProperty = AvaloniaProperty.Register<SidebarItem, bool>(
+    public static readonly StyledProperty<bool> HasIconProperty = MjonirProperty.Register<SidebarItem, bool>(
         nameof(HasIcon));
 
     /// <summary>
@@ -101,7 +101,7 @@ public class SidebarItem : RadioButton
     /// <summary>
     ///     Defines the <see cref="Route" /> property.
     /// </summary>
-    public static readonly StyledProperty<string> RouteProperty = AvaloniaProperty.Register<SidebarItem, string>(
+    public static readonly StyledProperty<string> RouteProperty = MjonirProperty.Register<SidebarItem, string>(
         nameof(Route));
 
     /// <summary>
@@ -123,7 +123,7 @@ public class SidebarItem : RadioButton
     /// <summary>
     ///     Defines the <see cref="ParentRoute" /> property.
     /// </summary>
-    public static readonly StyledProperty<string> ParentRouteProperty = AvaloniaProperty.Register<SidebarItem, string>(
+    public static readonly StyledProperty<string> ParentRouteProperty = MjonirProperty.Register<SidebarItem, string>(
         nameof(ParentRoute));
 
     /// <summary>
@@ -161,7 +161,7 @@ public class SidebarItem : RadioButton
     ///     Called when a property value changes.
     /// </summary>
     /// <param name="change">The property change event arguments.</param>
-    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    protected override void OnPropertyChanged(MjonirPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
 

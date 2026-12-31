@@ -2,8 +2,8 @@
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Text;
-using Avalonia.Controls;
-using Avalonia.Platform;
+using Mjonir.Controls;
+using Mjonir.Platform;
 using static IntegrationTestApp.Embedding.WinApi;
 
 namespace IntegrationTestApp.Embedding;

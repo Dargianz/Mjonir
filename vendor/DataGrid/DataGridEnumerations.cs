@@ -5,7 +5,7 @@
 
 using System;
 
-namespace Avalonia.Controls
+namespace Mjonir.Controls
 {
     /// <summary>
     /// Used to specify action to take out of edit mode.

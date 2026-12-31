@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../build/MjonirPublicKey.props" />
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <PackageId>Mjonir.Controls.DataGrid</PackageId>
+    <PackageVersion>$(MjonirVersion)</PackageVersion>
+    <PackageLicenseFile>licence.md</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/Dargianz/Mjonir</RepositoryUrl>
+    <Description>Mjonir DataGrid built for Mjonir.</Description>
+    <Authors>AvaloniaUI;Dargianz</Authors>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>../../build/avalonia.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <MjonirXaml Include="Themes/**/*.xaml" />
+    <InternalsVisibleTo Include="Mjonir.DesignerSupport, PublicKey=$(MjonirPublicKey)" />
+    <PackageReference Include="Mjonir" Version="[$(MjonirVersion)]" />
+    <None Update="licence.md;README.md" Pack="true" PackagePath="" />
+  </ItemGroup>
+</Project>

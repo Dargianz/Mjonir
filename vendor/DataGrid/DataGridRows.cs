@@ -5,22 +5,22 @@
 
 #nullable disable
 
-using Avalonia.Collections;
-using Avalonia.Controls.Utils;
-using Avalonia.LogicalTree;
-using Avalonia.Media;
-using Avalonia.Utilities;
+using Mjonir.Collections;
+using Mjonir.Controls.Utils;
+using Mjonir.LogicalTree;
+using Mjonir.Media;
+using Mjonir.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Linq;
-using Avalonia.Data;
-using Avalonia.Layout;
-using Avalonia.Styling;
+using Mjonir.Data;
+using Mjonir.Layout;
+using Mjonir.Styling;
 
-namespace Avalonia.Controls
+namespace Mjonir.Controls
 {
 #if !DATAGRID_INTERNAL
     public
@@ -3026,7 +3026,7 @@ namespace Avalonia.Controls
         }
 
         /// <summary>
-        /// Raises the <see cref="E:Avalonia.Controls.DataGrid.RowDetailsVisibilityChanged" /> event.
+        /// Raises the <see cref="E:Mjonir.Controls.DataGrid.RowDetailsVisibilityChanged" /> event.
         /// </summary>
         /// <param name="e">The event data.</param>
         protected internal virtual void OnRowDetailsVisibilityChanged(DataGridRowDetailsEventArgs e)

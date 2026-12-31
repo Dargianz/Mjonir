@@ -1,7 +1,7 @@
 ﻿using System;
-using Avalonia;
-using Avalonia.Logging;
-using Avalonia.Vulkan;
+using Mjonir;
+using Mjonir.Logging;
+using Mjonir.Vulkan;
 
 namespace GpuInterop
 {
@@ -12,12 +12,12 @@ namespace GpuInterop
             var demoType = (OperatingSystem.IsWindows() && args.AsSpan().Contains("--d3d")) ? DemoType.D3D11
                 : args.AsSpan().Contains("--dmabuf") ? DemoType.VulkanDmaBuf
                 : DemoType.Vulkan;
-            BuildAvaloniaAppCore(demoType).StartWithClassicDesktopLifetime(args);
+            BuildMjonirAppCore(demoType).StartWithClassicDesktopLifetime(args);
         }
 
-        public static AppBuilder BuildAvaloniaApp() => BuildAvaloniaAppCore(DemoType.Vulkan);
+        public static AppBuilder BuildMjonirApp() => BuildMjonirAppCore(DemoType.Vulkan);
 
-        private static AppBuilder BuildAvaloniaAppCore(DemoType demoType) =>
+        private static AppBuilder BuildMjonirAppCore(DemoType demoType) =>
             AppBuilder
                 .Configure(() => new App { DemoType = demoType })
                 .UsePlatformDetect()

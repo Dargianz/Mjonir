@@ -1,0 +1,5 @@
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildThisFileDirectory)\MjonirBuildTasks.targets"/>
+  <Import Project="$(MSBuildThisFileDirectory)\MjonirPrivateApis.targets" />
+  <Import Project="$(MSBuildThisFileDirectory)\MjonirSingleProject.targets" Condition="'$(MjonirSingleProject)' == 'true'"/>
+</Project>

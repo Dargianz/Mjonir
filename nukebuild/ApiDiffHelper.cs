@@ -24,7 +24,7 @@ using static Serilog.Log;
 public static class ApiDiffHelper
 {
     const string NightlyFeedUri = "https://nuget-feed-nightly.avaloniaui.net/v3/index.json";
-    const string MainPackageName = "Avalonia";
+    const string MainPackageName = "Mjonir";
     const string FolderLib = "lib";
 
     private static readonly Regex s_suppressionPathRegex =
@@ -32,8 +32,8 @@ public static class ApiDiffHelper
 
     static string GetUpstreamPackageId(string packageId) => packageId switch
     {
-        "Mjonir" => "Avalonia",
-        "Mjonir.Remote.Protocol" => "Avalonia.Remote.Protocol",
+        "Mjonir" => "Mjonir",
+        "Mjonir.Remote.Protocol" => "Mjonir.Remote.Protocol",
         _ => packageId
     };
 
@@ -171,11 +171,11 @@ public static class ApiDiffHelper
         // At this point, the hierarchy looks like:
         //   markdown/
         //   ├─ net8.0/
-        //   │  ├─ api_diff_Avalonia.md
-        //   │  ├─ api_diff_Avalonia.Controls.md
+        //   │  ├─ api_diff_Mjonir.md
+        //   │  ├─ api_diff_Mjonir.Controls.md
         //   ├─ netstandard2.0/
-        //   │  ├─ api_diff_Avalonia.md
-        //   │  ├─ api_diff_Avalonia.Controls.md
+        //   │  ├─ api_diff_Mjonir.md
+        //   │  ├─ api_diff_Mjonir.Controls.md
         //
         // We want one file per assembly: merge all files with the same name.
         // However, it's very likely that the diff is the same for several frameworks: in this case, keep only one file.

@@ -1,7 +1,7 @@
 ﻿using Android.App;
 using Android.Content.PM;
 using Android.OS;
-using Avalonia.Android;
+using Mjonir.Android;
 using static Android.Content.Intent;
 
 // leanback and touchscreen are required for the Android TV.
@@ -13,17 +13,17 @@ namespace ControlCatalog.Android
     [Activity(Label = "ControlCatalog.Android", Theme = "@style/MyTheme.NoActionBar", Icon = "@drawable/icon", MainLauncher = true, Exported = true, ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.ScreenSize | ConfigChanges.UiMode)]
     // CategoryLeanbackLauncher is required for Android TV.
     [IntentFilter(new[] { ActionView }, Categories = new[] { CategoryDefault, CategoryLeanbackLauncher })]
-    public class MainActivity : AvaloniaMainActivity
+    public class MainActivity : MjonirMainActivity
     {
     }
 
     /// <summary>
     /// Special activity to handle OpenUri activation.
-    /// `AvaloniaActivity` internally will redirect parameters to the Avalonia Application.
+    /// `MjonirActivity` internally will redirect parameters to the Mjonir Application.
     /// </summary>
     [Activity(NoHistory = true, LaunchMode = LaunchMode.SingleTop, Exported = true, Theme = "@android:style/Theme.NoDisplay")]
     [IntentFilter(new[] { ActionView }, Categories = new[] { CategoryDefault, CategoryBrowsable }, DataScheme = "avln")]
-    public class DataSchemeActivity : AvaloniaActivity
+    public class DataSchemeActivity : MjonirActivity
     {
         protected override void OnCreate(Bundle? savedInstanceState)
         {

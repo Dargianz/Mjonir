@@ -1,9 +1,9 @@
 using System;
 using System.Collections.ObjectModel;
 using System.Linq;
-using Avalonia.Controls;
-using Avalonia.Interactivity;
-using Avalonia.Media;
+using Mjonir.Controls;
+using Mjonir.Interactivity;
+using Mjonir.Media;
 
 namespace ControlCatalog.Pages
 {

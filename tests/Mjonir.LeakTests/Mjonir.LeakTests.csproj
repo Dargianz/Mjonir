@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>$(AvsCurrentTargetFramework)</TargetFramework>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <Import Project="..\..\build\XUnit.props" />
+  <Import Project="..\..\build\SharedVersion.props" />
+  <Import Project="..\..\build\NullableEnable.props" />
+  <ItemGroup>
+    <PackageReference Include="Moq" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Mjonir.Controls.ColorPicker\Mjonir.Controls.ColorPicker.csproj" />
+    <ProjectReference Include="..\..\src\Markup\Mjonir.Markup.Xaml\Mjonir.Markup.Xaml.csproj" />
+    <ProjectReference Include="..\..\src\Markup\Mjonir.Markup\Mjonir.Markup.csproj" />
+    <ProjectReference Include="..\..\src\Mjonir.Base\Mjonir.Base.csproj" />
+    <ProjectReference Include="..\..\src\Mjonir.Controls\Mjonir.Controls.csproj" />
+    <ProjectReference Include="..\..\src\Mjonir.Themes.Simple\Mjonir.Themes.Simple.csproj" />
+    <ProjectReference Include="..\Mjonir.UnitTests\Mjonir.UnitTests.csproj" />
+    <Compile Remove="testproject/**/*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{82A7F48D-3B50-4B1E-B82E-3ADA8210C358}" />
+  </ItemGroup>
+</Project>

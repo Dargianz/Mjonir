@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Collections.ObjectModel;
 using System.Linq;
-using Avalonia.Controls;
-using Avalonia.Controls.Selection;
+using Mjonir.Controls;
+using Mjonir.Controls.Selection;
 using MiniMvvm;
 
 namespace ControlCatalog.ViewModels

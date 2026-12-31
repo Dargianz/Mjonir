@@ -1,6 +1,6 @@
 using System;
-using Avalonia;
-using Avalonia.Controls;
+using Mjonir;
+using Mjonir.Controls;
 
 namespace ControlCatalog.Controls
 {
@@ -12,13 +12,13 @@ namespace ControlCatalog.Controls
     public class CardGrid : Panel
     {
         public static readonly StyledProperty<double> MinItemWidthProperty =
-            AvaloniaProperty.Register<CardGrid, double>(nameof(MinItemWidth), 248);
+            MjonirProperty.Register<CardGrid, double>(nameof(MinItemWidth), 248);
 
         public static readonly StyledProperty<double> ColumnSpacingProperty =
-            AvaloniaProperty.Register<CardGrid, double>(nameof(ColumnSpacing), 12);
+            MjonirProperty.Register<CardGrid, double>(nameof(ColumnSpacing), 12);
 
         public static readonly StyledProperty<double> RowSpacingProperty =
-            AvaloniaProperty.Register<CardGrid, double>(nameof(RowSpacing), 12);
+            MjonirProperty.Register<CardGrid, double>(nameof(RowSpacing), 12);
 
         static CardGrid()
         {

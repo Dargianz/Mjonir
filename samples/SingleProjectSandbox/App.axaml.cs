@@ -1,18 +1,18 @@
-using Avalonia;
-using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Markup.Xaml;
+using Mjonir;
+using Mjonir.Controls.ApplicationLifetimes;
+using Mjonir.Markup.Xaml;
 
 namespace SingleProjectSandbox;
 
 public class App : Application
 {
-    public static AppBuilder BuildAvaloniaApp()
+    public static AppBuilder BuildMjonirApp()
         => AppBuilder.Configure<App>()
             .LogToTrace();
 
     public override void Initialize()
     {
-        AvaloniaXamlLoader.Load(this);
+        MjonirXamlLoader.Load(this);
     }
 
     public override void OnFrameworkInitializationCompleted()

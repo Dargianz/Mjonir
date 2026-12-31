@@ -5,16 +5,16 @@
 
 #nullable disable
 
-using Avalonia.Controls.Templates;
-using Avalonia.Controls.Utils;
-using Avalonia.Data;
-using Avalonia.Input;
-using Avalonia.Interactivity;
-using Avalonia.Media;
-using Avalonia.Metadata;
-using Avalonia.Utilities;
+using Mjonir.Controls.Templates;
+using Mjonir.Controls.Utils;
+using Mjonir.Data;
+using Mjonir.Input;
+using Mjonir.Interactivity;
+using Mjonir.Media;
+using Mjonir.Metadata;
+using Mjonir.Utilities;
 
-namespace Avalonia.Controls
+namespace Mjonir.Controls
 {
 #if !DATAGRID_INTERNAL
     public
@@ -24,7 +24,7 @@ namespace Avalonia.Controls
         private IDataTemplate _cellTemplate;
 
         public static readonly DirectProperty<DataGridTemplateColumn, IDataTemplate> CellTemplateProperty =
-            AvaloniaProperty.RegisterDirect<DataGridTemplateColumn, IDataTemplate>(
+            MjonirProperty.RegisterDirect<DataGridTemplateColumn, IDataTemplate>(
                 nameof(CellTemplate),
                 o => o.CellTemplate,
                 (o, v) => o.CellTemplate = v);
@@ -43,7 +43,7 @@ namespace Avalonia.Controls
         /// Defines the <see cref="CellEditingTemplate"/> property.
         /// </summary>
         public static readonly DirectProperty<DataGridTemplateColumn, IDataTemplate> CellEditingTemplateProperty =
-                AvaloniaProperty.RegisterDirect<DataGridTemplateColumn, IDataTemplate>(
+                MjonirProperty.RegisterDirect<DataGridTemplateColumn, IDataTemplate>(
                     nameof(CellEditingTemplate),
                     o => o.CellEditingTemplate,
                     (o, v) => o.CellEditingTemplate = v);

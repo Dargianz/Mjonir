@@ -1,5 +1,5 @@
 using System;
-using Avalonia;
+using Mjonir;
 
 namespace SingleProjectSandbox;
 
@@ -7,12 +7,12 @@ internal static class Program
 {
     [STAThread]
     static int Main(string[] args) =>
-        BuildAvaloniaApp()
+        BuildMjonirApp()
             .StartWithClassicDesktopLifetime(args);
 
     /// <summary>
     /// This method is needed for IDE previewer infrastructure
     /// </summary>
-    public static AppBuilder BuildAvaloniaApp()
-        => App.BuildAvaloniaApp().UsePlatformDetect();
+    public static AppBuilder BuildMjonirApp()
+        => App.BuildMjonirApp().UsePlatformDetect();
 }

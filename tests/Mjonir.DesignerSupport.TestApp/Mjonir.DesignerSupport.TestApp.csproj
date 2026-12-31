@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>$(AvsCurrentTargetFramework)</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <IsTestingPlatformApplication>false</IsTestingPlatformApplication>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Update="**\*.xaml.cs">
+      <DependentUpon>%(Filename)</DependentUpon>
+    </Compile>
+    <MjonirResource Include="**\*.xaml">
+      <SubType>Designer</SubType>
+    </MjonirResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Mjonir.DesignerSupport\Mjonir.DesignerSupport.csproj" />
+    <ProjectReference Include="..\..\src\Mjonir.OpenGL\Mjonir.OpenGL.csproj" />
+    <ProjectReference Include="..\..\src\HarfBuzz\Mjonir.HarfBuzz\Mjonir.HarfBuzz.csproj" />
+    <ProjectReference Include="..\..\src\Markup\Mjonir.Markup.Xaml\Mjonir.Markup.Xaml.csproj" />
+    <ProjectReference Include="..\..\src\Markup\Mjonir.Markup\Mjonir.Markup.csproj" />
+    <ProjectReference Include="..\..\src\Mjonir.Base\Mjonir.Base.csproj" />
+    <ProjectReference Include="..\..\src\Mjonir.Controls\Mjonir.Controls.csproj" />
+    <ProjectReference Include="..\..\src\Mjonir.Themes.Simple\Mjonir.Themes.Simple.csproj" />
+    <ProjectReference Include="..\..\src\Mjonir.Desktop\Mjonir.Desktop.csproj" />
+  </ItemGroup>
+  <Import Project="..\..\build\BuildTargets.targets" />
+  <Import Project="..\..\build\NullableEnable.props" />
+</Project>

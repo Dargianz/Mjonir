@@ -20,7 +20,7 @@ The bundle selects the platform backend and includes ShadUI and Inter fonts. It 
 - [Mjonir.ShadUI](https://www.nuget.org/packages/Mjonir.ShadUI) for shared controls and themes
 - [Mjonir](https://www.nuget.org/packages/Mjonir) for the core framework
 
-When migrating an existing project, use matching Mjonir package versions across its targets. Existing `Avalonia.*` and `ShadUI` namespaces and XAML references still work.
+This source branch migrates the public API to `Mjonir.*` namespaces and assemblies. The XAML namespace is `https://github.com/Dargianz/Mjonir`. Published compatibility bundles and the released template still use the earlier API. See the [API migration notes](docs/mjonir-api-migration.md).
 
 ## Browser and WebAssembly
 

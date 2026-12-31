@@ -1,7 +1,7 @@
 using System;
-using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
-using Avalonia.Interactivity;
+using Mjonir.Controls;
+using Mjonir.Controls.Primitives;
+using Mjonir.Interactivity;
 
 namespace ControlCatalog.Pages
 {

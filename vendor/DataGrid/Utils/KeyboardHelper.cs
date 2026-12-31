@@ -3,12 +3,12 @@
 // Please see http://go.microsoft.com/fwlink/?LinkID=131993 for details.
 // All other rights reserved.
 
-using Avalonia;
-using Avalonia.Input;
-using Avalonia.Input.Platform;
-using Avalonia.VisualTree;
+using Mjonir;
+using Mjonir.Input;
+using Mjonir.Input.Platform;
+using Mjonir.VisualTree;
 
-namespace Avalonia.Controls.Utils
+namespace Mjonir.Controls.Utils
 {
     internal static class KeyboardHelper
     {

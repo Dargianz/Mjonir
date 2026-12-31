@@ -1,7 +1,7 @@
 ﻿<ResourceDictionary
     x:ClassModifier="internal"
-    xmlns="https://github.com/avaloniaui"
-    xmlns:controls="using:Avalonia.Controls"
+    xmlns="https://github.com/Dargianz/Mjonir"
+    xmlns:controls="using:Mjonir.Controls"
     xmlns:shadui="clr-namespace:ShadUI"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Design.PreviewWith>

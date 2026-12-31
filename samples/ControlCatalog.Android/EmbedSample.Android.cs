@@ -1,6 +1,6 @@
 using System;
-using Avalonia.Platform;
-using Avalonia.Android;
+using Mjonir.Platform;
+using Mjonir.Android;
 using ControlCatalog.Pages;
 
 namespace ControlCatalog.Android;

@@ -1,7 +1,7 @@
 using System.Threading.Tasks;
-using Avalonia.Controls;
-using Avalonia.Interactivity;
-using Avalonia.Media;
+using Mjonir.Controls;
+using Mjonir.Interactivity;
+using Mjonir.Media;
 
 namespace ControlCatalog.Pages
 {
@@ -98,7 +98,7 @@ namespace ControlCatalog.Pages
                 FontFamily = new FontFamily("Cascadia Code,Consolas,Menlo,monospace"),
                 FontSize = 11,
                 TextWrapping = TextWrapping.Wrap,
-                Margin = new Avalonia.Thickness(0, 1),
+                Margin = new Mjonir.Thickness(0, 1),
             });
         }
     }

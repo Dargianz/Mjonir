@@ -1,7 +1,7 @@
 using System;
 using System.Threading.Tasks;
-using Avalonia;
-using Avalonia.Rendering.Composition;
+using Mjonir;
+using Mjonir.Rendering.Composition;
 
 namespace GpuInterop.VulkanDemo;
 

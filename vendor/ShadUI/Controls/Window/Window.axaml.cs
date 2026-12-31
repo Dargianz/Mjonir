@@ -4,15 +4,15 @@ using System.Collections.Specialized;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.InteropServices;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Controls.Metadata;
-using Avalonia.Controls.Primitives;
-using Avalonia.Input;
-using Avalonia.Interactivity;
-using Avalonia.Media;
-using Avalonia.Threading;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Controls.ApplicationLifetimes;
+using Mjonir.Controls.Metadata;
+using Mjonir.Controls.Primitives;
+using Mjonir.Input;
+using Mjonir.Interactivity;
+using Mjonir.Media;
+using Mjonir.Threading;
 using ShadUI.Utilities.MacOS;
 
 // ReSharper disable once CheckNamespace
@@ -26,7 +26,7 @@ namespace ShadUI;
 [TemplatePart("PART_MaximizeButton", typeof(Button))]
 [TemplatePart("PART_MinimizeButton", typeof(Button))]
 [TemplatePart("PART_CloseButton", typeof(Button))]
-public class Window : Avalonia.Controls.Window
+public class Window : Mjonir.Controls.Window
 {
     /// <summary>
     ///     The style key of the window.
@@ -37,7 +37,7 @@ public class Window : Avalonia.Controls.Window
     ///     The font size of the title.
     /// </summary>
     public static readonly StyledProperty<double> TitleFontSizeProperty =
-        AvaloniaProperty.Register<Window, double>(nameof(TitleFontSize), 14);
+        MjonirProperty.Register<Window, double>(nameof(TitleFontSize), 14);
 
     /// <summary>
     ///     Gets or sets the value of the <see cref="TitleFontSizeProperty" />.
@@ -52,7 +52,7 @@ public class Window : Avalonia.Controls.Window
     ///     The font weight of the title.
     /// </summary>
     public static readonly StyledProperty<FontWeight> TitleFontWeightProperty =
-        AvaloniaProperty.Register<Window, FontWeight>(nameof(TitleFontWeight), FontWeight.Medium);
+        MjonirProperty.Register<Window, FontWeight>(nameof(TitleFontWeight), FontWeight.Medium);
 
     /// <summary>
     ///     Gets or sets the value of the <see cref="TitleFontWeightProperty" />.
@@ -67,7 +67,7 @@ public class Window : Avalonia.Controls.Window
     ///     The content of the logo.
     /// </summary>
     public static readonly StyledProperty<Control?> LogoContentProperty =
-        AvaloniaProperty.Register<Window, Control?>(nameof(LogoContent));
+        MjonirProperty.Register<Window, Control?>(nameof(LogoContent));
 
     /// <summary>
     ///     Gets or sets the value of the <see cref="LogoContentProperty" />.
@@ -82,7 +82,7 @@ public class Window : Avalonia.Controls.Window
     ///     Whether to show the bottom border.
     /// </summary>
     public static readonly StyledProperty<bool> ShowBottomBorderProperty =
-        AvaloniaProperty.Register<Window, bool>(nameof(ShowBottomBorder), true);
+        MjonirProperty.Register<Window, bool>(nameof(ShowBottomBorder), true);
 
     /// <summary>
     ///     Gets or sets the value of the <see cref="ShowBottomBorderProperty" />.
@@ -97,7 +97,7 @@ public class Window : Avalonia.Controls.Window
     ///     Whether to show the title bar.
     /// </summary>
     public static readonly StyledProperty<bool> IsTitleBarVisibleProperty =
-        AvaloniaProperty.Register<Window, bool>(nameof(IsTitleBarVisible), true);
+        MjonirProperty.Register<Window, bool>(nameof(IsTitleBarVisible), true);
 
     /// <summary>
     ///     Gets or sets the value of the <see cref="IsTitleBarVisibleProperty" />.
@@ -112,7 +112,7 @@ public class Window : Avalonia.Controls.Window
     ///     The corner radius of the window.
     /// </summary>
     public static readonly StyledProperty<CornerRadius> RootCornerRadiusProperty =
-        AvaloniaProperty.Register<Border, CornerRadius>(nameof(RootCornerRadius));
+        MjonirProperty.Register<Border, CornerRadius>(nameof(RootCornerRadius));
 
     /// <summary>
     ///     Gets or sets the value of <see cref="RootCornerRadiusProperty" />.
@@ -127,7 +127,7 @@ public class Window : Avalonia.Controls.Window
     ///     Whether to enable title bar animation.
     /// </summary>
     public static readonly StyledProperty<bool> TitleBarAnimationEnabledProperty =
-        AvaloniaProperty.Register<Window, bool>(nameof(TitleBarAnimationEnabled), true);
+        MjonirProperty.Register<Window, bool>(nameof(TitleBarAnimationEnabled), true);
 
     /// <summary>
     ///     Gets or sets the value of the <see cref="TitleBarAnimationEnabledProperty" />.
@@ -142,7 +142,7 @@ public class Window : Avalonia.Controls.Window
     ///     Whether to show the menu.
     /// </summary>
     public static readonly StyledProperty<bool> IsMenuVisibleProperty =
-        AvaloniaProperty.Register<Window, bool>(nameof(IsMenuVisible));
+        MjonirProperty.Register<Window, bool>(nameof(IsMenuVisible));
 
     /// <summary>
     ///     Gets or sets the value of the <see cref="IsMenuVisibleProperty" />.
@@ -157,7 +157,7 @@ public class Window : Avalonia.Controls.Window
     ///     The menu items.
     /// </summary>
     public static readonly StyledProperty<object?> MenuBarContentProperty =
-        AvaloniaProperty.Register<Window, object?>(nameof(MenuBarContent));
+        MjonirProperty.Register<Window, object?>(nameof(MenuBarContent));
 
     /// <summary>
     ///     Gets or sets the value of the <see cref="MenuBarContentProperty" />.
@@ -172,7 +172,7 @@ public class Window : Avalonia.Controls.Window
     ///     Whether to show the title bar background.
     /// </summary>
     public static readonly StyledProperty<bool> ShowTitlebarBackgroundProperty =
-        AvaloniaProperty.Register<Window, bool>(nameof(ShowTitlebarBackground), true);
+        MjonirProperty.Register<Window, bool>(nameof(ShowTitlebarBackground), true);
 
     /// <summary>
     ///     Gets or sets the value of the <see cref="ShowTitlebarBackgroundProperty" />.
@@ -184,29 +184,29 @@ public class Window : Avalonia.Controls.Window
     }
 
     /// <summary>
-    ///     Whether to show Avalonia's built-in fullscreen popover — the top-edge chrome with
+    ///     Whether to show Mjonir's built-in fullscreen popover — the top-edge chrome with
     ///     title, exit-fullscreen, and close buttons that auto-appears when the pointer reaches
     ///     the top of the screen if WindowState is FullScreen.
     ///     Set to <c>true</c> when hiding the ShadUI title bar in fullscreen and relying on the
     ///     framework popover for the exit affordance.
     /// </summary>
-    public static readonly StyledProperty<bool> ShowAvaloniaFullscreenPopoverProperty =
-        AvaloniaProperty.Register<Window, bool>(nameof(ShowAvaloniaFullscreenPopover));
+    public static readonly StyledProperty<bool> ShowMjonirFullscreenPopoverProperty =
+        MjonirProperty.Register<Window, bool>(nameof(ShowMjonirFullscreenPopover));
 
     /// <summary>
-    ///     Gets or sets the value of the <see cref="ShowAvaloniaFullscreenPopoverProperty" />.
+    ///     Gets or sets the value of the <see cref="ShowMjonirFullscreenPopoverProperty" />.
     /// </summary>
-    public bool ShowAvaloniaFullscreenPopover
+    public bool ShowMjonirFullscreenPopover
     {
-        get => GetValue(ShowAvaloniaFullscreenPopoverProperty);
-        set => SetValue(ShowAvaloniaFullscreenPopoverProperty, value);
+        get => GetValue(ShowMjonirFullscreenPopoverProperty);
+        set => SetValue(ShowMjonirFullscreenPopoverProperty, value);
     }
 
     /// <summary>
     ///     Whether to enable move.
     /// </summary>
     public static readonly StyledProperty<bool> CanMoveProperty =
-        AvaloniaProperty.Register<Window, bool>(nameof(CanMove), true);
+        MjonirProperty.Register<Window, bool>(nameof(CanMove), true);
 
     /// <summary>
     ///     Gets or sets the value of the <see cref="CanMoveProperty" />.
@@ -221,7 +221,7 @@ public class Window : Avalonia.Controls.Window
     ///     The controls on the right side of the title bar.
     /// </summary>
     public static readonly StyledProperty<object?> RightWindowTitleBarContentProperty =
-        AvaloniaProperty.Register<Window, object?>(nameof(RightWindowTitleBarContent));
+        MjonirProperty.Register<Window, object?>(nameof(RightWindowTitleBarContent));
 
     /// <summary>
     ///     Gets or sets the value of the <see cref="RightWindowTitleBarContentProperty" />.
@@ -237,7 +237,7 @@ public class Window : Avalonia.Controls.Window
     ///     Useful for things like popups.
     /// </summary>
     public static readonly StyledProperty<Controls> HostsProperty =
-        AvaloniaProperty.Register<Window, Controls>(nameof(Hosts), []);
+        MjonirProperty.Register<Window, Controls>(nameof(Hosts), []);
 
     /// <summary>
     ///     These controls are displayed above all others and fill the entire window.
@@ -251,7 +251,7 @@ public class Window : Avalonia.Controls.Window
     /// <summary>
     ///     Whether to save and restore the window state (position, size, etc.) between application sessions.
     /// </summary>
-    public static readonly StyledProperty<bool> SaveWindowStateProperty = AvaloniaProperty.Register<Window, bool>(
+    public static readonly StyledProperty<bool> SaveWindowStateProperty = MjonirProperty.Register<Window, bool>(
         nameof(SaveWindowState));
 
     /// <summary>
@@ -269,7 +269,7 @@ public class Window : Avalonia.Controls.Window
     ///     Y moves buttons down (positive) or up (negative).
     /// </summary>
     public static readonly StyledProperty<Point> TrafficLightOffsetProperty =
-        AvaloniaProperty.Register<Window, Point>(nameof(TrafficLightOffset));
+        MjonirProperty.Register<Window, Point>(nameof(TrafficLightOffset));
 
     /// <summary>
     ///     Gets or sets the value of the <see cref="TrafficLightOffsetProperty" />.
@@ -284,7 +284,7 @@ public class Window : Avalonia.Controls.Window
     ///     Whether to enable custom traffic light positioning on macOS.
     /// </summary>
     public static readonly StyledProperty<bool> EnableTrafficLightPositioningProperty =
-        AvaloniaProperty.Register<Window, bool>(nameof(EnableTrafficLightPositioning));
+        MjonirProperty.Register<Window, bool>(nameof(EnableTrafficLightPositioning));
 
     /// <summary>
     ///     Gets or sets the value of the <see cref="EnableTrafficLightPositioningProperty" />.
@@ -346,7 +346,7 @@ public class Window : Avalonia.Controls.Window
     ///     Called when a property is changed.
     /// </summary>
     /// <param name="change">The event arguments.</param>
-    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    protected override void OnPropertyChanged(MjonirPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
         if (change.Property == WindowStateProperty &&
@@ -617,7 +617,7 @@ public class Window : Avalonia.Controls.Window
         host.PropertyChanged -= OnDialogHostPropertyChanged;
     }
 
-    private void OnDialogHostPropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
+    private void OnDialogHostPropertyChanged(object? sender, MjonirPropertyChangedEventArgs e)
     {
         if (e.Property == DialogHost.HasOpenDialogProperty)
         {

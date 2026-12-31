@@ -27,6 +27,6 @@ pack_addon() {
     dotnet pack "$project" -c Release -o "$staging_directory" \
         -p:MjonirVersion="$bundle_version" --no-restore
 }
-pack_addon vendor/DataGrid/Avalonia.Controls.DataGrid.csproj
+pack_addon vendor/DataGrid/Mjonir.Controls.DataGrid.csproj
 pack_addon vendor/ShadUI/ShadUI.csproj
 dotnet pack bundle/Mjonir.UI.csproj -c Release -o "$staging_directory" -p:MjonirVersion="$bundle_version"

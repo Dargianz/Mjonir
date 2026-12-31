@@ -1,5 +1,5 @@
 <UserControl 
-  xmlns="https://github.com/avaloniaui" 
+  xmlns="https://github.com/Dargianz/Mjonir"
   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
   x:Class="RenderDemo.Pages.ClippingPage">
   <Grid ColumnDefinitions="Auto" RowDefinitions="Auto,Auto">
@@ -51,7 +51,7 @@
       </Border.Styles>
       <Border Name="clipChild" Background="Red" Margin="4">
         <!-- Setting opacity puts the TextBox on a new layer -->
-        <TextBox Text="Avalonia" Opacity="0.9" VerticalAlignment="Center"/>
+        <TextBox Text="Mjonir" Opacity="0.9" VerticalAlignment="Center"/>
         <Border.RenderTransform>
           <RotateTransform/>
         </Border.RenderTransform>

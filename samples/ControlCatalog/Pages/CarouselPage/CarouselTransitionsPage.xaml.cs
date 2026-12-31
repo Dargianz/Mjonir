@@ -1,6 +1,6 @@
 using System;
-using Avalonia.Animation;
-using Avalonia.Controls;
+using Mjonir.Animation;
+using Mjonir.Controls;
 using ControlCatalog.Pages.Transitions;
 
 namespace ControlCatalog.Pages

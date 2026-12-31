@@ -1,4 +1,4 @@
-<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns="https://github.com/Dargianz/Mjonir"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -7,13 +7,13 @@
     <Border>
         <ScrollViewer>
             <StackPanel Margin="16" Spacing="8">
-                <TextBlock Text="Avalonia"
+                <TextBlock Text="Mjonir"
                            FontSize="22"
                            FontWeight="SemiBold"
                            Margin="0,0,0,4" />
 
                 <Button x:Name="AvButton"
-                        Content="Avalonia button"
+                        Content="Mjonir button"
                         HorizontalAlignment="Stretch"
                         Click="OnAvButtonClick" />
                 <TextBlock x:Name="AvClickCount" Text="Clicked 0 times" />
@@ -25,7 +25,7 @@
                 <TextBlock x:Name="AvSliderValue" Text="Slider: 25" />
 
                 <TextBox PlaceholderText="Type something…"
-                         Text="Hello from Avalonia" />
+                         Text="Hello from Mjonir" />
 
                 <ToggleSwitch Content="ToggleSwitch" IsChecked="True" />
 
@@ -105,7 +105,7 @@
                         Cursor="SizeAll"
                         BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
                         Background="{DynamicResource SystemControlBackgroundAltHighBrush}">
-                    <TextBlock Text="Drag me — payload: &quot;Hello from Avalonia&quot;"
+                    <TextBlock Text="Drag me — payload: &quot;Hello from Mjonir&quot;"
                                VerticalAlignment="Center" />
                 </Border>
 

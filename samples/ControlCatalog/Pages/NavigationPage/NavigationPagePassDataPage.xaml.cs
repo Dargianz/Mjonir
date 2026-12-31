@@ -1,8 +1,8 @@
 using System.Threading.Tasks;
-using Avalonia.Controls;
-using Avalonia.Interactivity;
-using Avalonia.Layout;
-using Avalonia.Media;
+using Mjonir.Controls;
+using Mjonir.Interactivity;
+using Mjonir.Layout;
+using Mjonir.Media;
 
 namespace ControlCatalog.Pages
 {
@@ -61,14 +61,14 @@ namespace ControlCatalog.Pages
 
         private ContentPage CreateContactListPage()
         {
-            var list = new StackPanel { Spacing = 8, Margin = new Avalonia.Thickness(16) };
+            var list = new StackPanel { Spacing = 8, Margin = new Mjonir.Thickness(16) };
 
             var header = new TextBlock
             {
                 Text = "Contacts",
                 FontSize = 20,
                 FontWeight = FontWeight.Bold,
-                Margin = new Avalonia.Thickness(0, 0, 0, 4),
+                Margin = new Mjonir.Thickness(0, 0, 0, 4),
             };
             list.Children.Add(header);
 
@@ -78,7 +78,7 @@ namespace ControlCatalog.Pages
                 FontSize = 13,
                 Opacity = 0.6,
                 TextWrapping = TextWrapping.Wrap,
-                Margin = new Avalonia.Thickness(0, 0, 0, 8),
+                Margin = new Mjonir.Thickness(0, 0, 0, 8),
             };
             list.Children.Add(subtitle);
 
@@ -105,7 +105,7 @@ namespace ControlCatalog.Pages
             {
                 HorizontalAlignment = HorizontalAlignment.Stretch,
                 HorizontalContentAlignment = HorizontalAlignment.Left,
-                Padding = new Avalonia.Thickness(12, 8),
+                Padding = new Mjonir.Thickness(12, 8),
                 Content = new StackPanel
                 {
                     Orientation = Orientation.Horizontal,
@@ -115,7 +115,7 @@ namespace ControlCatalog.Pages
                         new Border
                         {
                             Width = 44, Height = 44,
-                            CornerRadius = new Avalonia.CornerRadius(22),
+                            CornerRadius = new Mjonir.CornerRadius(22),
                             Background = new SolidColorBrush(contact.Color),
                             Child = new TextBlock
                             {
@@ -193,7 +193,7 @@ namespace ControlCatalog.Pages
                     new Border
                     {
                         Width = 80, Height = 80,
-                        CornerRadius = new Avalonia.CornerRadius(40),
+                        CornerRadius = new Mjonir.CornerRadius(40),
                         Background = new SolidColorBrush(contact.Color),
                         HorizontalAlignment = HorizontalAlignment.Center,
                         Child = new TextBlock
@@ -216,8 +216,8 @@ namespace ControlCatalog.Pages
                     new Border
                     {
                         Background = new SolidColorBrush(Color.Parse("#2196F3")),
-                        CornerRadius = new Avalonia.CornerRadius(4),
-                        Padding = new Avalonia.Thickness(8, 4),
+                        CornerRadius = new Mjonir.CornerRadius(4),
+                        Padding = new Mjonir.Thickness(8, 4),
                         HorizontalAlignment = HorizontalAlignment.Center,
                         Child = new TextBlock
                         {

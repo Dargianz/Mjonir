@@ -1,13 +1,13 @@
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Markup.Xaml;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Controls.ApplicationLifetimes;
+using Mjonir.Markup.Xaml;
 
 namespace MjonirStarter;
 
 public sealed partial class App : Application
 {
-    public override void Initialize() => AvaloniaXamlLoader.Load(this);
+    public override void Initialize() => MjonirXamlLoader.Load(this);
 
     public override void OnFrameworkInitializationCompleted()
     {

@@ -1,8 +1,8 @@
 ﻿using System.Windows.Input;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
-using Avalonia.Data;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Controls.Primitives;
+using Mjonir.Data;
 
 namespace ControlCatalog.Controls
 {
@@ -24,7 +24,7 @@ namespace ControlCatalog.Controls
         /// Defines the <see cref="CanExpand"/> property.
         /// </summary>
         public static readonly StyledProperty<bool> CanExpandProperty =
-            AvaloniaProperty.Register<HomeItemExpander, bool>(
+            MjonirProperty.Register<HomeItemExpander, bool>(
                 nameof(CanExpand),
                 defaultBindingMode: BindingMode.TwoWay);
 
@@ -32,7 +32,7 @@ namespace ControlCatalog.Controls
         /// Defines the <see cref="CanExpand"/> property.
         /// </summary>
         public static readonly DirectProperty<HomeItemExpander, bool> IsEffectivelyExpandedProperty =
-            AvaloniaProperty.RegisterDirect<HomeItemExpander, bool>(
+            MjonirProperty.RegisterDirect<HomeItemExpander, bool>(
                 nameof(IsEffectivelyExpanded),
                 x => x.IsEffectivelyExpanded,
                 (x, o) => x.IsEffectivelyExpanded = o,
@@ -90,7 +90,7 @@ namespace ControlCatalog.Controls
             private set => SetAndRaise(IsEffectivelyExpandedProperty, ref field, value);
         }
 
-        protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+        protected override void OnPropertyChanged(MjonirPropertyChangedEventArgs change)
         {
             base.OnPropertyChanged(change);
 

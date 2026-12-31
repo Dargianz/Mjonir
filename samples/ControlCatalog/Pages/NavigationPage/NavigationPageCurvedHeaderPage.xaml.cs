@@ -1,15 +1,15 @@
 using System;
 using System.Threading.Tasks;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.Shapes;
-using Avalonia.Input;
-using Avalonia.Interactivity;
-using Avalonia.Layout;
-using Avalonia.Media;
-using Avalonia.Media.Imaging;
-using Avalonia.Platform;
-using Avalonia.Styling;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Controls.Shapes;
+using Mjonir.Input;
+using Mjonir.Interactivity;
+using Mjonir.Layout;
+using Mjonir.Media;
+using Mjonir.Media.Imaging;
+using Mjonir.Platform;
+using Mjonir.Styling;
 
 namespace ControlCatalog.Pages;
 
@@ -46,7 +46,7 @@ public partial class NavigationPageCurvedHeaderPage : UserControl
         UpdateInfoPanelVisibility();
     }
 
-    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    protected override void OnPropertyChanged(MjonirPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
         if (change.Property == BoundsProperty)

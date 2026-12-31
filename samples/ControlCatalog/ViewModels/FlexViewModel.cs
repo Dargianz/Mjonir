@@ -3,8 +3,8 @@ using System.Collections;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows.Input;
-using Avalonia.Controls;
-using Avalonia.Layout;
+using Mjonir.Controls;
+using Mjonir.Layout;
 using MiniMvvm;
 
 namespace ControlCatalog.ViewModels

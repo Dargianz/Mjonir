@@ -1,6 +1,6 @@
 ﻿<ResourceDictionary
-    xmlns="https://github.com/avaloniaui"
-    xmlns:converters="clr-namespace:Avalonia.Controls.Converters;assembly=Avalonia.Controls"
+    xmlns="https://github.com/Dargianz/Mjonir"
+    xmlns:converters="clr-namespace:Mjonir.Controls.Converters;assembly=Mjonir.Controls"
     xmlns:shadui="clr-namespace:ShadUI"
     xmlns:system="clr-namespace:System;assembly=netstandard"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">

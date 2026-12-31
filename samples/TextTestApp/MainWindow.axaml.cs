@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
-using Avalonia.Input;
-using Avalonia.Interactivity;
-using Avalonia.Media;
-using Avalonia.Media.TextFormatting;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Controls.Primitives;
+using Mjonir.Input;
+using Mjonir.Interactivity;
+using Mjonir.Media;
+using Mjonir.Media.TextFormatting;
 
 namespace TextTestApp
 {

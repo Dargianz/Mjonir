@@ -1,12 +1,12 @@
 using System;
 using System.Linq;
 using System.Threading.Tasks;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
-using Avalonia.Layout;
-using Avalonia.Reactive;
-using Avalonia.VisualTree;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Controls.Primitives;
+using Mjonir.Layout;
+using Mjonir.Reactive;
+using Mjonir.VisualTree;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;
@@ -20,7 +20,7 @@ public class ToastHost : ItemsControl
     ///     Defines the toast manager.
     /// </summary>
     public static readonly StyledProperty<ToastManager> ManagerProperty =
-        AvaloniaProperty.Register<ToastHost, ToastManager>(nameof(Manager));
+        MjonirProperty.Register<ToastHost, ToastManager>(nameof(Manager));
 
     /// <summary>
     ///     Gets or sets the toast manager.
@@ -35,7 +35,7 @@ public class ToastHost : ItemsControl
     ///     Maximum number of toasts to be displayed at a time.
     /// </summary>
     public static readonly StyledProperty<byte>
-        MaxToastsProperty = AvaloniaProperty.Register<ToastHost, byte>(nameof(MaxToasts), 5);
+        MaxToastsProperty = MjonirProperty.Register<ToastHost, byte>(nameof(MaxToasts), 5);
 
     /// <summary>
     ///     Gets or sets the maximum number of toasts to be displayed at a time.
@@ -50,7 +50,7 @@ public class ToastHost : ItemsControl
     ///     Defines the position of the toast host relative to its parent.
     /// </summary>
     public static readonly StyledProperty<ToastPosition> PositionProperty =
-        AvaloniaProperty.Register<ToastHost, ToastPosition>(nameof(Position));
+        MjonirProperty.Register<ToastHost, ToastPosition>(nameof(Position));
 
     /// <summary>
     ///     Gets or sets the position of the toast host.
@@ -65,7 +65,7 @@ public class ToastHost : ItemsControl
     ///     Gets or sets a value indicating whether only a single toast should be displayed at a time.
     ///     If true, any new toast will clear all existing toasts before being shown.
     /// </summary>
-    public static readonly StyledProperty<bool> SingleToastProperty = AvaloniaProperty.Register<ToastHost, bool>(
+    public static readonly StyledProperty<bool> SingleToastProperty = MjonirProperty.Register<ToastHost, bool>(
         nameof(SingleToast));
 
     /// <summary>
@@ -113,7 +113,7 @@ public class ToastHost : ItemsControl
     ///     Called when a property is changed.
     /// </summary>
     /// <param name="change"></param>
-    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    protected override void OnPropertyChanged(MjonirPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
         if (change.Property == PositionProperty && change.NewValue is ToastPosition loc)
@@ -146,8 +146,8 @@ public class ToastHost : ItemsControl
         };
     }
 
-    private static void OnManagerPropertyChanged(AvaloniaObject sender,
-        AvaloniaPropertyChangedEventArgs propChanged)
+    private static void OnManagerPropertyChanged(MjonirObject sender,
+        MjonirPropertyChangedEventArgs propChanged)
     {
         if (sender is not ToastHost host)
         {
@@ -260,7 +260,7 @@ public class ToastHost : ItemsControl
     static ToastHost()
     {
         ManagerProperty.Changed.Subscribe(
-            new AnonymousObserver<AvaloniaPropertyChangedEventArgs<ToastManager>>(x =>
+            new AnonymousObserver<MjonirPropertyChangedEventArgs<ToastManager>>(x =>
                 OnManagerPropertyChanged(x.Sender, x)));
     }
 }

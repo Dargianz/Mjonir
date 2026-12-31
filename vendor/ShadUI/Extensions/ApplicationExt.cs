@@ -1,19 +1,19 @@
-﻿using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.ApplicationLifetimes;
+﻿using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Controls.ApplicationLifetimes;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;
 
 /// <summary>
-///     Provides extension methods for <see cref="Avalonia.Application" /> class.
+///     Provides extension methods for <see cref="Mjonir.Application" /> class.
 /// </summary>
 internal static class ApplicationExt
 {
     /// <summary>
-    ///     Gets the top-level window or visual element from an <see cref="Avalonia.Application" />.
+    ///     Gets the top-level window or visual element from an <see cref="Mjonir.Application" />.
     /// </summary>
-    /// <param name="app">The <see cref="Avalonia.Application" /> instance.</param>
+    /// <param name="app">The <see cref="Mjonir.Application" /> instance.</param>
     /// <returns>
     ///     The top-level window or visual element if found; otherwise, null.
     ///     For desktop applications, returns the main window.

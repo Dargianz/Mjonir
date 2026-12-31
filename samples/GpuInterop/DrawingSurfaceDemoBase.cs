@@ -1,10 +1,10 @@
 using System;
 using System.Threading.Tasks;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.LogicalTree;
-using Avalonia.Rendering.Composition;
-using Avalonia.VisualTree;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.LogicalTree;
+using Mjonir.Rendering.Composition;
+using Mjonir.VisualTree;
 
 namespace GpuInterop;
 
@@ -91,7 +91,7 @@ public abstract class DrawingSurfaceDemoBase : Control, IGpuDemo
         }
     }
 
-    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    protected override void OnPropertyChanged(MjonirPropertyChangedEventArgs change)
     {
         if(change.Property == BoundsProperty)
             QueueNextFrame();

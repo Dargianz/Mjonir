@@ -1,9 +1,9 @@
 ﻿using System;
-using Avalonia;
-using Avalonia.Animation.Easings;
-using Avalonia.Controls;
-using Avalonia.Controls.Platform;
-using Avalonia.Styling;
+using Mjonir;
+using Mjonir.Animation.Easings;
+using Mjonir.Controls;
+using Mjonir.Controls.Platform;
+using Mjonir.Styling;
 using MiniMvvm;
 
 namespace SafeAreaDemo.ViewModels

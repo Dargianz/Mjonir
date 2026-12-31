@@ -1,4 +1,4 @@
-namespace Avalonia.SourceGenerator.CompositionGenerator;
+namespace Mjonir.SourceGenerator.CompositionGenerator;
 
 public interface ICompositionGeneratorSink
 {

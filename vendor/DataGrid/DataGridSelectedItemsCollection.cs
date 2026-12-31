@@ -10,7 +10,7 @@ using System.Diagnostics;
 using System.Collections.Generic;
 using System.Collections;
 
-namespace Avalonia.Controls
+namespace Mjonir.Controls
 {
     internal class DataGridSelectedItemsCollection : IList
     {

@@ -1,6 +1,6 @@
 <UserControl
     x:Class="ShadUI.OnScreenKeyboard"
-    xmlns="https://github.com/avaloniaui"
+    xmlns="https://github.com/Dargianz/Mjonir"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     HorizontalContentAlignment="Stretch">
     <UserControl.Resources>

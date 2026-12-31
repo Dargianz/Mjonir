@@ -15,8 +15,8 @@
     "mjonir-version": {
       "type": "parameter",
       "datatype": "string",
-      "defaultValue": "12.3.999-avashell.bundle.8",
-      "replaces": "12.3.999-avashell.bundle.8",
+      "defaultValue": "13.0.0-preview.1",
+      "replaces": "13.0.0-preview.1",
       "description": "Exact published Mjonir bundle version."
     }
   },

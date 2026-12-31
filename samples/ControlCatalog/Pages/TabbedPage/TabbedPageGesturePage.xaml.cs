@@ -1,6 +1,6 @@
 using System.Linq;
-using Avalonia.Controls;
-using Avalonia.Input.GestureRecognizers;
+using Mjonir.Controls;
+using Mjonir.Input.GestureRecognizers;
 
 namespace ControlCatalog.Pages
 {
@@ -12,7 +12,7 @@ namespace ControlCatalog.Pages
             EnableMouseSwipeGesture(DemoTabs);
         }
 
-        private void OnGestureEnabledChanged(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        private void OnGestureEnabledChanged(object? sender, Mjonir.Interactivity.RoutedEventArgs e)
         {
             if (DemoTabs != null)
                 DemoTabs.IsGestureEnabled = GestureCheck.IsChecked == true;

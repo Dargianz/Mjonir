@@ -1,6 +1,6 @@
 <!-- Not a ScrollPage: the canvas has to fill the page, and touch drags must draw rather than scroll. -->
 <ContentPage x:Class="ControlCatalog.Pages.PointersPage"
-             xmlns="https://github.com/avaloniaui"
+             xmlns="https://github.com/Dargianz/Mjonir"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="using:ControlCatalog.Pages"
              Header="Pointers">

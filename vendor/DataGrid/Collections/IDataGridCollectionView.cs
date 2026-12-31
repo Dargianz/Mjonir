@@ -10,9 +10,9 @@ using System.Collections.Specialized;
 using System.Globalization;
 using System.Text;
 
-namespace Avalonia.Collections
+namespace Mjonir.Collections
 {
-    /// <summary>Provides data for the <see cref="E:Avalonia.Collections.ICollectionView.CurrentChanging" /> event.</summary>
+    /// <summary>Provides data for the <see cref="E:Mjonir.Collections.ICollectionView.CurrentChanging" /> event.</summary>
 #if !DATAGRID_INTERNAL
     public
 #endif
@@ -117,7 +117,7 @@ namespace Avalonia.Collections
 
         /// <summary>Gets the top-level groups.</summary>
         /// <returns>A read-only collection of the top-level groups or null if there are no groups.</returns>
-        IAvaloniaReadOnlyList<object> Groups { get; }
+        IMjonirReadOnlyList<object> Groups { get; }
 
         /// <summary>Gets a value that indicates whether the view is empty.</summary>
         /// <returns>true if the view is empty; otherwise, false.</returns>

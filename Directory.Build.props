@@ -1,9 +1,9 @@
 <Project>
-  <Import Project="$(MSBuildThisFileDirectory)/build/AvaloniaPublicKey.props"/>
+  <Import Project="$(MSBuildThisFileDirectory)/build/MjonirPublicKey.props"/>
   <Import Project="$(MSBuildThisFileDirectory)/build/TargetFrameworks.props"/>
   <PropertyGroup>
     <PackageOutputPath Condition="'$(PackageOutputPath)' == ''">$(MSBuildThisFileDirectory)build-intermediate/nuget</PackageOutputPath>
-    <AvaloniaPreviewerNetCoreToolPath>$(MSBuildThisFileDirectory)\src\tools\Avalonia.Designer.HostApp\bin\$(Configuration)\$(AvsCurrentTargetFramework)\Avalonia.Designer.HostApp.dll</AvaloniaPreviewerNetCoreToolPath>
+    <MjonirPreviewerNetCoreToolPath>$(MSBuildThisFileDirectory)\src\tools\Mjonir.Designer.HostApp\bin\$(Configuration)\$(AvsCurrentTargetFramework)\Mjonir.Designer.HostApp.dll</MjonirPreviewerNetCoreToolPath>
     <SharedAssetsPath>$(MSBuildThisFileDirectory)\build\Assets\</SharedAssetsPath>
     <!-- https://github.com/dotnet/msbuild/issues/2661 -->
     <AddSyntheticProjectReferencesForSolutionDependencies>false</AddSyntheticProjectReferencesForSolutionDependencies>
@@ -17,7 +17,7 @@
     <CreateHardLinksForCopyFilesToOutputDirectoryIfPossible>true</CreateHardLinksForCopyFilesToOutputDirectoryIfPossible>
     <CreateHardLinksForCopyLocalIfPossible>true</CreateHardLinksForCopyLocalIfPossible>
     <CreateHardLinksForPublishFilesIfPossible>true</CreateHardLinksForPublishFilesIfPossible>
-    <!-- TODO hackfix for https://github.com/AvaloniaUI/Avalonia/issues/22465 until Avalonia XAML supports optimized publish targets -->
+    <!-- TODO hackfix for https://github.com/AvaloniaUI/Avalonia/issues/22465 until Mjonir XAML supports optimized publish targets -->
     <UseOptimizedPublish>false</UseOptimizedPublish>
   </PropertyGroup>
 </Project>

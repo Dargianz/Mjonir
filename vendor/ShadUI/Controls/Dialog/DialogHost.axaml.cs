@@ -1,15 +1,15 @@
 using System;
 using System.Linq;
 using System.Threading.Tasks;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.Metadata;
-using Avalonia.Controls.Primitives;
-using Avalonia.Input;
-using Avalonia.Interactivity;
-using Avalonia.Media;
-using Avalonia.Reactive;
-using Avalonia.VisualTree;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Controls.Metadata;
+using Mjonir.Controls.Primitives;
+using Mjonir.Input;
+using Mjonir.Interactivity;
+using Mjonir.Media;
+using Mjonir.Reactive;
+using Mjonir.VisualTree;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;
@@ -23,7 +23,7 @@ namespace ShadUI;
 public class DialogHost : TemplatedControl, IDisposable
 {
     private bool _disposed;
-    private Avalonia.Controls.Window? _ancestorWindow;
+    private Mjonir.Controls.Window? _ancestorWindow;
     private Border? _overlayBackground;
     private Border? _observedContainer;
     private Border? _titleBar;
@@ -35,7 +35,7 @@ public class DialogHost : TemplatedControl, IDisposable
     ///     Defines the <see cref="Manager" /> property.
     /// </summary>
     public static readonly StyledProperty<DialogManager?> ManagerProperty =
-        AvaloniaProperty.Register<DialogHost, DialogManager?>(nameof(Manager));
+        MjonirProperty.Register<DialogHost, DialogManager?>(nameof(Manager));
 
     /// <summary>
     ///     Gets or sets the dialog manager responsible for handling dialog operations.
@@ -50,7 +50,7 @@ public class DialogHost : TemplatedControl, IDisposable
     ///     Defines the <see cref="OverlayBrush" /> property.
     /// </summary>
     public static readonly StyledProperty<IBrush?> OverlayBrushProperty =
-        AvaloniaProperty.Register<DialogHost, IBrush?>(nameof(OverlayBrush));
+        MjonirProperty.Register<DialogHost, IBrush?>(nameof(OverlayBrush));
 
     /// <summary>
     ///     Gets or sets the brush used to dim the host when a dialog is open.
@@ -66,7 +66,7 @@ public class DialogHost : TemplatedControl, IDisposable
     ///     Defines the <see cref="OverlayOpacity" /> property.
     /// </summary>
     public static readonly StyledProperty<double> OverlayOpacityProperty =
-        AvaloniaProperty.Register<DialogHost, double>(nameof(OverlayOpacity), 0.60);
+        MjonirProperty.Register<DialogHost, double>(nameof(OverlayOpacity), 0.60);
 
     /// <summary>
     ///     Gets or sets the opacity of the dim overlay when a dialog is open. Range 0-1; default 0.60.
@@ -81,7 +81,7 @@ public class DialogHost : TemplatedControl, IDisposable
     ///     Defines the <see cref="Dialog" /> property.
     /// </summary>
     internal static readonly StyledProperty<object?> DialogProperty =
-        AvaloniaProperty.Register<DialogHost, object?>(nameof(Dialog));
+        MjonirProperty.Register<DialogHost, object?>(nameof(Dialog));
 
     /// <summary>
     ///     Gets or sets the current dialog content.
@@ -96,7 +96,7 @@ public class DialogHost : TemplatedControl, IDisposable
     ///     Defines the <see cref="IsDialogOpen" /> property.
     /// </summary>
     internal static readonly StyledProperty<bool> IsDialogOpenProperty =
-        AvaloniaProperty.Register<DialogHost, bool>(nameof(IsDialogOpen));
+        MjonirProperty.Register<DialogHost, bool>(nameof(IsDialogOpen));
 
     /// <summary>
     ///     Gets or sets whether a dialog is currently open.
@@ -111,7 +111,7 @@ public class DialogHost : TemplatedControl, IDisposable
     ///     Defines the <see cref="DialogMaxWidth" /> property.
     /// </summary>
     internal static readonly StyledProperty<double> DialogMaxWidthProperty =
-        AvaloniaProperty.Register<DialogHost, double>(nameof(DialogMaxWidth), double.MaxValue);
+        MjonirProperty.Register<DialogHost, double>(nameof(DialogMaxWidth), double.MaxValue);
 
     /// <summary>
     ///     Gets or sets the maximum width of the dialog.
@@ -126,7 +126,7 @@ public class DialogHost : TemplatedControl, IDisposable
     ///     Defines the <see cref="DialogMinWidth" /> property.
     /// </summary>
     internal static readonly StyledProperty<double> DialogMinWidthProperty =
-        AvaloniaProperty.Register<DialogHost, double>(nameof(DialogMinWidth), double.MinValue);
+        MjonirProperty.Register<DialogHost, double>(nameof(DialogMinWidth), double.MinValue);
 
     /// <summary>
     ///     Gets or sets the minimum width of the dialog.
@@ -141,7 +141,7 @@ public class DialogHost : TemplatedControl, IDisposable
     ///     Defines the <see cref="Dismissible" /> property.
     /// </summary>
     internal static readonly StyledProperty<bool> DismissibleProperty =
-        AvaloniaProperty.Register<DialogHost, bool>(nameof(Dismissible), true);
+        MjonirProperty.Register<DialogHost, bool>(nameof(Dismissible), true);
 
     /// <summary>
     ///     Gets or sets whether the dialog can be dismissed.
@@ -156,7 +156,7 @@ public class DialogHost : TemplatedControl, IDisposable
     ///     Defines the <see cref="HasOpenDialog" /> property.
     /// </summary>
     internal static readonly StyledProperty<bool> HasOpenDialogProperty =
-        AvaloniaProperty.Register<DialogHost, bool>(nameof(HasOpenDialog));
+        MjonirProperty.Register<DialogHost, bool>(nameof(HasOpenDialog));
 
     /// <summary>
     ///     Gets or sets whether the dialog can be dismissed.
@@ -171,7 +171,7 @@ public class DialogHost : TemplatedControl, IDisposable
     ///     Defines the <see cref="CanDismissWithBackgroundClick" /> property.
     /// </summary>
     internal static readonly StyledProperty<bool> CanDismissWithBackgroundClickProperty =
-        AvaloniaProperty.Register<DialogHost, bool>(nameof(CanDismissWithBackgroundClick), true);
+        MjonirProperty.Register<DialogHost, bool>(nameof(CanDismissWithBackgroundClick), true);
 
     /// <summary>
     ///     Gets or sets whether the dialog can be dismissed by clicking the background.
@@ -191,7 +191,7 @@ public class DialogHost : TemplatedControl, IDisposable
         if (_disposed) return;
 
         _isAttached = true;
-        _ancestorWindow = this.FindAncestorOfType<Avalonia.Controls.Window>();
+        _ancestorWindow = this.FindAncestorOfType<Mjonir.Controls.Window>();
         AttachContainerObserver();
         if (Manager is { } manager) AttachManagerEvents(manager);
     }
@@ -209,8 +209,8 @@ public class DialogHost : TemplatedControl, IDisposable
         base.OnDetachedFromVisualTree(e);
     }
 
-    private Avalonia.Controls.Window? ResolveOwnerWindow()
-        => _ancestorWindow ??= this.FindAncestorOfType<Avalonia.Controls.Window>();
+    private Mjonir.Controls.Window? ResolveOwnerWindow()
+        => _ancestorWindow ??= this.FindAncestorOfType<Mjonir.Controls.Window>();
 
     private void AttachContainerObserver()
     {
@@ -244,7 +244,7 @@ public class DialogHost : TemplatedControl, IDisposable
         _observedContainer = null;
     }
 
-    private void OnContainerPropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
+    private void OnContainerPropertyChanged(object? sender, MjonirPropertyChangedEventArgs e)
     {
         if (e.Property == Border.CornerRadiusProperty)
         {
@@ -346,12 +346,12 @@ public class DialogHost : TemplatedControl, IDisposable
     static DialogHost()
     {
         ManagerProperty.Changed.Subscribe(
-            new AnonymousObserver<AvaloniaPropertyChangedEventArgs<DialogManager?>>(x =>
+            new AnonymousObserver<MjonirPropertyChangedEventArgs<DialogManager?>>(x =>
                 OnManagerPropertyChanged(x.Sender, x)));
     }
 
-    private static void OnManagerPropertyChanged(AvaloniaObject sender,
-        AvaloniaPropertyChangedEventArgs propChanged)
+    private static void OnManagerPropertyChanged(MjonirObject sender,
+        MjonirPropertyChangedEventArgs propChanged)
     {
         if (sender is not DialogHost host)
         {

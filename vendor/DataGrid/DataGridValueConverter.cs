@@ -3,15 +3,15 @@
 // Please see http://go.microsoft.com/fwlink/?LinkID=131993 for details.
 // All other rights reserved.
 
-using Avalonia.Controls.Utils;
-using Avalonia.Data.Converters;
-using Avalonia.Utilities;
+using Mjonir.Controls.Utils;
+using Mjonir.Data.Converters;
+using Mjonir.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 
-namespace Avalonia.Controls
+namespace Mjonir.Controls
 {
     internal class DataGridValueConverter : IValueConverter
     {

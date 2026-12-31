@@ -1,5 +1,5 @@
 <DrawerPage x:Class="ControlCatalog.MainView"
-            xmlns="https://github.com/avaloniaui"
+            xmlns="https://github.com/Dargianz/Mjonir"
             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
             xmlns:controls="using:ControlCatalog.Controls"
             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -185,7 +185,7 @@
                 Cursor="Hand"
                 Container.Name="IconHost"
                 Container.Sizing="Width"
-                Tapped="AvaloniaIcon_OnTapped">
+                Tapped="MjonirIcon_OnTapped">
           <PathIcon VerticalAlignment="Stretch"
                     HorizontalAlignment="Stretch"
                     Foreground="#007DF9"

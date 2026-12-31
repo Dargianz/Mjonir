@@ -8,10 +8,10 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Avalonia.Win32" />
-    <PackageReference Include="Avalonia.X11" />
+    <PackageReference Include="Mjonir.Win32" />
+    <PackageReference Include="Mjonir.X11" />
   </ItemGroup>
 
-  <Import Project="../IncludeBuildTestsAvaloniaItems.props" />
+  <Import Project="../IncludeBuildTestsMjonirItems.props" />
 
 </Project>

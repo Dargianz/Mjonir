@@ -49,14 +49,20 @@ jobs:
           if-no-files-found: error
 
   ui-bundle:
-    if: inputs.bundle_version != '' && github.repository == 'Dargianz/Mjonir' && github.ref == 'refs/heads/stable'
+    if: >-
+      inputs.bundle_version != '' && github.repository == 'Dargianz/Mjonir' &&
+      (github.ref == 'refs/heads/stable' ||
+       (github.ref == 'refs/heads/mjonir-api' && startsWith(inputs.bundle_version, '13.0.0-preview.')))
     uses: ./.github/workflows/build-ui-bundle.yml
     with:
       version: ${{ inputs.bundle_version }}
       include_macos: ${{ inputs.include_macos }}
 
   templates:
-    if: inputs.templates && github.repository == 'Dargianz/Mjonir' && github.ref == 'refs/heads/stable'
+    if: >-
+      inputs.templates && github.repository == 'Dargianz/Mjonir' &&
+      (github.ref == 'refs/heads/stable' ||
+       (github.ref == 'refs/heads/mjonir-api' && startsWith(inputs.bundle_version, '13.0.0-preview.')))
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
@@ -76,7 +82,9 @@ jobs:
   publish:
     if: >-
       ${{ !cancelled() && inputs.publish && github.repository == 'Dargianz/Mjonir' &&
-          github.ref == 'refs/heads/stable' && (!inputs.templates || needs.templates.result == 'success') &&
+          (github.ref == 'refs/heads/stable' ||
+           (github.ref == 'refs/heads/mjonir-api' && startsWith(inputs.bundle_version, '13.0.0-preview.'))) &&
+          (!inputs.templates || needs.templates.result == 'success') &&
           (needs.pack.result == 'success' || needs.ui-bundle.result == 'success' ||
            (inputs.templates && inputs.bundle_version == '')) }}
     needs: [pack, ui-bundle, templates]

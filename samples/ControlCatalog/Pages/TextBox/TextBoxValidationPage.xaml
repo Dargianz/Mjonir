@@ -1,6 +1,6 @@
-<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns="https://github.com/Dargianz/Mjonir"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:data="using:Avalonia.Data"
+             xmlns:data="using:Mjonir.Data"
              xmlns:models="using:ControlCatalog.Models"
              xmlns:controls="using:ControlCatalog.Controls"
              x:Class="ControlCatalog.Pages.TextBoxValidationPage">

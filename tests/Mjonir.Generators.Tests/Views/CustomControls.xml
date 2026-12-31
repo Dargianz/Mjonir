@@ -1,0 +1,11 @@
+﻿<Window xmlns="https://github.com/Dargianz/Mjonir"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:custom="clr-namespace:Mjonir.Controls;assembly=Mjonir.Controls.ColorPicker"
+        xmlns:controls="clr-namespace:Controls"
+        x:Class="Sample.App.CustomControls"
+        xmlns:av="https://github.com/Dargianz/Mjonir">
+    <custom:ColorPicker Name="ClrNamespaceColorPicker" />
+    <av:ColorPicker Name="UriColorPicker" />
+    <controls:CustomTextBox Name="UserNameTextBox" />
+    <controls:EvilControl Name="EvilName" />
+</Window>

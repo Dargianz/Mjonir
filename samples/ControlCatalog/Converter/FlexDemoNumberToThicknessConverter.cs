@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Globalization;
-using Avalonia;
-using Avalonia.Data.Converters;
+using Mjonir;
+using Mjonir.Data.Converters;
 
 namespace ControlCatalog.Converter
 {

@@ -5,24 +5,24 @@
     <EnableDynamicLoading>true</EnableDynamicLoading>
     <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <MjonirUseCompiledBindingsByDefault>true</MjonirUseCompiledBindingsByDefault>
     <AssemblyName>UnloadableAssemblyLoadContextPlug</AssemblyName>
     <RootNamespace>UnloadableAssemblyLoadContextPlug</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>
-    <AvaloniaResource Include="Assets\**"/>
+    <MjonirResource Include="Assets\**"/>
   </ItemGroup>
 
   <ItemGroup>
     <Compile Update="**\*.xaml.cs">
       <DependentUpon>%(Filename)</DependentUpon>
     </Compile>
-    <AvaloniaResource Include="**\*.xaml">
+    <MjonirResource Include="**\*.xaml">
       <SubType>Designer</SubType>
-    </AvaloniaResource>
-    <AvaloniaResource Include="Assets\*"/>
-    <AvaloniaResource Include="Assets\Fonts\*"/>
+    </MjonirResource>
+    <MjonirResource Include="Assets\*"/>
+    <MjonirResource Include="Assets\Fonts\*"/>
   </ItemGroup>
 
   <ImportGroup>
@@ -31,11 +31,11 @@
   </ImportGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\packages\Avalonia\Avalonia.csproj"/>
-    <ProjectReference Include="..\..\..\src\Avalonia.Desktop\Avalonia.Desktop.csproj"/>
-    <ProjectReference Include="..\..\..\src\Avalonia.Fonts.Inter\Avalonia.Fonts.Inter.csproj"/>
-    <ProjectReference Include="..\..\..\src\Avalonia.Themes.Fluent\Avalonia.Themes.Fluent.csproj"/>
-    <ProjectReference Include="..\..\..\src\Markup\Avalonia.Markup.Xaml.Loader\Avalonia.Markup.Xaml.Loader.csproj"/>
+    <ProjectReference Include="..\..\..\packages\Mjonir\Mjonir.csproj"/>
+    <ProjectReference Include="..\..\..\src\Mjonir.Desktop\Mjonir.Desktop.csproj"/>
+    <ProjectReference Include="..\..\..\src\Mjonir.Fonts.Inter\Mjonir.Fonts.Inter.csproj"/>
+    <ProjectReference Include="..\..\..\src\Mjonir.Themes.Fluent\Mjonir.Themes.Fluent.csproj"/>
+    <ProjectReference Include="..\..\..\src\Markup\Mjonir.Markup.Xaml.Loader\Mjonir.Markup.Xaml.Loader.csproj"/>
   </ItemGroup>
 
   <ItemGroup>

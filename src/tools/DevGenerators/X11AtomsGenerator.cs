@@ -30,7 +30,7 @@ public class X11AtomsGenerator : IIncrementalGenerator
                 if (cl.ContainingNamespace != null)
                     classBuilder
                         .AppendLine("using System;")
-                        .AppendLine("using static Avalonia.X11.XLib;")
+                        .AppendLine("using static Mjonir.X11.XLib;")
                         .Append("namespace ")
                         .Append(cl.ContainingNamespace)
                         .AppendLine(";");

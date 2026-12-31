@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage a consistently named Mjonir NuGet feed from Avalonia's pack outputs."""
+"""Stage a consistently named Mjonir NuGet feed from Mjonir's pack outputs."""
 
 import argparse
 from pathlib import Path, PurePosixPath
@@ -18,15 +18,6 @@ def read_package(path):
     return package_id, version, manifest, root
 
 
-EXTERNAL_AVALONIA_PACKAGES = {"Avalonia.Angle.Windows.Natives", "Avalonia.BuildServices"}
-
-
-def mjonir_id(package_id):
-    if package_id.startswith("Avalonia."):
-        return "Mjonir." + package_id.removeprefix("Avalonia.")
-    return package_id
-
-
 def stage_package(path, info, destination, replacements):
     package_id, version, manifest, root = info
     target_id = replacements[package_id]
@@ -41,8 +32,8 @@ def stage_package(path, info, destination, replacements):
                 metadata.text = "https://github.com/Dargianz/Mjonir"
     for dependency in root.findall(".//{*}dependency"):
         dependency_id = dependency.attrib["id"]
-        is_upstream_framework = dependency_id == "Avalonia" or dependency_id.startswith("Avalonia.")
-        if is_upstream_framework and dependency_id not in replacements and dependency_id not in EXTERNAL_AVALONIA_PACKAGES:
+        is_framework = dependency_id == "Mjonir" or dependency_id.startswith("Mjonir.")
+        if is_framework and dependency_id not in replacements:
             raise ValueError(f"{package_id} has an unstaged framework dependency: {dependency_id}")
         if dependency_id in replacements:
             dependency.set("id", replacements[dependency_id])
@@ -81,7 +72,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, help="Directory of merged upstream build packages")
     parser.add_argument("destination", type=Path, help="Empty directory for the Mjonir feed")
-    parser.add_argument("--mac-native", type=Path, help="Use this macOS-built Avalonia.Native package")
+    parser.add_argument("--mac-native", type=Path, help="Use this macOS-built Mjonir.Native package")
     parser.add_argument("--require-all-platforms", action="store_true",
                         help="Require the desktop and mobile packages even without the macOS dylib")
     parser.add_argument("--version", required=True)
@@ -89,22 +80,22 @@ def main():
     packages = {path: read_package(path) for path in sorted(args.source.glob("*.nupkg"))}
     if args.mac_native:
         native_info = read_package(args.mac_native)
-        if native_info[0] != "Avalonia.Native":
-            parser.error("--mac-native must contain the Avalonia.Native package")
+        if native_info[0] != "Mjonir.Native":
+            parser.error("--mac-native must contain the Mjonir.Native package")
         with ZipFile(args.mac_native) as package:
-            if "runtimes/osx/native/libAvaloniaNative.dylib" not in package.namelist():
-                parser.error("The macOS package is missing libAvaloniaNative.dylib")
-        packages = {path: info for path, info in packages.items() if info[0] != "Avalonia.Native"}
+            if "runtimes/osx/native/libMjonirNative.dylib" not in package.namelist():
+                parser.error("The macOS package is missing libMjonirNative.dylib")
+        packages = {path: info for path, info in packages.items() if info[0] != "Mjonir.Native"}
         packages[args.mac_native] = native_info
-    replacements = {info[0]: mjonir_id(info[0]) for info in packages.values()}
+    replacements = {info[0]: info[0] for info in packages.values()}
     if not args.require_all_platforms:
         # Linux smoke-test feeds can omit the macOS build, but must never fall back to upstream Avalonia.Native.
-        replacements.setdefault("Avalonia.Native", "Mjonir.Native")
-    required = {"Mjonir", "Mjonir.Remote.Protocol", "Avalonia.Browser",
-                "Avalonia.Controls.ColorPicker",
-                "Avalonia.Fonts.Inter", "Avalonia.Themes.Simple"}
+        replacements.setdefault("Mjonir.Native", "Mjonir.Native")
+    required = {"Mjonir", "Mjonir.Remote.Protocol", "Mjonir.Browser",
+                "Mjonir.Controls.ColorPicker",
+                "Mjonir.Fonts.Inter", "Mjonir.Themes.Simple"}
     if args.require_all_platforms:
-        required.update({"Avalonia.Desktop", "Avalonia.Native", "Avalonia.Android", "Avalonia.iOS"})
+        required.update({"Mjonir.Desktop", "Mjonir.Native", "Mjonir.Android", "Mjonir.iOS"})
     missing = required - replacements.keys()
     if missing:
         parser.error("Missing bundle inputs: " + ", ".join(sorted(missing)))

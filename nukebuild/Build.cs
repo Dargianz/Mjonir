@@ -49,7 +49,7 @@ partial class Build : NukeBuild
     {
         Parameters = new BuildParameters(this, ScheduledTargets.Contains(BuildToNuGetCache));
 
-        Information("Building version {0} of Avalonia ({1}) using version {2} of Nuke.",
+        Information("Building version {0} of Mjonir ({1}) using version {2} of Nuke.",
             Parameters.Version,
             Parameters.Configuration,
             typeof(NukeBuild).Assembly.GetName().Version.ToString());
@@ -97,7 +97,7 @@ partial class Build : NukeBuild
             .SetVerbosity(DotNetVerbosity.minimal);
         if (Parameters.IsPackingToLocalCache)
             c
-                .AddProperty("ForcePackAvaloniaNative", "True")
+                .AddProperty("ForcePackMjonirNative", "True")
                 .AddProperty("SkipObscurePlatforms", "True")
                 .AddProperty("SkipBuildingSamples", "True")
                 .AddProperty("SkipBuildingTests", "True");
@@ -143,8 +143,8 @@ partial class Build : NukeBuild
         .Executes(() =>
         {
             DotNetBuild(c => ApplySetting(c)
-                .SetProjectFile(RootDirectory / "native" / "Avalonia.Native" / "Avalonia.Native.macOS.proj")
-                .AddProperty("BuildAvaloniaNativeXcodeProject", "True"));
+                .SetProjectFile(RootDirectory / "native" / "Mjonir.Native" / "Mjonir.Native.macOS.proj")
+                .AddProperty("BuildMjonirNativeXcodeProject", "True"));
         });
 
     Target Compile => _ => _
@@ -237,7 +237,7 @@ partial class Build : NukeBuild
         .OnlyWhenStatic(() => !(Parameters.SkipTests))
         .Executes(() =>
         {
-            var webappTest = RootDirectory / "tests" / "Avalonia.DesignerSupport.Tests";
+            var webappTest = RootDirectory / "tests" / "Mjonir.DesignerSupport.Tests";
 
             DotNetMSBuild(o => o
                 .SetProcessWorkingDirectory(webappTest)
@@ -249,16 +249,16 @@ partial class Build : NukeBuild
         .DependsOn(Compile)
         .Executes(() =>
         {
-            RunCoreTest("Avalonia.Base.UnitTests");
-            RunCoreTest("Avalonia.Controls.UnitTests");
-            RunCoreTest("Avalonia.Markup.UnitTests");
-            RunCoreTest("Avalonia.Markup.Xaml.UnitTests");
-            RunCoreTest("Avalonia.Skia.UnitTests");
-            RunCoreTest("Avalonia.Themes.UnitTests");
-            RunCoreTest("Avalonia.Headless.UnitTests");
+            RunCoreTest("Mjonir.Base.UnitTests");
+            RunCoreTest("Mjonir.Controls.UnitTests");
+            RunCoreTest("Mjonir.Markup.UnitTests");
+            RunCoreTest("Mjonir.Markup.Xaml.UnitTests");
+            RunCoreTest("Mjonir.Skia.UnitTests");
+            RunCoreTest("Mjonir.Themes.UnitTests");
+            RunCoreTest("Mjonir.Headless.UnitTests");
 
             if (Parameters.IsRunningOnWindows)
-                RunCoreTest("Avalonia.UnitTests.WpfCompare");
+                RunCoreTest("Mjonir.UnitTests.WpfCompare");
         });
 
     Target RunRenderTests => _ => _
@@ -266,7 +266,7 @@ partial class Build : NukeBuild
         .DependsOn(Compile)
         .Executes(() =>
         {
-            RunCoreTest("Avalonia.Skia.RenderTests");
+            RunCoreTest("Mjonir.Skia.RenderTests");
         });
 
     Target RunToolsTests => _ => _
@@ -274,9 +274,9 @@ partial class Build : NukeBuild
         .DependsOn(Compile)
         .Executes(() =>
         {
-            RunCoreTest("Avalonia.Generators.Tests");
+            RunCoreTest("Mjonir.Generators.Tests");
             if (Parameters.IsRunningOnWindows)
-                RunCoreTest("Avalonia.DesignerSupport.Tests");
+                RunCoreTest("Mjonir.DesignerSupport.Tests");
         });
 
     Target RunLeakTests => _ => _
@@ -284,7 +284,7 @@ partial class Build : NukeBuild
         .DependsOn(Compile)
         .Executes(() =>
         {
-            RunCoreTest("Avalonia.LeakTests");
+            RunCoreTest("Mjonir.LeakTests");
         });
 
     Target RunWin32IntegrationTests => _ => _
@@ -292,7 +292,7 @@ partial class Build : NukeBuild
         .DependsOn(Compile)
         .Executes(() =>
         {
-            RunCoreTest("Avalonia.IntegrationTests.Win32");
+            RunCoreTest("Mjonir.IntegrationTests.Win32");
         });
 
 
@@ -308,7 +308,7 @@ partial class Build : NukeBuild
         .DependsOn(CreateIntermediateNugetPackages)
         .Executes(() =>
         {
-            BuildTasksPatcher.PatchBuildTasksInPackage(Parameters.NugetIntermediateRoot / "Avalonia.Build.Tasks." +
+            BuildTasksPatcher.PatchBuildTasksInPackage(Parameters.NugetIntermediateRoot / "Mjonir.Build.Tasks." +
                                                        Parameters.Version + ".nupkg",
                                                        IlRepackTool);
             var config = Numerge.MergeConfiguration.LoadFile(RootDirectory / "nukebuild" / "numerge.json");
@@ -448,9 +448,9 @@ partial class Build : NukeBuild
 
     Target GenerateUnicodeData => _ => _.Executes(() =>
     {
-        var project = RootDirectory / "src" / "tools" / "Avalonia.UnicodeTrieGenerator"
-                      / "Avalonia.UnicodeTrieGenerator.csproj";
-        var output = RootDirectory / "src" / "Avalonia.Base" / "Media" / "TextFormatting" / "Unicode";
+        var project = RootDirectory / "src" / "tools" / "Mjonir.UnicodeTrieGenerator"
+                      / "Mjonir.UnicodeTrieGenerator.csproj";
+        var output = RootDirectory / "src" / "Mjonir.Base" / "Media" / "TextFormatting" / "Unicode";
         var cache = RootDirectory / "artifacts" / "ucd-cache";
 
         DotNetRun(c => ApplySettingCore(c).Run
@@ -476,7 +476,7 @@ partial class Build : NukeBuild
 
                 DotNetBuild(settings => settings
                     .SetConfiguration(configuration)
-                    .SetProperty("AvaloniaVersion", Parameters.Version)
+                    .SetProperty("MjonirVersion", Parameters.Version)
                     .SetProperty("NuGetPackageRoot", nugetCacheDirectory)
                     .SetPackageDirectory(nugetCacheDirectory)
                     .SetProjectFile(buildTestsDirectory / "BuildTests.slnx")
@@ -504,7 +504,7 @@ partial class Build : NukeBuild
                 void PublishBuildTestProject(string projectName, bool? noBuild = null)
                     => DotNetPublish(settings => settings
                         .SetConfiguration(configuration)
-                        .SetProperty("AvaloniaVersion", Parameters.Version)
+                        .SetProperty("MjonirVersion", Parameters.Version)
                         .SetProperty("NuGetPackageRoot", nugetCacheDirectory)
                         .SetPackageDirectory(nugetCacheDirectory)
                         .SetNoBuild(noBuild)

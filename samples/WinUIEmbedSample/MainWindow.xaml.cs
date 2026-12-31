@@ -4,8 +4,8 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
-using global::Avalonia.Styling;
-using AvApplication = global::Avalonia.Application;
+using global::Mjonir.Styling;
+using AvApplication = global::Mjonir.Application;
 
 namespace WinUIEmbedSample
 {
@@ -18,14 +18,14 @@ namespace WinUIEmbedSample
             InitializeComponent();
 
             App.Lifetime.MainView = new EmbeddedView();
-            AvaloniaPanel.Content = App.Lifetime.MainView;
+            MjonirPanel.Content = App.Lifetime.MainView;
 
             // Probe the automation peer *before* the panel is loaded — answers the
             // open question of whether GetChildren() works before _root.Prepare().
             AppendDiagnostic("ctor: " + DescribePeer());
 
-            AvaloniaPanel.Loading += (_, _) => AppendDiagnostic("Loading: " + DescribePeer());
-            AvaloniaPanel.Loaded += (_, _) =>
+            MjonirPanel.Loading += (_, _) => AppendDiagnostic("Loading: " + DescribePeer());
+            MjonirPanel.Loaded += (_, _) =>
             {
                 AppendDiagnostic("Loaded: " + DescribePeer());
             };
@@ -35,7 +35,7 @@ namespace WinUIEmbedSample
         {
             try
             {
-                var peer = FrameworkElementAutomationPeer.CreatePeerForElement(AvaloniaPanel);
+                var peer = FrameworkElementAutomationPeer.CreatePeerForElement(MjonirPanel);
                 if (peer is null)
                     return "peer=null";
                 var children = peer.GetChildren();
@@ -67,7 +67,7 @@ namespace WinUIEmbedSample
         private async void ProbeWorkerButton_Click(object sender, RoutedEventArgs e)
         {
             // Cache the peer on the UI thread (CreatePeerForElement is UI-thread bound).
-            var peer = FrameworkElementAutomationPeer.CreatePeerForElement(AvaloniaPanel);
+            var peer = FrameworkElementAutomationPeer.CreatePeerForElement(MjonirPanel);
 
             // Walk on a worker thread — mimics how UIA queries (it calls from a separate thread).
             var result = await System.Threading.Tasks.Task.Run(() =>
@@ -86,7 +86,7 @@ namespace WinUIEmbedSample
         {
             try
             {
-                var peer = FrameworkElementAutomationPeer.CreatePeerForElement(AvaloniaPanel);
+                var peer = FrameworkElementAutomationPeer.CreatePeerForElement(MjonirPanel);
                 var sb = new StringBuilder();
                 sb.Append("Deep walk:\n");
                 WalkPeer(peer, 0, sb, maxDepth: 20);

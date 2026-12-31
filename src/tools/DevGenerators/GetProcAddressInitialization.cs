@@ -15,7 +15,7 @@ namespace Generator;
 [Generator(LanguageNames.CSharp)]
 public class GetProcAddressInitializationGenerator : IIncrementalGenerator
 {
-    const string GetProcAddressFullName = "global::Avalonia.SourceGenerator.GetProcAddressAttribute";
+    const string GetProcAddressFullName = "global::Mjonir.SourceGenerator.GetProcAddressAttribute";
     
     public void Initialize(IncrementalGeneratorInitializationContext context)
     {

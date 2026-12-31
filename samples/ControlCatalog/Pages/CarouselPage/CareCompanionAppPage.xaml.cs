@@ -1,17 +1,17 @@
 using System;
 using System.Collections.ObjectModel;
-using Avalonia;
-using Avalonia.Animation;
-using Avalonia.Controls;
-using Avalonia.Controls.Presenters;
-using Avalonia.Controls.Primitives;
-using Avalonia.Data;
-using Avalonia.Input;
-using Avalonia.Interactivity;
-using Avalonia.Layout;
-using Avalonia.Media;
-using Avalonia.Styling;
-using AvaCarouselPage = Avalonia.Controls.CarouselPage;
+using Mjonir;
+using Mjonir.Animation;
+using Mjonir.Controls;
+using Mjonir.Controls.Presenters;
+using Mjonir.Controls.Primitives;
+using Mjonir.Data;
+using Mjonir.Input;
+using Mjonir.Interactivity;
+using Mjonir.Layout;
+using Mjonir.Media;
+using Mjonir.Styling;
+using AvaCarouselPage = Mjonir.Controls.CarouselPage;
 
 namespace ControlCatalog.Pages;
 
@@ -49,7 +49,7 @@ public partial class CareCompanionAppPage : UserControl
         _ = _navPage.PushAsync(_onboarding);
     }
 
-    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    protected override void OnPropertyChanged(MjonirPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
         if (change.Property == BoundsProperty)

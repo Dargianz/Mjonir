@@ -1,6 +1,6 @@
 ﻿using System;
-using Avalonia.Controls.Platform;
-using Avalonia.Platform;
+using Mjonir.Controls.Platform;
+using Mjonir.Platform;
 
 namespace IntegrationTestApp.Embedding;
 

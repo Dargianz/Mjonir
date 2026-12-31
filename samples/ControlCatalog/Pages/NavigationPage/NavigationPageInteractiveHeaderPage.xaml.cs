@@ -1,10 +1,10 @@
 using System;
 using System.Collections.ObjectModel;
-using Avalonia.Controls;
-using Avalonia.Controls.Templates;
-using Avalonia.Interactivity;
-using Avalonia.Layout;
-using Avalonia.Media;
+using Mjonir.Controls;
+using Mjonir.Controls.Templates;
+using Mjonir.Interactivity;
+using Mjonir.Layout;
+using Mjonir.Media;
 
 namespace ControlCatalog.Pages
 {
@@ -89,7 +89,7 @@ namespace ControlCatalog.Pages
                 Text = $"{AllContacts.Length} contacts",
                 FontSize = 12,
                 Opacity = 0.6,
-                Margin = new Avalonia.Thickness(16, 8),
+                Margin = new Mjonir.Thickness(16, 8),
             };
 
             var listBox = new ListBox
@@ -99,7 +99,7 @@ namespace ControlCatalog.Pages
                 {
                     if (item == null)
                         return new TextBlock();
-                    var panel = new StackPanel { Margin = new Avalonia.Thickness(4, 2) };
+                    var panel = new StackPanel { Margin = new Mjonir.Thickness(4, 2) };
                     panel.Children.Add(new TextBlock
                     {
                         Text = item.Name,

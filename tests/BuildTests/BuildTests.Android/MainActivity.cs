@@ -1,6 +1,6 @@
 ﻿using Android.App;
 using Android.Content.PM;
-using Avalonia.Android;
+using Mjonir.Android;
 
 namespace BuildTests.Android;
 
@@ -8,4 +8,4 @@ namespace BuildTests.Android;
     Label = "BuildTests.Android",
     MainLauncher = true,
     ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.ScreenSize | ConfigChanges.UiMode)]
-public class MainActivity : AvaloniaMainActivity;
+public class MainActivity : MjonirMainActivity;

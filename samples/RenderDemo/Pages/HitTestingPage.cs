@@ -3,16 +3,16 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Numerics;
-using Avalonia;
-using Avalonia.Animation;
-using Avalonia.Animation.Easings;
-using Avalonia.Controls;
-using Avalonia.Controls.Shapes;
-using Avalonia.Input;
-using Avalonia.Media;
-using Avalonia.Rendering.Composition;
-using Avalonia.Rendering.Composition.Animations;
-using Avalonia.VisualTree;
+using Mjonir;
+using Mjonir.Animation;
+using Mjonir.Animation.Easings;
+using Mjonir.Controls;
+using Mjonir.Controls.Shapes;
+using Mjonir.Input;
+using Mjonir.Media;
+using Mjonir.Rendering.Composition;
+using Mjonir.Rendering.Composition.Animations;
+using Mjonir.VisualTree;
 
 namespace RenderDemo.Pages
 {
@@ -66,8 +66,8 @@ namespace RenderDemo.Pages
 
             _stats = new TextBlock
             {
-                HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
-                VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top,
+                HorizontalAlignment = Mjonir.Layout.HorizontalAlignment.Center,
+                VerticalAlignment = Mjonir.Layout.VerticalAlignment.Top,
                 Margin = new Thickness(12),
                 Padding = new Thickness(8, 4),
                 Background = new SolidColorBrush(Color.FromArgb(220, 255, 255, 255)),
@@ -105,8 +105,8 @@ namespace RenderDemo.Pages
                 Minimum = 0,
                 Value = _hitTestsPerFrame,
                 Width = 200,
-                HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Left,
-                VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center
+                HorizontalAlignment = Mjonir.Layout.HorizontalAlignment.Left,
+                VerticalAlignment = Mjonir.Layout.VerticalAlignment.Center
             };
 
             numberOfHitTests.ValueChanged += (s, e) =>
@@ -119,9 +119,9 @@ namespace RenderDemo.Pages
 
             var param = new StackPanel
             {
-                Orientation = Avalonia.Layout.Orientation.Horizontal,
-                HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Left,
-                VerticalAlignment = Avalonia.Layout.VerticalAlignment.Bottom,
+                Orientation = Mjonir.Layout.Orientation.Horizontal,
+                HorizontalAlignment = Mjonir.Layout.HorizontalAlignment.Left,
+                VerticalAlignment = Mjonir.Layout.VerticalAlignment.Bottom,
                 Margin = new Thickness(12),
                 Spacing = 8,
                 Children =

@@ -1,4 +1,4 @@
-<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns="https://github.com/Dargianz/Mjonir"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="ControlCatalog.Pages.CarouselPageSelectionPage">
   <DockPanel>
@@ -69,7 +69,7 @@
                        HorizontalAlignment="Center" />
             <TextBlock Text="Customize" FontSize="28" FontWeight="Bold"
                        HorizontalAlignment="Center" />
-            <TextBlock Text="Override the ItemsPanel, add any Avalonia Page as a child."
+            <TextBlock Text="Override the ItemsPanel, add any Mjonir Page as a child."
                        TextWrapping="Wrap" Opacity="0.7" TextAlignment="Center" MaxWidth="260" />
           </StackPanel>
         </ContentPage>

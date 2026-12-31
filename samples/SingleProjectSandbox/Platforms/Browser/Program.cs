@@ -1,6 +1,6 @@
 using System.Runtime.Versioning;
 using System.Threading.Tasks;
-using Avalonia.Browser;
+using Mjonir.Browser;
 using SingleProjectSandbox;
 
 [assembly:SupportedOSPlatform("browser")]
@@ -9,7 +9,7 @@ internal static class Program
 {
     public static async Task Main(string[] args)
     {
-        await App.BuildAvaloniaApp()
+        await App.BuildMjonirApp()
             .StartBrowserAppAsync("out");
     }
 }

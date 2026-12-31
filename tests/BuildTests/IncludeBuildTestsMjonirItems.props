@@ -1,0 +1,36 @@
+<Project>
+
+  <ItemGroup>
+    <PackageReference Include="Mjonir" />
+    <PackageReference Include="Mjonir.Themes.Fluent" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <MjonirResource
+      Include="$(MSBuildThisFileDirectory)/BuildTests/Assets/**"
+      Link="Assets/%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <MjonirXaml
+      Include="$(MSBuildThisFileDirectory)/BuildTests/*.axaml"
+      Link="%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(MSBuildProjectExtension)' == '.csproj'">
+    <Compile
+      Include="$(MSBuildThisFileDirectory)/BuildTests/*.cs"
+      Link="%(Filename)%(Extension)"
+      DependentUpon="%(Filename)" />
+  </ItemGroup>
+
+  <Target
+    Name="ErrorOnUnsetMjonirVersion"
+    BeforeTargets="Restore"
+    Condition="'$(MjonirVersion)' == '' Or '$(MjonirVersion)' == '9999.9999.9999'">
+
+    <Error Text="Please set the MjonirVersion property on build (using -p:MjonirVersion=x.y.z)" />
+
+  </Target>
+
+</Project>

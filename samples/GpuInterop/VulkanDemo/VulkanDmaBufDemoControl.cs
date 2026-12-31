@@ -1,12 +1,12 @@
 using System;
 using System.Threading.Tasks;
-using Avalonia;
-using Avalonia.Rendering.Composition;
+using Mjonir;
+using Mjonir.Rendering.Composition;
 
 namespace GpuInterop.VulkanDemo;
 
 // Renders the spinning teapot with Vulkan and presents it to the EGL/OpenGL compositor as a Linux
-// dma-buf, exercising Avalonia.OpenGL's EglExternalObjectsFeature (EGL_EXT_image_dma_buf_import).
+// dma-buf, exercising Mjonir.OpenGL's EglExternalObjectsFeature (EGL_EXT_image_dma_buf_import).
 // Run with `--dmabuf` so the X11 backend is configured to use the EGL compositor.
 public class VulkanDmaBufDemoControl : DrawingSurfaceDemoBase
 {

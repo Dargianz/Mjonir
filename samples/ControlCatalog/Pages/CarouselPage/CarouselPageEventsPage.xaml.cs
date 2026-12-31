@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using Avalonia.Collections;
-using Avalonia.Controls;
-using Avalonia.Interactivity;
+using Mjonir.Collections;
+using Mjonir.Controls;
+using Mjonir.Interactivity;
 
 namespace ControlCatalog.Pages
 {
@@ -31,12 +31,12 @@ namespace ControlCatalog.Pages
                     {
                         Text = $"{name}",
                         FontSize = 28,
-                        FontWeight = Avalonia.Media.FontWeight.Bold,
-                        HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
-                        VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center
+                        FontWeight = Mjonir.Media.FontWeight.Bold,
+                        HorizontalAlignment = Mjonir.Layout.HorizontalAlignment.Center,
+                        VerticalAlignment = Mjonir.Layout.VerticalAlignment.Center
                     },
-                    HorizontalContentAlignment = Avalonia.Layout.HorizontalAlignment.Stretch,
-                    VerticalContentAlignment = Avalonia.Layout.VerticalAlignment.Stretch
+                    HorizontalContentAlignment = Mjonir.Layout.HorizontalAlignment.Stretch,
+                    VerticalContentAlignment = Mjonir.Layout.VerticalAlignment.Stretch
                 };
 
                 page.NavigatedTo += (_, args) =>
@@ -44,7 +44,7 @@ namespace ControlCatalog.Pages
                 page.NavigatedFrom += (_, args) =>
                     AppendLog($"NavigatedFrom: {name} (to {(args.DestinationPage as ContentPage)?.Header ?? "—"})");
 
-                ((Avalonia.Collections.AvaloniaList<Page>)DemoCarousel.Pages!).Add(page);
+                ((Mjonir.Collections.MjonirList<Page>)DemoCarousel.Pages!).Add(page);
             }
 
             DemoCarousel.SelectionChanged += OnSelectionChanged;
@@ -63,7 +63,7 @@ namespace ControlCatalog.Pages
 
         private void OnNext(object? sender, RoutedEventArgs e)
         {
-            var pageCount = ((AvaloniaList<Page>)DemoCarousel.Pages!).Count;
+            var pageCount = ((MjonirList<Page>)DemoCarousel.Pages!).Count;
             if (DemoCarousel.SelectedIndex < pageCount - 1)
                 DemoCarousel.SelectedIndex++;
         }

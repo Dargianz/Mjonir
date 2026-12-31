@@ -4,12 +4,12 @@ using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.Documents;
-using Avalonia.Controls.Primitives;
-using Avalonia.Media;
-using Avalonia.Media.TextFormatting;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Controls.Documents;
+using Mjonir.Controls.Primitives;
+using Mjonir.Media;
+using Mjonir.Media.TextFormatting;
 
 namespace TextTestApp
 {
@@ -28,28 +28,28 @@ namespace TextTestApp
             Border.BackgroundProperty.AddOwner<InteractiveLineControl>();
 
         public static readonly StyledProperty<IBrush?> ExtentStrokeProperty =
-            AvaloniaProperty.Register<InteractiveLineControl, IBrush?>(nameof(ExtentStroke));
+            MjonirProperty.Register<InteractiveLineControl, IBrush?>(nameof(ExtentStroke));
 
         public static readonly StyledProperty<IBrush?> BaselineStrokeProperty =
-            AvaloniaProperty.Register<InteractiveLineControl, IBrush?>(nameof(BaselineStroke));
+            MjonirProperty.Register<InteractiveLineControl, IBrush?>(nameof(BaselineStroke));
 
         public static readonly StyledProperty<IBrush?> TextBoundsStrokeProperty =
-            AvaloniaProperty.Register<InteractiveLineControl, IBrush?>(nameof(TextBoundsStroke));
+            MjonirProperty.Register<InteractiveLineControl, IBrush?>(nameof(TextBoundsStroke));
 
         public static readonly StyledProperty<IBrush?> RunBoundsStrokeProperty =
-            AvaloniaProperty.Register<InteractiveLineControl, IBrush?>(nameof(RunBoundsStroke));
+            MjonirProperty.Register<InteractiveLineControl, IBrush?>(nameof(RunBoundsStroke));
 
         public static readonly StyledProperty<IBrush?> NextHitStrokeProperty =
-            AvaloniaProperty.Register<InteractiveLineControl, IBrush?>(nameof(NextHitStroke));
+            MjonirProperty.Register<InteractiveLineControl, IBrush?>(nameof(NextHitStroke));
 
         public static readonly StyledProperty<IBrush?> BackspaceHitStrokeProperty =
-            AvaloniaProperty.Register<InteractiveLineControl, IBrush?>(nameof(BackspaceHitStroke));
+            MjonirProperty.Register<InteractiveLineControl, IBrush?>(nameof(BackspaceHitStroke));
 
         public static readonly StyledProperty<IBrush?> PreviousHitStrokeProperty =
-            AvaloniaProperty.Register<InteractiveLineControl, IBrush?>(nameof(PreviousHitStroke));
+            MjonirProperty.Register<InteractiveLineControl, IBrush?>(nameof(PreviousHitStroke));
 
         public static readonly StyledProperty<IBrush?> DistanceStrokeProperty =
-            AvaloniaProperty.Register<InteractiveLineControl, IBrush?>(nameof(DistanceStroke));
+            MjonirProperty.Register<InteractiveLineControl, IBrush?>(nameof(DistanceStroke));
 
         public IBrush? ExtentStroke
         {
@@ -366,7 +366,7 @@ namespace TextTestApp
             TextLineChanged?.Invoke(this, EventArgs.Empty);
         }
 
-        protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+        protected override void OnPropertyChanged(MjonirPropertyChangedEventArgs change)
         {
             base.OnPropertyChanged(change);
 
@@ -513,7 +513,7 @@ namespace TextTestApp
 
                 if (BaselineStroke != null)
                 {
-                    RenderFontLine(context, textLine.Baseline, lineBounds.Width, BaselinePen); // no other lines currently available in Avalonia
+                    RenderFontLine(context, textLine.Baseline, lineBounds.Width, BaselinePen); // no other lines currently available in Mjonir
                     RenderLabel(context, nameof(textLine.Baseline), BaselineStroke, labelX, textLine.Baseline);
                 }
 

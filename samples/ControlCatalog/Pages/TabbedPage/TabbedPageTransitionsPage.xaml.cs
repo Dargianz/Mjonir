@@ -1,6 +1,6 @@
 using System;
-using Avalonia.Animation;
-using Avalonia.Controls;
+using Mjonir.Animation;
+using Mjonir.Controls;
 
 namespace ControlCatalog.Pages
 {
@@ -11,7 +11,7 @@ namespace ControlCatalog.Pages
             InitializeComponent();
         }
 
-        private void OnTransitionChanged(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        private void OnTransitionChanged(object? sender, Mjonir.Interactivity.RoutedEventArgs e)
         {
             if (DemoTabs == null) return;
 
@@ -32,7 +32,7 @@ namespace ControlCatalog.Pages
             };
         }
 
-        private void OnPlacementChanged(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        private void OnPlacementChanged(object? sender, Mjonir.Interactivity.RoutedEventArgs e)
         {
             if (DemoTabs == null) return;
 

@@ -1,6 +1,6 @@
-using Avalonia.Controls;
-using Avalonia.Interactivity;
-using Avalonia.Markup.Xaml;
+using Mjonir.Controls;
+using Mjonir.Interactivity;
+using Mjonir.Markup.Xaml;
 
 namespace AppWithoutLifetime;
 
@@ -13,7 +13,7 @@ public partial class MainWindow : Window
 
     private void InitializeComponent()
     {
-        AvaloniaXamlLoader.Load(this);
+        MjonirXamlLoader.Load(this);
     }
 
     public void Open(object sender, RoutedEventArgs e)

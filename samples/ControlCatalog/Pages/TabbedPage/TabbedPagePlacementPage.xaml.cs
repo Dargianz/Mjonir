@@ -1,4 +1,4 @@
-using Avalonia.Controls;
+using Mjonir.Controls;
 
 namespace ControlCatalog.Pages
 {
@@ -9,7 +9,7 @@ namespace ControlCatalog.Pages
             InitializeComponent();
         }
 
-        private void OnPlacementChanged(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        private void OnPlacementChanged(object? sender, Mjonir.Interactivity.RoutedEventArgs e)
         {
             if (DemoTabs == null) return;
 

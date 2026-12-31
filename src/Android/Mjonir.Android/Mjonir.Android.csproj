@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>$(AvsCurrentAndroidTargetFramework)</TargetFramework>
+    <SupportedOSPlatformVersion>$(AvsMinSupportedAndroidVersion)</SupportedOSPlatformVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AndroidResgenNamespace>Mjonir.Android.Internal</AndroidResgenNamespace>
+
+    <!-- Xamarin.AndroidX assemblies are not signed -->
+    <NoWarn>$(NoWarn);CS8002</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\packages\Mjonir\Mjonir.csproj" />
+    <PackageReference Include="Xamarin.AndroidX.AppCompat" />
+    <PackageReference Include="Xamarin.AndroidX.Window" />
+    <PackageReference Include="Xamarin.AndroidX.DocumentFile" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Mjonir.Base\Mjonir.Base.csproj" />
+    <ProjectReference Include="..\..\HarfBuzz\Mjonir.HarfBuzz\Mjonir.HarfBuzz.csproj" />
+    <ProjectReference Include="..\..\Skia\Mjonir.Skia\Mjonir.Skia.csproj" />
+  </ItemGroup>
+
+  <Import Project="..\..\..\build\DevAnalyzers.props" />
+  <Import Project="..\..\..\build\TrimmingEnable.props" />
+  <Import Project="..\..\..\build\NullableEnable.props" />
+  <Import Project="..\..\..\build\SourceGenerators.props" />
+  <ItemGroup>
+    <Compile Remove="..\..\Shared\SourceGeneratorAttributes.cs" />
+  </ItemGroup>
+</Project>

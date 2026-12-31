@@ -8,7 +8,7 @@ internal static class XamlCompilationVerifier
 {
     public static void VerifyAssemblyCompiledXaml(string assemblyPath)
     {
-        const string avaloniaResourcesTypeName = "CompiledAvaloniaXaml.!AvaloniaResources";
+        const string avaloniaResourcesTypeName = "CompiledMjonirXaml.!MjonirResources";
         const string mainViewTypeName = "BuildTests.MainView";
         const string populateMethodName = "!XamlIlPopulate";
 

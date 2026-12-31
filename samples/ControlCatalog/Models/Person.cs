@@ -1,13 +1,13 @@
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Markup.Xaml;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Markup.Xaml;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Globalization;
 using System.Linq;
-using Avalonia.Media;
+using Mjonir.Media;
 
 namespace ControlCatalog.Models
 {

@@ -1,6 +1,6 @@
-﻿using Avalonia;
-using Avalonia.Controls.Primitives;
-using Avalonia.Media;
+﻿using Mjonir;
+using Mjonir.Controls.Primitives;
+using Mjonir.Media;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;
@@ -14,7 +14,7 @@ public class Avatar : TemplatedControl
     ///     Defines the <see cref="Source" /> property.
     /// </summary>
     public static readonly StyledProperty<IImage?> SourceProperty =
-        AvaloniaProperty.Register<Avatar, IImage?>(nameof(Source));
+        MjonirProperty.Register<Avatar, IImage?>(nameof(Source));
 
     /// <summary>
     ///     Gets or sets the source image of the avatar.
@@ -29,7 +29,7 @@ public class Avatar : TemplatedControl
     ///     Defines the <see cref="Fallback" /> property.
     /// </summary>
     public static readonly StyledProperty<string> FallbackProperty =
-        AvaloniaProperty.Register<Avatar, string>(nameof(Fallback));
+        MjonirProperty.Register<Avatar, string>(nameof(Fallback));
 
     /// <summary>
     ///     Gets or sets the fallback text of the avatar.

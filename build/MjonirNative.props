@@ -1,0 +1,12 @@
+<Project>
+
+  <PropertyGroup>
+    <MjonirNativeSourceDir>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)../native/Mjonir.Native))</MjonirNativeSourceDir>
+    <MjonirNativeIdl>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)../src/Mjonir.Native/avn.idl))</MjonirNativeIdl>
+    <MjonirNativeHeader>$(MjonirNativeSourceDir)/inc/avalonia-native.h</MjonirNativeHeader>
+    <MjonirNativeXcodeProject>$(MjonirNativeSourceDir)/src/OSX/Mjonir.Native.OSX.xcodeproj</MjonirNativeXcodeProject>
+    <MjonirNativeBuildDir>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)../artifacts/native/$(Configuration)))</MjonirNativeBuildDir>
+    <MjonirNativeDylibPath>$(MjonirNativeBuildDir)/libMjonir.Native.OSX.dylib</MjonirNativeDylibPath>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,23 @@
+﻿using System;
+using Mjonir.Logging;
+using Mjonir.Media;
+
+namespace Mjonir.Animation.Animators
+{
+    /// <summary>
+    /// Animator that handles <see cref="Rect"/> properties.
+    /// </summary>
+    internal class RectAnimator : Animator<Rect>
+    {
+        public override Rect Interpolate(double progress, Rect oldValue, Rect newValue)
+        {
+            var deltaPos = newValue.Position - oldValue.Position;
+            var deltaSize = newValue.Size - oldValue.Size;
+
+            var newPos = (deltaPos * progress) + oldValue.Position;
+            var newSize = (deltaSize * progress) + oldValue.Size;
+
+            return new Rect(newPos, newSize);
+        }
+    }
+}

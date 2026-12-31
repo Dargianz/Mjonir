@@ -1,12 +1,12 @@
 using System;
-using Avalonia;
-using Avalonia.Animation;
-using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
-using Avalonia.Input;
-using Avalonia.Interactivity;
-using Avalonia.Layout;
-using Avalonia.Media;
+using Mjonir;
+using Mjonir.Animation;
+using Mjonir.Controls;
+using Mjonir.Controls.Primitives;
+using Mjonir.Input;
+using Mjonir.Interactivity;
+using Mjonir.Layout;
+using Mjonir.Media;
 
 namespace ControlCatalog.Pages;
 
@@ -45,7 +45,7 @@ public partial class EcoTrackerAppPage : UserControl
         UpdateInfoPanelVisibility();
     }
 
-    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    protected override void OnPropertyChanged(MjonirPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
         if (change.Property == BoundsProperty)

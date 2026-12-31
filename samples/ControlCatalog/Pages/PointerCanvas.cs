@@ -4,13 +4,13 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Threading;
 
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Input;
-using Avalonia.Media;
-using Avalonia.Media.Immutable;
-using Avalonia.Rendering.Composition;
-using Avalonia.Threading;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Input;
+using Mjonir.Media;
+using Mjonir.Media.Immutable;
+using Mjonir.Rendering.Composition;
+using Mjonir.Threading;
 
 namespace ControlCatalog.Pages;
 
@@ -113,7 +113,7 @@ public partial class PointerCanvas : Control
         UpdateLoadTimer();
     }
 
-    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    protected override void OnPropertyChanged(MjonirPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
         if (change.Property == LoadWorkProperty)

@@ -1,11 +1,11 @@
 using System.Linq;
-using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
-using Avalonia.Controls.Templates;
-using Avalonia.Input.GestureRecognizers;
-using Avalonia.Interactivity;
-using Avalonia.Layout;
-using Avalonia.Media;
+using Mjonir.Controls;
+using Mjonir.Controls.Primitives;
+using Mjonir.Controls.Templates;
+using Mjonir.Input.GestureRecognizers;
+using Mjonir.Interactivity;
+using Mjonir.Layout;
+using Mjonir.Media;
 
 namespace ControlCatalog.Pages
 {
@@ -180,7 +180,7 @@ namespace ControlCatalog.Pages
                 DemoDrawer.DrawerFooter = FooterTemplateCombo.SelectedIndex switch
                 {
                     1 => (object)"v12.0",
-                    2 => (object)"Avalonia",
+                    2 => (object)"Mjonir",
                     _ => DrawerFooterBorder
                 };
             }
@@ -202,7 +202,7 @@ namespace ControlCatalog.Pages
                     DemoDrawer.DrawerHeaderTemplate = new FuncDataTemplate<string>((data, _) =>
                         new Border
                         {
-                            Padding = new Avalonia.Thickness(16),
+                            Padding = new Mjonir.Thickness(16),
                             Child = new StackPanel
                             {
                                 Spacing = 2,
@@ -224,7 +224,7 @@ namespace ControlCatalog.Pages
                         {
                             Width = 40,
                             Height = 40,
-                            CornerRadius = new Avalonia.CornerRadius(20),
+                            CornerRadius = new Mjonir.CornerRadius(20),
                             Background = new SolidColorBrush(Color.Parse("#1976D2")),
                             Child = new TextBlock
                             {
@@ -240,7 +240,7 @@ namespace ControlCatalog.Pages
                         var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10 };
                         row.Children.Add(avatar);
                         row.Children.Add(label);
-                        return new Border { Padding = new Avalonia.Thickness(12), Child = row };
+                        return new Border { Padding = new Mjonir.Thickness(12), Child = row };
                     });
                     break;
 
@@ -263,11 +263,11 @@ namespace ControlCatalog.Pages
                     DemoDrawer.DrawerFooterTemplate = new FuncDataTemplate<string>((data, _) =>
                         new Border
                         {
-                            Padding = new Avalonia.Thickness(12, 8),
+                            Padding = new Mjonir.Thickness(12, 8),
                             Child = new Border
                             {
-                                Padding = new Avalonia.Thickness(8, 4),
-                                CornerRadius = new Avalonia.CornerRadius(4),
+                                Padding = new Mjonir.Thickness(8, 4),
+                                CornerRadius = new Mjonir.CornerRadius(4),
                                 Background = new SolidColorBrush(Color.Parse("#1976D2")),
                                 Child = new TextBlock { Text = data, FontSize = 11, Foreground = Brushes.White, FontWeight = FontWeight.SemiBold }
                             }
@@ -275,7 +275,7 @@ namespace ControlCatalog.Pages
                     break;
 
                 case 2:
-                    DemoDrawer.DrawerFooter = "Avalonia";
+                    DemoDrawer.DrawerFooter = "Mjonir";
                     DemoDrawer.DrawerFooterTemplate = new FuncDataTemplate<string>((data, _) =>
                     {
                         var icon = new PathIcon
@@ -289,7 +289,7 @@ namespace ControlCatalog.Pages
                         var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
                         row.Children.Add(icon);
                         row.Children.Add(label);
-                        return new Border { Padding = new Avalonia.Thickness(14, 10), Child = row };
+                        return new Border { Padding = new Mjonir.Thickness(14, 10), Child = row };
                     });
                     break;
 

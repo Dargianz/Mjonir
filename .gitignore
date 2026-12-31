@@ -121,7 +121,7 @@ ClientBin/
 *.[Pp]ublish.xml
 *.pfx
 *.publishsettings
-Events_Avalonia.cs
+Events_Mjonir.cs
 
 # RIA/Silverlight projects
 Generated_Code/
@@ -180,7 +180,7 @@ tools/*
 .nuget
 artifacts/
 nuget
-Avalonia.XBuild.sln
+Mjonir.XBuild.sln
 project.lock.json
 .idea/*
 
@@ -212,15 +212,15 @@ coc-settings.json
 .ccls-cache
 .ccls
 *.map
-src/Browser/Avalonia.Browser.Blazor/wwwroot/*.js
-src/Browser/Avalonia.Browser.Blazor/Interop/Typescript/*.js
+src/Browser/Mjonir.Browser.Blazor/wwwroot/*.js
+src/Browser/Mjonir.Browser.Blazor/Interop/Typescript/*.js
 node_modules
-src/Browser/Avalonia.Browser.Blazor/webapp/package-lock.json
-src/Browser/Avalonia.Browser.Blazor/wwwroot
-src/Browser/Avalonia.Browser/wwwroot
-src/Browser/Avalonia.Browser/webapp/modules/avalonia/*.g.ts
+src/Browser/Mjonir.Browser.Blazor/webapp/package-lock.json
+src/Browser/Mjonir.Browser.Blazor/wwwroot
+src/Browser/Mjonir.Browser/wwwroot
+src/Browser/Mjonir.Browser/webapp/modules/avalonia/*.g.ts
 api/diff
-src/Browser/Avalonia.Browser/staticwebassets
+src/Browser/Mjonir.Browser/staticwebassets
 .serena
 
 # Claude agent worktrees

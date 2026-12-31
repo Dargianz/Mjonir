@@ -1,5 +1,5 @@
 ﻿using System;
-using Avalonia.Platform;
+using Mjonir.Platform;
 
 namespace IntegrationTestApp.Embedding;
 

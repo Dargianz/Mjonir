@@ -1,8 +1,8 @@
-<Application xmlns="https://github.com/avaloniaui"
+<Application xmlns="https://github.com/Dargianz/Mjonir"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:ControlCatalog.ViewModels"
              x:DataType="vm:ApplicationViewModel"
-             Name="Avalonia ControlCatalog"
+             Name="Mjonir ControlCatalog"
              x:Class="ControlCatalog.App">
   <Application.Resources>
     <ResourceDictionary>
@@ -34,9 +34,9 @@
       <FluentTheme x:Key="FluentTheme" />
       <Fluent2Theme x:Key="Fluent2Theme" />
       <SimpleTheme x:Key="SimpleTheme" />
-      <StyleInclude x:Key="ColorPickerFluent" Source="avares://Avalonia.Controls.ColorPicker/Themes/Fluent/Fluent.xaml" />
-      <StyleInclude x:Key="ColorPickerFluent2" Source="avares://Avalonia.Controls.ColorPicker/Themes/Fluent2.axaml" />
-      <StyleInclude x:Key="ColorPickerSimple" Source="avares://Avalonia.Controls.ColorPicker/Themes/Simple/Simple.xaml" />
+      <StyleInclude x:Key="ColorPickerFluent" Source="avares://Mjonir.Controls.ColorPicker/Themes/Fluent/Fluent.xaml" />
+      <StyleInclude x:Key="ColorPickerFluent2" Source="avares://Mjonir.Controls.ColorPicker/Themes/Fluent2.axaml" />
+      <StyleInclude x:Key="ColorPickerSimple" Source="avares://Mjonir.Controls.ColorPicker/Themes/Simple/Simple.xaml" />
     </ResourceDictionary>
   </Application.Resources>
   <Application.Styles>
@@ -113,7 +113,7 @@
   </NativeDock.Menu>
   <TrayIcon.Icons>
     <TrayIcons>
-      <TrayIcon Icon="/Assets/icon.ico" MacOSProperties.IsTemplateIcon="true" ToolTipText="Avalonia Tray Icon ToolTip">
+      <TrayIcon Icon="/Assets/icon.ico" MacOSProperties.IsTemplateIcon="true" ToolTipText="Mjonir Tray Icon ToolTip">
         <TrayIcon.Menu>
           <NativeMenu>
             <NativeMenuItem Header="Settings">

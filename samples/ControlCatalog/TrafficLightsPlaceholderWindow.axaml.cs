@@ -1,5 +1,5 @@
-using Avalonia;
-using Avalonia.Controls;
+using Mjonir;
+using Mjonir.Controls;
 
 namespace ControlCatalog
 {

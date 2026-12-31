@@ -1,9 +1,9 @@
 using System;
-using Avalonia.Animation;
-using Avalonia.Controls;
-using Avalonia.Interactivity;
-using Avalonia.Layout;
-using Avalonia.Media;
+using Mjonir.Animation;
+using Mjonir.Controls;
+using Mjonir.Interactivity;
+using Mjonir.Layout;
+using Mjonir.Media;
 
 namespace ControlCatalog.Pages
 {
@@ -59,7 +59,7 @@ namespace ControlCatalog.Pages
 
         private void OnTransitionChanged(object? sender, SelectionChangedEventArgs e) => UpdateTransition();
 
-        private void OnDurationChanged(object? sender, Avalonia.Controls.Primitives.RangeBaseValueChangedEventArgs e)
+        private void OnDurationChanged(object? sender, Mjonir.Controls.Primitives.RangeBaseValueChangedEventArgs e)
         {
             if (DurationLabel == null)
                 return;

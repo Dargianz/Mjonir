@@ -1,6 +1,6 @@
 using System;
-using Avalonia.Controls;
-using Avalonia.Interactivity;
+using Mjonir.Controls;
+using Mjonir.Interactivity;
 
 namespace ControlCatalog.Pages
 {
@@ -45,9 +45,9 @@ namespace ControlCatalog.Pages
                 () => new DrawerPagePerformancePage()),
 
             // Showcases
-            ("Showcases", "AvaloniaFlix",
+            ("Showcases", "MjonirFlix",
                 "Streaming app with DrawerPage wrapping NavigationPage. Hamburger auto-injected at root, back arrow on detail, and dark themed flyout menu.",
-                () => new AvaloniaFlixAppPage()),
+                () => new MjonirFlixAppPage()),
             ("Showcases", "L'Avenir Restaurant",
                 "Restaurant app with DrawerPage as the root container, NavigationPage for detail navigation, and TabbedPage bottom tabs for Menu, Reservations, and Profile.",
                 () => new LAvenirAppPage()),

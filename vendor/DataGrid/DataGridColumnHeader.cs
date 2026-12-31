@@ -8,24 +8,24 @@
 using System;
 using System.ComponentModel;
 using System.Diagnostics;
-using Avalonia.Automation;
-using Avalonia.Automation.Peers;
-using Avalonia.Collections;
-using Avalonia.Controls.Automation.Peers;
-using Avalonia.Controls.Metadata;
-using Avalonia.Controls.Mixins;
-using Avalonia.Controls.Shapes;
-using Avalonia.Controls.Templates;
-using Avalonia.Controls.Utils;
-using Avalonia.Data;
-using Avalonia.Input;
-using Avalonia.Media;
-using Avalonia.Utilities;
+using Mjonir.Automation;
+using Mjonir.Automation.Peers;
+using Mjonir.Collections;
+using Mjonir.Controls.Automation.Peers;
+using Mjonir.Controls.Metadata;
+using Mjonir.Controls.Mixins;
+using Mjonir.Controls.Shapes;
+using Mjonir.Controls.Templates;
+using Mjonir.Controls.Utils;
+using Mjonir.Data;
+using Mjonir.Input;
+using Mjonir.Media;
+using Mjonir.Utilities;
 
-namespace Avalonia.Controls
+namespace Mjonir.Controls
 {
     /// <summary>
-    /// Represents an individual <see cref="T:Avalonia.Controls.DataGrid" /> column header.
+    /// Represents an individual <see cref="T:Mjonir.Controls.DataGrid" /> column header.
     /// </summary>
     [PseudoClasses(":dragIndicator", ":pressed", ":sortascending", ":sortdescending")]
 #if !DATAGRID_INTERNAL
@@ -58,7 +58,7 @@ namespace Avalonia.Controls
         private static Lazy<Cursor> _resizeCursor = new Lazy<Cursor>(() => new Cursor(StandardCursorType.SizeWestEast));
 
         public static readonly StyledProperty<IBrush> SeparatorBrushProperty =
-            AvaloniaProperty.Register<DataGridColumnHeader, IBrush>(nameof(SeparatorBrush));
+            MjonirProperty.Register<DataGridColumnHeader, IBrush>(nameof(SeparatorBrush));
 
         public IBrush SeparatorBrush
         {
@@ -67,7 +67,7 @@ namespace Avalonia.Controls
         }
 
         public static readonly StyledProperty<bool> AreSeparatorsVisibleProperty =
-            AvaloniaProperty.Register<DataGridColumnHeader, bool>(
+            MjonirProperty.Register<DataGridColumnHeader, bool>(
                 nameof(AreSeparatorsVisible),
                 defaultValue: true);
 
@@ -86,7 +86,7 @@ namespace Avalonia.Controls
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="T:Avalonia.Controls.Primitives.DataGridColumnHeader" /> class.
+        /// Initializes a new instance of the <see cref="T:Mjonir.Controls.Primitives.DataGridColumnHeader" /> class.
         /// </summary>
         //TODO Implement
         public DataGridColumnHeader()
@@ -103,7 +103,7 @@ namespace Avalonia.Controls
             return new DataGridColumnHeaderAutomationPeer(this);
         }
 
-        private void OnAreSeparatorsVisibleChanged(AvaloniaPropertyChangedEventArgs e)
+        private void OnAreSeparatorsVisibleChanged(MjonirPropertyChangedEventArgs e)
         {
             if (!_areHandlersSuspended)
             {
@@ -156,7 +156,7 @@ namespace Avalonia.Controls
             set;
         }
 
-        private void SetValueNoCallback<T>(AvaloniaProperty<T> property, T value, BindingPriority priority = BindingPriority.LocalValue)
+        private void SetValueNoCallback<T>(MjonirProperty<T> property, T value, BindingPriority priority = BindingPriority.LocalValue)
         {
             _areHandlersSuspended = true;
             try
@@ -230,7 +230,7 @@ namespace Avalonia.Controls
             }
             if (OwningGrid.CommitEdit(DataGridEditingUnit.Row, exitEditingMode: true))
             {
-                Avalonia.Threading.Dispatcher.UIThread.Post(() => ProcessSort(keyModifiers, forcedDirection));
+                Mjonir.Threading.Dispatcher.UIThread.Post(() => ProcessSort(keyModifiers, forcedDirection));
             }
         }
 

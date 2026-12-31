@@ -1,9 +1,9 @@
 using System;
-using Avalonia.Controls;
-using Avalonia.Controls.Shapes;
-using Avalonia.Interactivity;
-using Avalonia.Media;
-using Avalonia.Threading;
+using Mjonir.Controls;
+using Mjonir.Controls.Shapes;
+using Mjonir.Interactivity;
+using Mjonir.Media;
+using Mjonir.Threading;
 
 namespace ControlCatalog.Pages
 {

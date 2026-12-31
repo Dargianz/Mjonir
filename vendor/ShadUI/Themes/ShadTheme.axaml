@@ -1,6 +1,6 @@
 ﻿<Styles
     x:Class="ShadUI.ShadTheme"
-    xmlns="https://github.com/avaloniaui"
+    xmlns="https://github.com/Dargianz/Mjonir"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Styles.Resources>
         <ResourceDictionary>

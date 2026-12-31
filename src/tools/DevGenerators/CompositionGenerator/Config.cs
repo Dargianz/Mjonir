@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Xml.Serialization;
 
-namespace Avalonia.SourceGenerator.CompositionGenerator
+namespace Mjonir.SourceGenerator.CompositionGenerator
 {
     [XmlRoot("NComposition")]
     public class GConfig

@@ -1,13 +1,13 @@
 using System.Linq;
-using global::Avalonia;
-using global::Avalonia.Controls;
-using global::Avalonia.Controls.Shapes;
-using global::Avalonia.Input;
-using global::Avalonia.Interactivity;
-using global::Avalonia.Markup.Xaml;
-using global::Avalonia.Markup.Xaml.MarkupExtensions;
-using global::Avalonia.Media;
-using global::Avalonia.Platform.Storage;
+using global::Mjonir;
+using global::Mjonir.Controls;
+using global::Mjonir.Controls.Shapes;
+using global::Mjonir.Input;
+using global::Mjonir.Interactivity;
+using global::Mjonir.Markup.Xaml;
+using global::Mjonir.Markup.Xaml.MarkupExtensions;
+using global::Mjonir.Media;
+using global::Mjonir.Platform.Storage;
 
 namespace WinUIEmbedSample;
 
@@ -40,7 +40,7 @@ public partial class EmbeddedView : UserControl
             ClipboardStatus.Text = "no clipboard";
             return;
         }
-        var data = new global::Avalonia.Input.DataTransfer();
+        var data = new global::Mjonir.Input.DataTransfer();
         data.Add(DataTransferItem.CreateText(ClipboardText.Text ?? ""));
         await clipboard.SetDataAsync(data);
         ClipboardStatus.Text = $"copied {(ClipboardText.Text ?? "").Length} chars";
@@ -69,8 +69,8 @@ public partial class EmbeddedView : UserControl
 
     private async void OnDragSourcePointerPressed(object? sender, PointerPressedEventArgs e)
     {
-        var data = new global::Avalonia.Input.DataTransfer();
-        data.Add(DataTransferItem.CreateText("Hello from Avalonia"));
+        var data = new global::Mjonir.Input.DataTransfer();
+        data.Add(DataTransferItem.CreateText("Hello from Mjonir"));
         try
         {
             await DragDrop.DoDragDropAsync(e, data, DragDropEffects.Copy | DragDropEffects.Move);
@@ -119,7 +119,7 @@ public partial class EmbeddedView : UserControl
         AvClickCount.Text = $"Clicked {++_clicks} times";
     }
 
-    private void OnSliderPropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
+    private void OnSliderPropertyChanged(object? sender, MjonirPropertyChangedEventArgs e)
     {
         if (e.Property == Slider.ValueProperty)
             AvSliderValue.Text = $"Slider: {AvSlider.Value:F0}";

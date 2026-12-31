@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Globalization;
-using Avalonia;
-using Avalonia.Data.Converters;
-using Avalonia.Media;
-using Avalonia.Media.Immutable;
+using Mjonir;
+using Mjonir.Data.Converters;
+using Mjonir.Media;
+using Mjonir.Media.Immutable;
 
 namespace ControlCatalog.Converter;
 
@@ -16,7 +16,7 @@ public sealed class GdpToBrushConverter : IValueConverter
     public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
     {
         if (value is not int gdp)
-            return AvaloniaProperty.UnsetValue;
+            return MjonirProperty.UnsetValue;
 
         return gdp switch
         {

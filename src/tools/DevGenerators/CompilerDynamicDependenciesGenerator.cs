@@ -48,7 +48,7 @@ public class CompilerDynamicDependenciesGenerator : IIncrementalGenerator
 using System;
 using System.Diagnostics.CodeAnalysis;
 #if XAML_RUNTIME_LOADER
-namespace Avalonia.Markup.Xaml.XamlIl
+namespace Mjonir.Markup.Xaml.XamlIl
 {
     internal sealed partial class CompilerDynamicDependenciesAttribute
     {
@@ -56,7 +56,7 @@ namespace Avalonia.Markup.Xaml.XamlIl
             foreach (var type in types)
             {
                 if (type is "System.Void" or "XamlX.XamlDebugHatch"
-                    || type.StartsWith("CompiledAvaloniaXaml"))
+                    || type.StartsWith("CompiledMjonirXaml"))
                 {
                     continue;
                 }

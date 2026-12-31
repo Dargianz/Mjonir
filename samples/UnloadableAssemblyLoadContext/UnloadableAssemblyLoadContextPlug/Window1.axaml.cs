@@ -1,5 +1,5 @@
-﻿using Avalonia.Controls;
-using Avalonia.Markup.Xaml;
+﻿using Mjonir.Controls;
+using Mjonir.Markup.Xaml;
 
 namespace UnloadableAssemblyLoadContextPlug;
 
@@ -12,7 +12,7 @@ public partial class Window1 : Window
     }
     private void InitializeComponent()
     {
-        AvaloniaXamlLoader.Load(this);
+        MjonirXamlLoader.Load(this);
       
         
     }

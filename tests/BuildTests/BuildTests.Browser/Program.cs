@@ -1,14 +1,14 @@
 ﻿using System.Threading.Tasks;
-using Avalonia;
-using Avalonia.Browser;
+using Mjonir;
+using Mjonir.Browser;
 
 namespace BuildTests.Browser;
 
 internal static class Program
 {
     private static Task Main()
-        => BuildAvaloniaApp().StartBrowserAppAsync("out");
+        => BuildMjonirApp().StartBrowserAppAsync("out");
 
-    public static AppBuilder BuildAvaloniaApp()
+    public static AppBuilder BuildMjonirApp()
         => AppBuilder.Configure<App>();
 }

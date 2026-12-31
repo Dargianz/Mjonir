@@ -1,6 +1,6 @@
-using Avalonia;
-using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Markup.Xaml;
+using Mjonir;
+using Mjonir.Controls.ApplicationLifetimes;
+using Mjonir.Markup.Xaml;
 
 namespace RenderDemo
 {
@@ -8,7 +8,7 @@ namespace RenderDemo
     {
         public override void Initialize()
         {
-            AvaloniaXamlLoader.Load(this);
+            MjonirXamlLoader.Load(this);
         }
 
         public override void OnFrameworkInitializationCompleted()
@@ -21,10 +21,10 @@ namespace RenderDemo
         // TODO: Make this work with GTK/Skia/Cairo depending on command-line args
         // again.
         static void Main(string[] args) 
-            => BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+            => BuildMjonirApp().StartWithClassicDesktopLifetime(args);
 
         // App configuration, used by the entry point and previewer
-        static AppBuilder BuildAvaloniaApp()
+        static AppBuilder BuildMjonirApp()
            => AppBuilder.Configure<App>()
                .With(new Win32PlatformOptions
                {

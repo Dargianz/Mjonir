@@ -13,9 +13,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Avalonia.Browser" />
+    <PackageReference Include="Mjonir.Browser" />
   </ItemGroup>
 
-  <Import Project="../IncludeBuildTestsAvaloniaItems.props" />
+  <Import Project="../IncludeBuildTestsMjonirItems.props" />
 
 </Project>

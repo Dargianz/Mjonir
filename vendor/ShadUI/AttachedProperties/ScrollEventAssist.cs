@@ -1,6 +1,6 @@
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Input;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Input;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;
@@ -23,7 +23,7 @@ public static class ScrollEventAssist
     ///     Gets or sets whether scroll events should be prevented from propagating to parent controls.
     /// </summary>
     public static readonly AttachedProperty<bool> PreventScrollPropagationProperty =
-        AvaloniaProperty.RegisterAttached<Control, bool>("PreventScrollPropagation",
+        MjonirProperty.RegisterAttached<Control, bool>("PreventScrollPropagation",
             typeof(ScrollEventAssist));
 
     static ScrollEventAssist()
@@ -51,7 +51,7 @@ public static class ScrollEventAssist
         control.SetValue(PreventScrollPropagationProperty, value);
     }
 
-    private static void HandlePreventScrollPropagationChanged(Control control, AvaloniaPropertyChangedEventArgs args)
+    private static void HandlePreventScrollPropagationChanged(Control control, MjonirPropertyChangedEventArgs args)
     {
         if (args.NewValue is not bool preventPropagation) return;
 

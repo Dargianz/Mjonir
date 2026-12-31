@@ -1,7 +1,7 @@
 using System;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Interactivity;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Interactivity;
 
 namespace ControlCatalog.Pages
 {
@@ -17,7 +17,7 @@ namespace ControlCatalog.Pages
             UpdateSelectionStatus();
         }
 
-        private void OnSelectionBoxPropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
+        private void OnSelectionBoxPropertyChanged(object? sender, MjonirPropertyChangedEventArgs e)
         {
             if (e.Property == TextBox.SelectionStartProperty ||
                 e.Property == TextBox.SelectionEndProperty ||

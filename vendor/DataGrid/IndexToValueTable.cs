@@ -10,7 +10,7 @@ using System.Diagnostics;
 using System;
 using System.Text;
 
-namespace Avalonia.Controls
+namespace Mjonir.Controls
 {
     internal class IndexToValueTable<T> : IEnumerable<Range<T>>
     {

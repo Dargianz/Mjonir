@@ -1,6 +1,6 @@
 using System.Collections.Generic;
-using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
+using Mjonir.Controls;
+using Mjonir.Controls.Primitives;
 using MiniMvvm;
 
 namespace ControlCatalog.Pages

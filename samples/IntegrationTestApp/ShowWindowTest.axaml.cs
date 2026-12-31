@@ -1,10 +1,10 @@
 using System;
 using System.Runtime.InteropServices;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Input;
-using Avalonia.Interactivity;
-using Avalonia.Threading;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Input;
+using Mjonir.Interactivity;
+using Mjonir.Threading;
 
 namespace IntegrationTestApp
 {
@@ -17,7 +17,7 @@ namespace IntegrationTestApp
             return base.MeasureOverride(availableSize);
         }
 
-        public static readonly StyledProperty<Size> MeasuredWithProperty = AvaloniaProperty.Register<MeasureBorder, Size>(
+        public static readonly StyledProperty<Size> MeasuredWithProperty = MjonirProperty.Register<MeasureBorder, Size>(
             nameof(MeasuredWith));
 
         public Size MeasuredWith
@@ -86,19 +86,19 @@ namespace IntegrationTestApp
         private void AddToWidth_Click(object? sender, RoutedEventArgs e) => Width = Bounds.Width + 10;
         private void AddToHeight_Click(object? sender, RoutedEventArgs e) => Height = Bounds.Height + 10;
         
-        private void OnPointerMoved(object? sender, Avalonia.Input.PointerEventArgs e)
+        private void OnPointerMoved(object? sender, Mjonir.Input.PointerEventArgs e)
         {
             _mouseMoveCount++;
             UpdateCounterDisplays();
         }
         
-        private void OnPointerPressed(object? sender, Avalonia.Input.PointerPressedEventArgs e)
+        private void OnPointerPressed(object? sender, Mjonir.Input.PointerPressedEventArgs e)
         {
             _mouseDownCount++;
             UpdateCounterDisplays();
         }
         
-        private void OnPointerReleased(object? sender, Avalonia.Input.PointerReleasedEventArgs e)
+        private void OnPointerReleased(object? sender, Mjonir.Input.PointerReleasedEventArgs e)
         {
             _mouseReleaseCount++;
             UpdateCounterDisplays();
@@ -113,7 +113,7 @@ namespace IntegrationTestApp
             UpdateCounterDisplays();
         }
         
-        private void OnDoubleTapped(object? sender, Avalonia.Input.TappedEventArgs e)
+        private void OnDoubleTapped(object? sender, Mjonir.Input.TappedEventArgs e)
         {
             _doubleClickCount++;
             UpdateCounterDisplays();

@@ -1,6 +1,6 @@
 using System.Collections.Specialized;
-using Avalonia.Controls;
-using Avalonia.Layout;
+using Mjonir.Controls;
+using Mjonir.Layout;
 
 namespace TextTestApp
 {

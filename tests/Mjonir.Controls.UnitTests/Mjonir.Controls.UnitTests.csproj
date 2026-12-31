@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk" ToolsVersion="15.0">
+  <PropertyGroup>
+    <TargetFramework>$(AvsCurrentTargetFramework)</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <Import Project="..\..\build\UnitTests.NetCore.targets" />
+  <Import Project="..\..\build\UnitTests.NetFX.props" />
+  <Import Project="..\..\build\XUnit.props" />
+  <Import Project="..\..\build\Base.props" />
+  <Import Project="..\..\build\SharedVersion.props" />
+  <Import Project="..\..\build\NullableEnable.props" />
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Reactive.Testing" />
+    <PackageReference Include="Moq" />
+    <PackageReference Include="System.Reactive" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Mjonir.FreeDesktop.AtSpi\Mjonir.FreeDesktop.AtSpi.csproj" />
+    <ProjectReference Include="..\..\src\HarfBuzz\Mjonir.HarfBuzz\Mjonir.HarfBuzz.csproj" />
+    <ProjectReference Include="..\..\src\Markup\Mjonir.Markup.Xaml.Loader\Mjonir.Markup.Xaml.Loader.csproj" />
+    <ProjectReference Include="..\..\src\Markup\Mjonir.Markup.Xaml\Mjonir.Markup.Xaml.csproj" />
+    <ProjectReference Include="..\..\src\Markup\Mjonir.Markup\Mjonir.Markup.csproj" />
+    <ProjectReference Include="..\..\src\Mjonir.Controls.ColorPicker\Mjonir.Controls.ColorPicker.csproj" />
+    <ProjectReference Include="..\..\src\Mjonir.Base\Mjonir.Base.csproj" />
+    <ProjectReference Include="..\..\src\Mjonir.Controls\Mjonir.Controls.csproj" />
+    <ProjectReference Include="..\..\src\Mjonir.Themes.Fluent\Mjonir.Themes.Fluent.csproj" />
+    <ProjectReference Include="..\Mjonir.UnitTests\Mjonir.UnitTests.csproj" />
+    <Compile Include="../Shared/ScopedSanityCheck.cs"/>
+    <Compile Include="../../src/Android/Mjonir.Android/AndroidAccessRoleHelper.cs"/>
+    <Service Include="{82a7f48d-3b50-4b1e-b82e-3ada8210c358}" />
+  </ItemGroup>
+</Project>

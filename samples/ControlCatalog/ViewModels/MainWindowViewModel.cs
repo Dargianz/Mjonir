@@ -4,13 +4,13 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Controls.Chrome;
-using Avalonia.Dialogs;
-using Avalonia.Media;
-using Avalonia.Styling;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Controls.ApplicationLifetimes;
+using Mjonir.Controls.Chrome;
+using Mjonir.Dialogs;
+using Mjonir.Media;
+using Mjonir.Styling;
 using ControlCatalog.Models;
 using ControlCatalog.Pages;
 using MiniMvvm;
@@ -28,7 +28,7 @@ namespace ControlCatalog.ViewModels
         {
             AboutCommand = MiniCommand.CreateFromTask(async () =>
             {
-                var dialog = new AboutAvaloniaDialog();
+                var dialog = new AboutMjonirDialog();
 
                 if ((App.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.MainWindow is { } mainWindow)
                 {

@@ -1,6 +1,6 @@
 using System.Collections.Specialized;
-using Avalonia.Controls;
-using Avalonia.Interactivity;
+using Mjonir.Controls;
+using Mjonir.Interactivity;
 
 namespace ControlCatalog.Pages
 {
@@ -19,7 +19,7 @@ namespace ControlCatalog.Pages
             UpdateStatus();
         }
 
-        private void OnWidthChanged(object? sender, Avalonia.Controls.Primitives.RangeBaseValueChangedEventArgs e)
+        private void OnWidthChanged(object? sender, Mjonir.Controls.Primitives.RangeBaseValueChangedEventArgs e)
         {
             if (BarContainer == null)
                 return;

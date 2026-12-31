@@ -3,11 +3,11 @@
     x:Class="WinUIEmbedSample.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:avalonia="using:Avalonia.WinUI"
+    xmlns:avalonia="using:Mjonir.WinUI"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d"
-    Title="WinUI + Avalonia side by side">
+    Title="WinUI + Mjonir side by side">
 
     <Grid>
         <Grid.ColumnDefinitions>
@@ -45,7 +45,7 @@
                     <TextBlock Text="Drag source (native WinUI baseline)"
                                FontWeight="SemiBold"
                                Margin="0,16,0,0" />
-                    <TextBlock Text="Drag the box below — payload: 'Hello from WinUI'. Drop into Notepad, this TextBox, or the Avalonia drop target. Use this to compare against the Avalonia drag source."
+                    <TextBlock Text="Drag the box below — payload: 'Hello from WinUI'. Drop into Notepad, this TextBox, or the Mjonir drop target. Use this to compare against the Mjonir drag source."
                                TextWrapping="Wrap"
                                Opacity="0.7"
                                FontSize="12" />
@@ -75,7 +75,7 @@
                     <TextBlock Text="Automation diagnostics"
                                FontWeight="SemiBold"
                                Margin="0,16,0,0" />
-                    <TextBlock Text="Verifies the WinUI automation peer over the Avalonia content. Click Probe peer at different lifecycle points to confirm reachability; the scale readout updates live."
+                    <TextBlock Text="Verifies the WinUI automation peer over the Mjonir content. Click Probe peer at different lifecycle points to confirm reachability; the scale readout updates live."
                                TextWrapping="Wrap"
                                Opacity="0.7"
                                FontSize="12" />
@@ -108,7 +108,7 @@
             </ScrollViewer>
         </Border>
 
-        <!-- Right: Avalonia content embedded via AvaloniaSwapChainPanel -->
-        <avalonia:AvaloniaSwapChainPanel Grid.Column="1" x:Name="AvaloniaPanel" />
+        <!-- Right: Mjonir content embedded via MjonirSwapChainPanel -->
+        <avalonia:MjonirSwapChainPanel Grid.Column="1" x:Name="MjonirPanel" />
     </Grid>
 </Window>

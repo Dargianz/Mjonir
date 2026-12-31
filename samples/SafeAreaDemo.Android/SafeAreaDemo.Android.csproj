@@ -12,7 +12,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\SafeAreaDemo\SafeAreaDemo.csproj" />
-    <ProjectReference Include="..\..\src\Android\Avalonia.Android\Avalonia.Android.csproj" />
+    <ProjectReference Include="..\..\src\Android\Mjonir.Android\Mjonir.Android.csproj" />
   </ItemGroup>
 
   <ItemGroup>

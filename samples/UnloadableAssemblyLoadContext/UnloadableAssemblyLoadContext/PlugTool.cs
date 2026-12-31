@@ -1,8 +1,8 @@
 using System;
 using System.Runtime.CompilerServices;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Markup.Xaml.Styling;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Markup.Xaml.Styling;
 
 namespace UnloadableAssemblyLoadContext;
 

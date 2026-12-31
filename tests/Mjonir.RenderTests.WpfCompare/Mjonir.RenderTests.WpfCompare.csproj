@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>$(AvsCurrentWindowsTargetFramework)</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Nullable>enable</Nullable>
+    <UseWpf>true</UseWpf>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Mjonir.Base\Mjonir.Base.csproj" />
+    <ProjectReference Include="..\..\src\Mjonir.Controls\Mjonir.Controls.csproj" />
+    <Compile Include="..\Mjonir.RenderTests\CrossUI\CrossUI.cs"/>
+    <Compile Include="..\Mjonir.RenderTests\CrossTests\**\*.cs"/>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="../Mjonir.RenderTests/**/*.png" CopyToOutputDirectory="Always" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Moq" />
+    <PackageReference Include="SkiaSharp" />
+    <PackageReference Include="System.Reactive" />
+    <PackageReference Include="Xunit.StaFact" />
+  </ItemGroup>
+  <Import Project="..\..\build\XUnit.props" />
+  <Import Project="..\..\build\SharedVersion.props" />
+</Project>

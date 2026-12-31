@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFrameworks>$(AvsCurrentTargetFramework);$(AvsLegacyTargetFrameworks)</TargetFrameworks>
+    <DefineConstants>$(DefineConstants);XAMLX_INTERNAL</DefineConstants>
+    <IsAotCompatible>false</IsAotCompatible>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Mjonir.DesignerSupport\Mjonir.DesignerSupport.csproj" />
+    <ProjectReference Include="..\..\Mjonir.Base\Mjonir.Base.csproj" />
+    <ProjectReference Include="..\..\Mjonir.Controls\Mjonir.Controls.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\..\..\src\Markup\Mjonir.Markup.Xaml.Loader\CompilerExtensions\**\*.cs" />
+    <Compile Include="..\..\..\src\Markup\Mjonir.Markup.Xaml.Loader\MjonirXamlIlRuntimeCompiler.cs" />
+    <Compile Include="..\..\..\src\Markup\Mjonir.Markup.Xaml.Loader\CompilerDynamicDependencies.cs" />
+    <Compile Include="..\..\..\src\Mjonir.Base\Compatibility\TrimmingAttributes.cs" Link="Compatibility\TrimmingAttributes.cs" />
+    <Compile Include="..\..\..\src\Mjonir.Base\Data\Core\Parsers\ArgumentListParser.cs" Link="Parsers\ArgumentListParser.cs" />
+    <Compile Include="..\..\..\src\Mjonir.Base\Data\Core\Parsers\BindingExpressionGrammar.cs" Link="Parsers\BindingExpressionGrammar.cs" />
+    <Compile Include="..\..\..\src\Mjonir.Base\Utilities\CharacterReader.cs" Link="Utilities\CharacterReader.cs" />
+    <Compile Include="..\..\..\src\Mjonir.Base\Utilities\IdentifierParser.cs" Link="Utilities\IdentifierParser.cs" />
+    <Compile Include="..\..\..\src\Mjonir.Base\Diagnostics\TrimmingMessages.cs" Link="Diagnostics/MjonirTrimmingMessages.cs" />
+    <Compile Include="..\..\Shared\StringCompatibilityExtensions.cs" Link="Compatibility\StringCompatibilityExtensions.cs" />
+    <Compile Include="..\..\..\src\Shared\IsExternalInit.cs" Link="Compatibility\IsExternalInit.cs" />
+  </ItemGroup>
+  <Import Project="..\..\..\src\Markup\Mjonir.Markup.Xaml.Loader\IncludeXamlIlSre.props" />
+  <Import Project="..\..\..\build\DevAnalyzers.props" />
+  <Import Project="..\..\..\build\TrimmingEnable.props" />
+  <Import Project="..\..\..\build\NullableEnable.props" />
+</Project>

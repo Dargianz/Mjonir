@@ -8,39 +8,39 @@
       "IncomingIncludeAssetsOverride": "",
       "Merge": [
         {
-          "Id": "Avalonia.Build.Tasks",
+          "Id": "Mjonir.Build.Tasks",
           "IgnoreMissingFrameworkBinaries": true,
           "DoNotMergeDependencies": true
         },
         {
-          "Id": "Avalonia.Generators",
+          "Id": "Mjonir.Generators",
           "IgnoreMissingFrameworkBinaries": true,
           "DoNotMergeDependencies": true
         },
         {
-          "Id": "Avalonia.Analyzers.CSharp",
+          "Id": "Mjonir.Analyzers.CSharp",
           "IgnoreMissingFrameworkBinaries": true,
           "DoNotMergeDependencies": true
         },
         {
-          "Id": "Avalonia.Analyzers.VisualBasic",
+          "Id": "Mjonir.Analyzers.VisualBasic",
           "IgnoreMissingFrameworkBinaries": true,
           "DoNotMergeDependencies": true
         },
         {
-          "Id": "Avalonia.Analyzers.CodeFixes.CSharp",
+          "Id": "Mjonir.Analyzers.CodeFixes.CSharp",
           "IgnoreMissingFrameworkBinaries": true,
           "DoNotMergeDependencies": true
         }
       ]
     },
     {
-      "Id": "Avalonia.Win32",
+      "Id": "Mjonir.Win32",
       "MergeAll": false,
       "IncomingIncludeAssetsOverride": "",
       "Merge": [
         {
-          "Id": "Avalonia.Win32.Automation",
+          "Id": "Mjonir.Win32.Automation",
           "IgnoreMissingFrameworkBinaries": true,
           "DoNotMergeDependencies": true
         }

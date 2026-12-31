@@ -1,10 +1,10 @@
-﻿using Avalonia;
+﻿using Mjonir;
 
 namespace VirtualizationDemo;
 
 class Program
 {
-    public static AppBuilder BuildAvaloniaApp()
+    public static AppBuilder BuildMjonirApp()
         => AppBuilder.Configure<App>()
             .UsePlatformDetect()
 #if DEBUG
@@ -13,5 +13,5 @@ class Program
             .LogToTrace();
 
     public static int Main(string[] args)
-        => BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+        => BuildMjonirApp().StartWithClassicDesktopLifetime(args);
 }

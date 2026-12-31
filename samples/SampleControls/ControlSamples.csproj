@@ -8,13 +8,13 @@
     <Compile Update="**\*.xaml.cs">
       <DependentUpon>%(Filename)</DependentUpon>
     </Compile>
-    <AvaloniaResource Include="**\*.xaml">
+    <MjonirResource Include="**\*.xaml">
       <SubType>Designer</SubType>
-    </AvaloniaResource>
+    </MjonirResource>
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\packages\Avalonia\Avalonia.csproj" />
+    <ProjectReference Include="..\..\packages\Mjonir\Mjonir.csproj" />
   </ItemGroup>
 
   <Import Project="..\..\build\BuildTargets.targets" />

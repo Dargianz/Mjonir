@@ -45,9 +45,9 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\ControlCatalog\ControlCatalog.csproj" />
-    <ProjectReference Include="..\..\src\Windows\Avalonia.Win32\Avalonia.Win32.csproj" />
-    <ProjectReference Include="..\..\src\Windows\Avalonia.WinUI\Avalonia.WinUI.csproj" />
-    <ProjectReference Include="..\..\src\HarfBuzz\Avalonia.HarfBuzz\Avalonia.HarfBuzz.csproj" />
+    <ProjectReference Include="..\..\src\Windows\Mjonir.Win32\Mjonir.Win32.csproj" />
+    <ProjectReference Include="..\..\src\Windows\Mjonir.WinUI\Mjonir.WinUI.csproj" />
+    <ProjectReference Include="..\..\src\HarfBuzz\Mjonir.HarfBuzz\Mjonir.HarfBuzz.csproj" />
   </ItemGroup>
 
   <!--

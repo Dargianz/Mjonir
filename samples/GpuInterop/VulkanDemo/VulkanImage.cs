@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
-using Avalonia;
-using Avalonia.Media.Imaging;
-using Avalonia.Platform;
-using Avalonia.Vulkan;
+using Mjonir;
+using Mjonir.Media.Imaging;
+using Mjonir.Platform;
+using Mjonir.Vulkan;
 using Silk.NET.Core.Native;
 using Silk.NET.Direct3D11;
 using Silk.NET.DXGI;
@@ -423,7 +423,7 @@ public unsafe class VulkanImage : IDisposable
                     var sstride = NativeMethods.IOSurfaceGetBytesPerRow(surf);
 
                     var pSurface = NativeMethods.IOSurfaceGetBaseAddress(surf);
-                    using var b = new Avalonia.Media.Imaging.Bitmap(PixelFormat.Bgra8888,
+                    using var b = new Mjonir.Media.Imaging.Bitmap(PixelFormat.Bgra8888,
                         AlphaFormat.Premul, pSurface, new PixelSize(w, h),
                         new Vector(96, 96), (int)sstride);
                     b.Save(path, PngBitmapEncoderOptions.Default);

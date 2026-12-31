@@ -1,6 +1,6 @@
-﻿using Avalonia.Controls;
-using Avalonia.Markup.Xaml;
-using Avalonia.Styling;
+﻿using Mjonir.Controls;
+using Mjonir.Markup.Xaml;
+using Mjonir.Styling;
 
 namespace ControlCatalog.Pages
 {

@@ -4,7 +4,7 @@
 
   <PropertyGroup>
     <IsPackable>false</IsPackable>
-    <AvaloniaPreviewerNetCoreToolPath>$(MSBuildThisFileDirectory)..\src\tools\Avalonia.Designer.HostApp\bin\Debug\$(AvsCurrentTargetFramework)\Avalonia.Designer.HostApp.dll</AvaloniaPreviewerNetCoreToolPath>
+    <MjonirPreviewerNetCoreToolPath>$(MSBuildThisFileDirectory)..\src\tools\Mjonir.Designer.HostApp\bin\Debug\$(AvsCurrentTargetFramework)\Mjonir.Designer.HostApp.dll</MjonirPreviewerNetCoreToolPath>
     <EnableNETAnalyzers>false</EnableNETAnalyzers>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <LangVersion>14.0</LangVersion>

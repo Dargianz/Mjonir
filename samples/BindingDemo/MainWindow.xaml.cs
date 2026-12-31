@@ -1,6 +1,6 @@
 using BindingDemo.ViewModels;
-using Avalonia.Controls;
-using Avalonia.Markup.Xaml;
+using Mjonir.Controls;
+using Mjonir.Markup.Xaml;
 
 namespace BindingDemo
 {
@@ -15,7 +15,7 @@ namespace BindingDemo
 
         private void InitializeComponent()
         {
-            AvaloniaXamlLoader.Load(this);
+            MjonirXamlLoader.Load(this);
         }
     }
 }

@@ -2,14 +2,14 @@ using System;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices.JavaScript;
 using System.Runtime.Versioning;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
-using Avalonia.Data;
-using Avalonia.Input;
-using Avalonia.Interactivity;
-using Avalonia.Threading;
-using Avalonia.VisualTree;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Controls.Primitives;
+using Mjonir.Data;
+using Mjonir.Input;
+using Mjonir.Interactivity;
+using Mjonir.Threading;
+using Mjonir.VisualTree;
 
 namespace ShadUI;
 
@@ -18,7 +18,7 @@ public static class AndroidOnScreenKeyboard
 {
     /// <summary>Controls whether a field uses the automatic Android browser keyboard.</summary>
     public static readonly AttachedProperty<bool> IsEnabledProperty =
-        AvaloniaProperty.RegisterAttached<TextBox, bool>("IsEnabled", typeof(AndroidOnScreenKeyboard), true);
+        MjonirProperty.RegisterAttached<TextBox, bool>("IsEnabled", typeof(AndroidOnScreenKeyboard), true);
 
     private static readonly ConditionalWeakTable<TopLevel, KeyboardHost> Hosts = new();
     private static bool _initialized;

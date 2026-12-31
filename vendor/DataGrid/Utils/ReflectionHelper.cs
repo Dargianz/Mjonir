@@ -12,7 +12,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Reflection;
 
-namespace Avalonia.Controls.Utils
+namespace Mjonir.Controls.Utils
 {
     internal static class TypeHelper
     {

@@ -9,14 +9,14 @@ Use a .NET SDK that builds .NET 10 projects. Install Python 3.9 or later for pac
 Install the template from NuGet.org.
 
 ```sh
-dotnet new install Mjonir.Templates
+dotnet new install Mjonir.Templates@0.2.0-preview.1
 ```
 
 To use a local build, pack and install `Mjonir.Templates` from the Mjonir repository root.
 
 ```sh
 dotnet pack templates/Mjonir.Templates/Mjonir.Templates.csproj -c Release -o artifacts/templates
-dotnet new install ./artifacts/templates/Mjonir.Templates.0.1.0.nupkg
+dotnet new install ./artifacts/templates/Mjonir.Templates.0.2.0-preview.1.nupkg
 ```
 
 If you already have the `.nupkg`, pass its path directly to `dotnet new install`. Then run these commands in the directory where you want to create the app.
@@ -28,7 +28,7 @@ cd MyApp
 
 The template creates `MyApp.slnx` and sets up `Mjonir.ShadUI` in the shared project and `Mjonir.UI` in the four platform projects. All projects use the exact version in `Directory.Packages.props`. To generate against a different published bundle, use `--mjonir-version <version>`.
 
-The generated app uses Mjonir's existing `Avalonia.*` C# and XAML namespaces. Before distributing the Android or iOS app, replace the example app identifier in the Android project or the iOS `Info.plist`.
+The generated app uses `Mjonir.*` C# namespaces and `https://github.com/Dargianz/Mjonir` for XAML. Before distributing the Android or iOS app, replace the example app identifier in the Android project or the iOS `Info.plist`.
 
 ## 2. Run the targets you need
 

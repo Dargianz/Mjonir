@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using Avalonia.Controls;
-using Avalonia.Interactivity;
-using Avalonia.Layout;
-using Avalonia.Media;
+using Mjonir.Controls;
+using Mjonir.Interactivity;
+using Mjonir.Layout;
+using Mjonir.Media;
 
 namespace ControlCatalog.Pages
 {
@@ -41,7 +41,7 @@ namespace ControlCatalog.Pages
         {
             var stack = new StackPanel
             {
-                Margin = new Avalonia.Thickness(12),
+                Margin = new Mjonir.Thickness(12),
                 Spacing = 16
             };
 
@@ -67,11 +67,11 @@ namespace ControlCatalog.Pages
                 {
                     Width = 170,
                     MinHeight = 80,
-                    Margin = new Avalonia.Thickness(0, 0, 8, 8),
+                    Margin = new Mjonir.Thickness(0, 0, 8, 8),
                     VerticalAlignment = VerticalAlignment.Top,
                     HorizontalContentAlignment = HorizontalAlignment.Left,
                     VerticalContentAlignment = VerticalAlignment.Top,
-                    Padding = new Avalonia.Thickness(12, 8),
+                    Padding = new Mjonir.Thickness(12, 8),
                     Content = new StackPanel
                     {
                         Spacing = 4,
@@ -110,8 +110,8 @@ namespace ControlCatalog.Pages
                             Data = Geometry.Parse("M4.397 4.397a1 1 0 0 1 1.414 0L12 10.585l6.19-6.188a1 1 0 0 1 1.414 1.414L13.413 12l6.19 6.189a1 1 0 0 1-1.414 1.414L12 13.413l-6.189 6.19a1 1 0 0 1-1.414-1.414L10.585 12 4.397 5.811a1 1 0 0 1 0-1.414z")
                         },
                         Background = Brushes.Transparent,
-                        BorderThickness = new Avalonia.Thickness(0),
-                        Padding = new Avalonia.Thickness(8, 4),
+                        BorderThickness = new Mjonir.Thickness(0),
+                        Padding = new Mjonir.Thickness(8, 4),
                         VerticalAlignment = VerticalAlignment.Center
                     };
                     Grid.SetColumn(closeBtn, 1);
@@ -139,7 +139,7 @@ namespace ControlCatalog.Pages
                     Text = groupName,
                     FontSize = 13,
                     FontWeight = FontWeight.SemiBold,
-                    Margin = new Avalonia.Thickness(0, 0, 0, 4),
+                    Margin = new Mjonir.Thickness(0, 0, 0, 4),
                     Opacity = 0.6
                 });
                 stack.Children.Add(groups[groupName]);

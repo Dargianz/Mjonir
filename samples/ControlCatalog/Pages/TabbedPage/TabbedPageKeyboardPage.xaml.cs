@@ -1,4 +1,4 @@
-using Avalonia.Controls;
+using Mjonir.Controls;
 
 namespace ControlCatalog.Pages
 {
@@ -31,7 +31,7 @@ namespace ControlCatalog.Pages
             PrevKeyText.Text = vertical ? "\u2191" : "\u2190";
         }
 
-        private void OnKeyboardChanged(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        private void OnKeyboardChanged(object? sender, Mjonir.Interactivity.RoutedEventArgs e)
         {
             if (DemoTabs != null)
                 DemoTabs.IsKeyboardNavigationEnabled = KeyboardCheck.IsChecked == true;

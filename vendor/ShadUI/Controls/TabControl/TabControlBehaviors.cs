@@ -1,11 +1,11 @@
 using System;
 using System.Runtime.CompilerServices;
-using Avalonia;
-using Avalonia.Animation;
-using Avalonia.Controls;
-using Avalonia.Controls.Presenters;
-using Avalonia.Controls.Primitives;
-using Avalonia.Threading;
+using Mjonir;
+using Mjonir.Animation;
+using Mjonir.Controls;
+using Mjonir.Controls.Presenters;
+using Mjonir.Controls.Primitives;
+using Mjonir.Threading;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;
@@ -20,12 +20,12 @@ public static class TabControlBehaviors
 	///     stretches across both source and target during the transition before settling.
 	/// </summary>
 	public static readonly AttachedProperty<bool> UseSlidingPillProperty =
-		AvaloniaProperty.RegisterAttached<TabControl, bool>(
+		MjonirProperty.RegisterAttached<TabControl, bool>(
 			"UseSlidingPill", typeof(TabControlBehaviors));
 
 	/// <summary>Inset applied to the selected tab's bounds when computing the pill's rect.</summary>
 	public static readonly AttachedProperty<Thickness> PillInsetProperty =
-		AvaloniaProperty.RegisterAttached<TabControl, Thickness>(
+		MjonirProperty.RegisterAttached<TabControl, Thickness>(
 			"PillInset", typeof(TabControlBehaviors), new Thickness(2, 0, 2, 4));
 
 	/// <summary>
@@ -33,7 +33,7 @@ public static class TabControlBehaviors
 	///     area (useful for thin underline indicators). NaN means use the inset-based height.
 	/// </summary>
 	public static readonly AttachedProperty<double> PillHeightProperty =
-		AvaloniaProperty.RegisterAttached<TabControl, double>(
+		MjonirProperty.RegisterAttached<TabControl, double>(
 			"PillHeight", typeof(TabControlBehaviors), double.NaN);
 
 	private static readonly TimeSpan StretchHold = TimeSpan.FromMilliseconds(140);
@@ -66,7 +66,7 @@ public static class TabControlBehaviors
 	public static void SetPillHeight(TabControl element, double value) =>
 		element.SetValue(PillHeightProperty, value);
 
-	private static void OnUseSlidingPillChanged(TabControl tc, AvaloniaPropertyChangedEventArgs e)
+	private static void OnUseSlidingPillChanged(TabControl tc, MjonirPropertyChangedEventArgs e)
 	{
 		if (e.NewValue is true)
 			Attach(tc);

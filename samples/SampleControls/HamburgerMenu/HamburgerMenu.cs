@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Linq;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
-using Avalonia.Media;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Controls.Primitives;
+using Mjonir.Media;
 
 namespace ControlSamples
 {
@@ -23,7 +23,7 @@ namespace ControlSamples
         }
 
         public static readonly StyledProperty<IBrush?> ContentBackgroundProperty =
-            AvaloniaProperty.Register<HamburgerMenu, IBrush?>(nameof(ContentBackground));
+            MjonirProperty.Register<HamburgerMenu, IBrush?>(nameof(ContentBackground));
 
         public IBrush? ContentBackground
         {
@@ -32,7 +32,7 @@ namespace ControlSamples
         }
 
         public static readonly StyledProperty<int> ExpandedModeThresholdWidthProperty =
-            AvaloniaProperty.Register<HamburgerMenu, int>(nameof(ExpandedModeThresholdWidth), 1008);
+            MjonirProperty.Register<HamburgerMenu, int>(nameof(ExpandedModeThresholdWidth), 1008);
 
         public int ExpandedModeThresholdWidth
         {
@@ -53,7 +53,7 @@ namespace ControlSamples
             }
         }
 
-        protected override void OnLoaded(Avalonia.Interactivity.RoutedEventArgs e)
+        protected override void OnLoaded(Mjonir.Interactivity.RoutedEventArgs e)
         {
             base.OnLoaded(e);
 
@@ -109,7 +109,7 @@ namespace ControlSamples
             }
         }
 
-        protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+        protected override void OnPropertyChanged(MjonirPropertyChangedEventArgs change)
         {
             base.OnPropertyChanged(change);
 

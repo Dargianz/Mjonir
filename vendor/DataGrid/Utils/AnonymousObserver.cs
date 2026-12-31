@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Avalonia.Controls.Utils;
+namespace Mjonir.Controls.Utils;
 
 internal sealed class AnonymousObserver<T>(Action<T> onNext, Action<Exception>? onError, Action? onCompleted) : IObserver<T>
 {

@@ -1,13 +1,13 @@
 using System.Reactive.Linq;
-using Avalonia;
-using Avalonia.Animation;
-using Avalonia.Controls;
-using Avalonia.Controls.Shapes;
-using Avalonia.Data;
-using Avalonia.Input;
-using Avalonia.Interactivity;
-using Avalonia.Markup.Xaml;
-using Avalonia.Media;
+using Mjonir;
+using Mjonir.Animation;
+using Mjonir.Controls;
+using Mjonir.Controls.Shapes;
+using Mjonir.Data;
+using Mjonir.Input;
+using Mjonir.Interactivity;
+using Mjonir.Markup.Xaml;
+using Mjonir.Media;
 using RenderDemo.ViewModels;
 
 namespace RenderDemo.Pages
@@ -21,7 +21,7 @@ namespace RenderDemo.Pages
 
         private void InitializeComponent()
         {
-            AvaloniaXamlLoader.Load(this);
+            MjonirXamlLoader.Load(this);
         }
     }
 }

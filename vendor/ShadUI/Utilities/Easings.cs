@@ -1,5 +1,5 @@
 ﻿using System;
-using Avalonia.Animation.Easings;
+using Mjonir.Animation.Easings;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;

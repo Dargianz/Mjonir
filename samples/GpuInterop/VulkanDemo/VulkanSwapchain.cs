@@ -1,11 +1,11 @@
 using System;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
-using Avalonia;
-using Avalonia.Platform;
-using Avalonia.Rendering;
-using Avalonia.Rendering.Composition;
-using Avalonia.Vulkan;
+using Mjonir;
+using Mjonir.Platform;
+using Mjonir.Rendering;
+using Mjonir.Rendering.Composition;
+using Mjonir.Vulkan;
 using Silk.NET.Vulkan;
 
 namespace GpuInterop.VulkanDemo;

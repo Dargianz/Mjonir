@@ -1,7 +1,7 @@
 ﻿using System;
-using Avalonia.Controls;
-using Avalonia.Media;
-using Avalonia.Styling;
+using Mjonir.Controls;
+using Mjonir.Media;
+using Mjonir.Styling;
 using ControlCatalog.Models;
 using MiniMvvm;
 

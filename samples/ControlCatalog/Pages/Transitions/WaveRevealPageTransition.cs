@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
-using Avalonia;
-using Avalonia.Animation;
-using Avalonia.Animation.Easings;
-using Avalonia.Media;
+using Mjonir;
+using Mjonir.Animation;
+using Mjonir.Animation.Easings;
+using Mjonir.Media;
 
 namespace ControlCatalog.Pages.Transitions;
 

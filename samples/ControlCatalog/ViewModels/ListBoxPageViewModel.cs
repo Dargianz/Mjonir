@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Collections.ObjectModel;
 using System.Linq;
-using Avalonia.Controls;
-using Avalonia.Controls.Selection;
+using Mjonir.Controls;
+using Mjonir.Controls.Selection;
 using ControlCatalog.Pages;
 using MiniMvvm;
 
@@ -30,9 +30,9 @@ namespace ControlCatalog.ViewModels
                 x => x.Toggle,
                 x => x.AlwaysSelected,
                 (m, t, a) =>
-                    (m ? Avalonia.Controls.SelectionMode.Multiple : 0) |
-                    (t ? Avalonia.Controls.SelectionMode.Toggle : 0) |
-                    (a ? Avalonia.Controls.SelectionMode.AlwaysSelected : 0));
+                    (m ? Mjonir.Controls.SelectionMode.Multiple : 0) |
+                    (t ? Mjonir.Controls.SelectionMode.Toggle : 0) |
+                    (a ? Mjonir.Controls.SelectionMode.AlwaysSelected : 0));
 
             AddItemCommand = MiniCommand.Create(() =>
                 {

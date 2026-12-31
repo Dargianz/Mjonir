@@ -2,17 +2,17 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Input;
-using Avalonia.Layout;
-using Avalonia.Media;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Input;
+using Mjonir.Layout;
+using Mjonir.Media;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;
 
 /// <summary>
-///     Provides extension methods for managing window state persistence in Avalonia applications.
+///     Provides extension methods for managing window state persistence in Mjonir applications.
 ///     This class allows windows to automatically save and restore their position, size, and state
 ///     across application sessions in temporary files.
 /// </summary>

@@ -5,8 +5,8 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using static Microsoft.CodeAnalysis.CSharp.SyntaxFactory;
-using static Avalonia.SourceGenerator.CompositionGenerator.Extensions;
-namespace Avalonia.SourceGenerator.CompositionGenerator
+using static Mjonir.SourceGenerator.CompositionGenerator.Extensions;
+namespace Mjonir.SourceGenerator.CompositionGenerator
 {
     public partial class Generator
     {
@@ -51,9 +51,9 @@ namespace Avalonia.SourceGenerator.CompositionGenerator
             
             var unit = Unit();
             
-            var clientNs = NamespaceDeclaration(IdentifierName("Avalonia.Rendering.Composition"));
-            var serverNs = NamespaceDeclaration(IdentifierName("Avalonia.Rendering.Composition.Server"));
-            var transportNs = NamespaceDeclaration(IdentifierName("Avalonia.Rendering.Composition.Transport"));
+            var clientNs = NamespaceDeclaration(IdentifierName("Mjonir.Rendering.Composition"));
+            var serverNs = NamespaceDeclaration(IdentifierName("Mjonir.Rendering.Composition.Server"));
+            var transportNs = NamespaceDeclaration(IdentifierName("Mjonir.Rendering.Composition.Transport"));
 
             var inherits = cl.Inherits ?? "CompositionObject";
             var abstractModifier = cl.Abstract ? new[] {SyntaxKind.AbstractKeyword} : null;
@@ -435,9 +435,9 @@ return;
             "Matrix4x4",
             "Quaternion",
             "Color",
-            "Avalonia.Media.Color",
-            "Avalonia.RelativePoint",
-            "Avalonia.RelativeScalar",
+            "Mjonir.Media.Color",
+            "Mjonir.RelativePoint",
+            "Mjonir.RelativeScalar",
             "Vector",
             "Vector3D"
         };
@@ -567,7 +567,7 @@ return;
             );
             return cl.AddMembers(
                 ((MethodDeclarationSyntax) ParseMemberDeclaration(
-                    "internal override void StartAnimation(string propertyName, CompositionAnimation animation, Avalonia.Rendering.Composition.Expressions.ExpressionVariant? finalValue){}")!)
+                    "internal override void StartAnimation(string propertyName, CompositionAnimation animation, Mjonir.Rendering.Composition.Expressions.ExpressionVariant? finalValue){}")!)
                 .WithBody(body));
 
 

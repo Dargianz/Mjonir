@@ -1,5 +1,5 @@
-using Avalonia.Controls;
-using Avalonia.Interactivity;
+using Mjonir.Controls;
+using Mjonir.Interactivity;
 using ControlCatalog.ViewModels;
 
 namespace ControlCatalog.Pages

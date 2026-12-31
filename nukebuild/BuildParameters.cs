@@ -148,8 +148,8 @@ public partial class Build
                 .ToList();
             DirSuffix = Configuration;
             FileZipSuffix = Version + ".zip";
-            ZipCoreArtifacts = ZipRoot / ("Avalonia-" + FileZipSuffix);
-            ZipNuGetArtifacts = ZipRoot / ("Avalonia-NuGet-" + FileZipSuffix);
+            ZipCoreArtifacts = ZipRoot / ("Mjonir-" + FileZipSuffix);
+            ZipNuGetArtifacts = ZipRoot / ("Mjonir-NuGet-" + FileZipSuffix);
             ApiValidationSuppressionFiles = RootDirectory / "api";
             VersionOutputDir = b.VersionOutputDir;
         }

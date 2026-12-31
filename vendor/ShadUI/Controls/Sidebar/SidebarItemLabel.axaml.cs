@@ -1,5 +1,5 @@
-﻿using Avalonia;
-using Avalonia.Controls.Primitives;
+﻿using Mjonir;
+using Mjonir.Controls.Primitives;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;
@@ -12,7 +12,7 @@ public class SidebarItemLabel : TemplatedControl
     /// <summary>
     ///     Defines the <see cref="Text" /> property.
     /// </summary>
-    public static readonly StyledProperty<string?> TextProperty = AvaloniaProperty.Register<SidebarItemLabel, string?>(
+    public static readonly StyledProperty<string?> TextProperty = MjonirProperty.Register<SidebarItemLabel, string?>(
         nameof(Text));
 
     /// <summary>
@@ -27,7 +27,7 @@ public class SidebarItemLabel : TemplatedControl
     /// <summary>
     ///     Defines the <see cref="Expanded" /> property.
     /// </summary>
-    public static readonly StyledProperty<bool> ExpandedProperty = AvaloniaProperty.Register<SidebarItemLabel, bool>(
+    public static readonly StyledProperty<bool> ExpandedProperty = MjonirProperty.Register<SidebarItemLabel, bool>(
         nameof(Expanded));
 
     /// <summary>
@@ -42,7 +42,7 @@ public class SidebarItemLabel : TemplatedControl
     /// <summary>
     ///     Defines the <see cref="AsSeparator" /> property.
     /// </summary>
-    public static readonly StyledProperty<bool> AsSeparatorProperty = AvaloniaProperty.Register<SidebarItemLabel, bool>(
+    public static readonly StyledProperty<bool> AsSeparatorProperty = MjonirProperty.Register<SidebarItemLabel, bool>(
         nameof(AsSeparator));
 
     /// <summary>

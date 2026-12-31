@@ -1,7 +1,7 @@
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.Notifications;
-using Avalonia.Interactivity;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Controls.Notifications;
+using Mjonir.Interactivity;
 using ControlCatalog.ViewModels;
 
 namespace ControlCatalog.Pages

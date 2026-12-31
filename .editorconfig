@@ -179,10 +179,10 @@ dotnet_diagnostic.CA2211.severity = warning
 # Wrapping preferences
 csharp_wrap_before_ternary_opsigns = false
 
-# Avalonia DevAnalyzer preferences
+# Mjonir DevAnalyzer preferences
 dotnet_diagnostic.AVADEV2001.severity = warning
 
-# Avalonia PublicAnalyzer preferences
+# Mjonir PublicAnalyzer preferences
 dotnet_diagnostic.AVP1000.severity = warning
 dotnet_diagnostic.AVP1001.severity = warning
 dotnet_diagnostic.AVP1002.severity = warning
@@ -199,7 +199,7 @@ dotnet_diagnostic.AVP1032.severity = warning
 dotnet_diagnostic.AVP1040.severity = warning
 dotnet_diagnostic.AVA2001.severity = warning
 
-# Avalonia property source generator (GeneratedPropertyAnalyzer)
+# Mjonir property source generator (GeneratedPropertyAnalyzer)
 dotnet_diagnostic.AVP2001.severity = error
 dotnet_diagnostic.AVP2002.severity = error
 dotnet_diagnostic.AVP2003.severity = error

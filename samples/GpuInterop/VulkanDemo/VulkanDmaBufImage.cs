@@ -1,8 +1,8 @@
 using System;
 using System.Linq;
 using System.Runtime.InteropServices;
-using Avalonia;
-using Avalonia.Platform;
+using Mjonir;
+using Mjonir.Platform;
 using SilkNetDemo;
 using Silk.NET.Vulkan;
 using Silk.NET.Vulkan.Extensions.EXT;

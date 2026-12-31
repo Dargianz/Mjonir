@@ -1,10 +1,10 @@
 using System;
-using Avalonia;
-using Avalonia.Animation;
-using Avalonia.Controls;
-using Avalonia.Interactivity;
-using Avalonia.Layout;
-using Avalonia.Media;
+using Mjonir;
+using Mjonir.Animation;
+using Mjonir.Controls;
+using Mjonir.Interactivity;
+using Mjonir.Layout;
+using Mjonir.Media;
 
 namespace ControlCatalog.Pages;
 
@@ -195,7 +195,7 @@ public partial class ControlsGalleryAppPage : UserControl
         heroContent.Children.Add(Txt("Controls Gallery", 28, FontWeight.Bold, TextCol));
         heroContent.Children.Add(new TextBlock
         {
-            Text = "Explore all controls, styles, and animations available in Avalonia.",
+            Text = "Explore all controls, styles, and animations available in Mjonir.",
             FontSize = 13,
             Foreground = new SolidColorBrush(Color.FromArgb(200, 255, 255, 255)),
             TextWrapping = TextWrapping.Wrap,
@@ -419,7 +419,7 @@ public partial class ControlsGalleryAppPage : UserControl
         root.Children.Add(SectionHeader("About"));
         var aboutList = new StackPanel { Margin = new Thickness(24, 4, 24, 24), Spacing = 2 };
         aboutList.Children.Add(SettingsRow("Version", "1.0.0"));
-        aboutList.Children.Add(SettingsRow("Framework", "Avalonia"));
+        aboutList.Children.Add(SettingsRow("Framework", "Mjonir"));
         aboutList.Children.Add(SettingsRow("Theme", "Fluent"));
         root.Children.Add(aboutList);
 

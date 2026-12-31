@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(AvsCurrentTargetFramework);$(AvsLegacyTargetFrameworks)</TargetFrameworks>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\Mjonir.Base\Compatibility\NullableAttributes.cs" Link="NullableAttributes.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Mjonir.Base\Mjonir.Base.csproj" />
+    <ProjectReference Include="..\Markup\Mjonir.Markup.Xaml\Mjonir.Markup.Xaml.csproj" />
+    <ProjectReference Include="..\Markup\Mjonir.Markup\Mjonir.Markup.csproj" />
+    <ProjectReference Include="..\Mjonir.Controls\Mjonir.Controls.csproj" />
+    <!-- Compatibility with old apps -->
+    <EmbeddedResource Include="Themes\**\*.xaml" />
+  </ItemGroup>
+  <Import Project="..\..\build\EmbedXaml.props" />
+  <Import Project="..\..\build\BuildTargets.targets" />
+  <Import Project="..\..\build\NullableEnable.props" />
+  <Import Project="..\..\build\TrimmingEnable.props" />
+  <Import Project="..\..\build\DevAnalyzers.props" />
+
+  <ItemGroup Label="InternalsVisibleTo">
+    <InternalsVisibleTo Include="Mjonir.DesignerSupport, PublicKey=$(MjonirPublicKey)" />
+  </ItemGroup>
+
+</Project>

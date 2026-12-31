@@ -1,5 +1,5 @@
-using Avalonia.Controls;
-using Avalonia.Markup.Xaml;
+using Mjonir.Controls;
+using Mjonir.Markup.Xaml;
 
 namespace RenderDemo.Pages;
 
@@ -12,6 +12,6 @@ public class SpringAnimationsPage : UserControl
 
     private void InitializeComponent()
     {
-        AvaloniaXamlLoader.Load(this);
+        MjonirXamlLoader.Load(this);
     }
 }

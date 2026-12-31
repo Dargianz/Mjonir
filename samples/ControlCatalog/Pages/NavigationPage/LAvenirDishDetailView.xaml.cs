@@ -1,8 +1,8 @@
 using System;
-using Avalonia.Controls;
-using Avalonia.Media;
-using Avalonia.Media.Imaging;
-using Avalonia.Platform;
+using Mjonir.Controls;
+using Mjonir.Media;
+using Mjonir.Media.Imaging;
+using Mjonir.Platform;
 
 namespace ControlCatalog.Pages;
 

@@ -1,6 +1,6 @@
 using System;
-using Avalonia;
-using Avalonia.Controls;
+using Mjonir;
+using Mjonir.Controls;
 using ControlCatalog.ViewModels;
 
 namespace ControlCatalog.Pages

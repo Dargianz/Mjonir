@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Media;
-using Avalonia.Input;
-using Avalonia.Threading;
-using Avalonia.Controls.Shapes;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Media;
+using Mjonir.Input;
+using Mjonir.Threading;
+using Mjonir.Controls.Shapes;
 
 namespace ControlCatalog.Pages
 {
@@ -60,7 +60,7 @@ namespace ControlCatalog.Pages
             _smileGeometry = sg.Clone();
         }
 
-        private static double CoerceRotation(AvaloniaObject sender, double value) => value % (Math.PI * 2);
+        private static double CoerceRotation(MjonirObject sender, double value) => value % (Math.PI * 2);
 
         protected override void OnPointerMoved(PointerEventArgs e)
         {
@@ -125,15 +125,15 @@ namespace ControlCatalog.Pages
 
             // 0,0 refers to the top-left of the control now. It is not prime time to draw gui stuff because it'll be under the world 
 
-            var translateModifier = context.PushTransform(Avalonia.Matrix.CreateTranslation(new Avalonia.Vector(halfWidth, halfHeight)));
+            var translateModifier = context.PushTransform(Mjonir.Matrix.CreateTranslation(new Mjonir.Vector(halfWidth, halfHeight)));
 
             // now 0,0 refers to the ViewportCenter(X,Y). 
-            var rotationMatrix = Avalonia.Matrix.CreateRotation(Rotation);
+            var rotationMatrix = Mjonir.Matrix.CreateRotation(Rotation);
             var rotationModifier = context.PushTransform(rotationMatrix);
 
             // everything is rotated but not scaled 
 
-            var scaleModifier = context.PushTransform(Avalonia.Matrix.CreateScale(Scale, -Scale));
+            var scaleModifier = context.PushTransform(Mjonir.Matrix.CreateScale(Scale, -Scale));
 
             var mapPositionModifier = context.PushTransform(Matrix.CreateTranslation(new Vector(-ViewportCenterX, -ViewportCenterY)));
 

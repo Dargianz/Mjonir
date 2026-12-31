@@ -5,12 +5,12 @@
   </PropertyGroup>
 
   <ItemGroup Condition="'$(TargetFramework)'!='net461'">
-    <ProjectReference Include="$(MSBuildThisFileDirectory)../src/Avalonia.Desktop/Avalonia.Desktop.csproj" />
+    <ProjectReference Include="$(MSBuildThisFileDirectory)../src/Mjonir.Desktop/Mjonir.Desktop.csproj" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(TargetFramework)'=='net461'">
-    <ProjectReference Include="$(MSBuildThisFileDirectory)../src/Windows/Avalonia.Win32/Avalonia.Win32.csproj" />
-    <ProjectReference Include="$(MSBuildThisFileDirectory)../src/Skia/Avalonia.Skia/Avalonia.Skia.csproj" />
+    <ProjectReference Include="$(MSBuildThisFileDirectory)../src/Windows/Mjonir.Win32/Mjonir.Win32.csproj" />
+    <ProjectReference Include="$(MSBuildThisFileDirectory)../src/Skia/Mjonir.Skia/Mjonir.Skia.csproj" />
   </ItemGroup>
 
   <ItemGroup>

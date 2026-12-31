@@ -1,12 +1,12 @@
 using System.Linq;
-using Avalonia;
-using Avalonia.Automation;
-using Avalonia.Controls;
-using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Controls.Primitives;
-using Avalonia.Controls.Primitives.PopupPositioning;
-using Avalonia.Interactivity;
-using Avalonia.Media;
+using Mjonir;
+using Mjonir.Automation;
+using Mjonir.Controls;
+using Mjonir.Controls.ApplicationLifetimes;
+using Mjonir.Controls.Primitives;
+using Mjonir.Controls.Primitives.PopupPositioning;
+using Mjonir.Interactivity;
+using Mjonir.Media;
 
 namespace IntegrationTestApp.Pages;
 
@@ -18,7 +18,7 @@ public partial class WindowPage : UserControl
     }
 
     private Window Window => TopLevel.GetTopLevel(this) as Window ??
-        throw new AvaloniaInternalException("WindowPage is not attached to a Window.");
+        throw new MjonirInternalException("WindowPage is not attached to a Window.");
 
     private void ShowWindow_Click(object? sender, RoutedEventArgs e)
     {

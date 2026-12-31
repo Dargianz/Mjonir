@@ -1,7 +1,7 @@
 using System;
 using System.Runtime.InteropServices.JavaScript;
-using Avalonia.Platform;
-using Avalonia.Browser;
+using Mjonir.Platform;
+using Mjonir.Browser;
 
 using ControlCatalog.Pages;
 using System.Threading.Tasks;

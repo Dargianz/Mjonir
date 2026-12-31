@@ -1,7 +1,7 @@
-<Window xmlns="https://github.com/avaloniaui" MinWidth="500" MinHeight="300"
+<Window xmlns="https://github.com/Dargianz/Mjonir" MinWidth="500" MinHeight="300"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="ControlCatalog.DecoratedWindow"
-        Title="Avalonia Control Gallery"
+        Title="Mjonir Control Gallery"
         WindowDecorations="None" Name="Window">
         <NativeMenu.Menu>
     <NativeMenu>
@@ -13,7 +13,7 @@
               <NativeMenu/>
             </NativeMenuItem.Menu>
           </NativeMenuItem>
-          <NativeMenuItem Header="Quit Avalonia" Gesture="CMD+Q"/>
+          <NativeMenuItem Header="Quit Mjonir" Gesture="CMD+Q"/>
         </NativeMenu>
       </NativeMenuItem>
       <NativeMenuItem Header="Edit">

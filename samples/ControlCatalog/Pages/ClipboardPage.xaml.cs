@@ -1,17 +1,17 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.Notifications;
-using Avalonia.Input;
-using Avalonia.Input.Platform;
-using Avalonia.Interactivity;
-using Avalonia.Media;
-using Avalonia.Media.Imaging;
-using Avalonia.Platform;
-using Avalonia.Platform.Storage;
-using Avalonia.Threading;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Controls.Notifications;
+using Mjonir.Input;
+using Mjonir.Input.Platform;
+using Mjonir.Interactivity;
+using Mjonir.Media;
+using Mjonir.Media.Imaging;
+using Mjonir.Platform;
+using Mjonir.Platform.Storage;
+using Mjonir.Threading;
 
 namespace ControlCatalog.Pages
 {

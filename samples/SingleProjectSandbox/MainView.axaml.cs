@@ -1,7 +1,7 @@
 using System;
 using System.Windows.Input;
-using Avalonia.Controls;
-using Avalonia.Markup.Xaml;
+using Mjonir.Controls;
+using Mjonir.Markup.Xaml;
 
 namespace SingleProjectSandbox;
 

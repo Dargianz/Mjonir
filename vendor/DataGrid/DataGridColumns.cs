@@ -5,18 +5,18 @@
 
 #nullable disable
 
-using Avalonia.Controls.Utils;
-using Avalonia.Data;
-using Avalonia.Markup.Xaml.MarkupExtensions;
-using Avalonia.Utilities;
+using Mjonir.Controls.Utils;
+using Mjonir.Data;
+using Mjonir.Markup.Xaml.MarkupExtensions;
+using Mjonir.Utilities;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Diagnostics;
 using System.Reflection;
-using Avalonia.Layout;
+using Mjonir.Layout;
 
-namespace Avalonia.Controls
+namespace Mjonir.Controls
 {
 #if !DATAGRID_INTERNAL
     public

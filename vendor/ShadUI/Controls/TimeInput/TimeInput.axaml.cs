@@ -1,10 +1,10 @@
 ﻿using System;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.Metadata;
-using Avalonia.Controls.Primitives;
-using Avalonia.Data;
-using Avalonia.Interactivity;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Controls.Metadata;
+using Mjonir.Controls.Primitives;
+using Mjonir.Data;
+using Mjonir.Interactivity;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;
@@ -23,7 +23,7 @@ public class TimeInput : TemplatedControl
     ///     Defines the <see cref="Value" /> property.
     /// </summary>
     public static readonly StyledProperty<TimeSpan?> ValueProperty =
-        AvaloniaProperty.Register<TimeInput, TimeSpan?>(nameof(Value),
+        MjonirProperty.Register<TimeInput, TimeSpan?>(nameof(Value),
             defaultBindingMode: BindingMode.TwoWay, enableDataValidation: true);
 
     /// <summary>
@@ -39,7 +39,7 @@ public class TimeInput : TemplatedControl
     ///     Defines the <see cref="HourString" /> property.
     /// </summary>
     internal static readonly StyledProperty<string> HourStringProperty =
-        AvaloniaProperty.Register<TimeInput, string>(nameof(HourString), "00");
+        MjonirProperty.Register<TimeInput, string>(nameof(HourString), "00");
 
     /// <summary>
     ///     Gets or sets the string representation of the hours.
@@ -54,7 +54,7 @@ public class TimeInput : TemplatedControl
     ///     Defines the <see cref="MinuteString" /> property.
     /// </summary>
     internal static readonly StyledProperty<string> MinuteStringProperty =
-        AvaloniaProperty.Register<TimeInput, string>(nameof(MinuteString), "00");
+        MjonirProperty.Register<TimeInput, string>(nameof(MinuteString), "00");
 
     /// <summary>
     ///     Gets or sets the string representation of the minutes.
@@ -69,7 +69,7 @@ public class TimeInput : TemplatedControl
     ///     Defines the <see cref="SecondString" /> property.
     /// </summary>
     internal static readonly StyledProperty<string> SecondStringProperty =
-        AvaloniaProperty.Register<TimeInput, string>(nameof(SecondString), "00");
+        MjonirProperty.Register<TimeInput, string>(nameof(SecondString), "00");
 
     /// <summary>
     ///     Gets or sets the string representation of the seconds.
@@ -84,7 +84,7 @@ public class TimeInput : TemplatedControl
     ///     Defines the <see cref="ClockIdentifier" /> property.
     /// </summary>
     public static readonly StyledProperty<string> ClockIdentifierProperty =
-        AvaloniaProperty.Register<TimePicker, string>(nameof(ClockIdentifier), "12HourClock",
+        MjonirProperty.Register<TimePicker, string>(nameof(ClockIdentifier), "12HourClock",
             coerce: CoerceClockIdentifier);
 
     /// <summary>
@@ -103,7 +103,7 @@ public class TimeInput : TemplatedControl
     /// <param name="value">The value to coerce.</param>
     /// <returns>The coerced value.</returns>
     /// <exception cref="ArgumentException">Thrown when the clock identifier is invalid.</exception>
-    private static string CoerceClockIdentifier(AvaloniaObject sender, string value)
+    private static string CoerceClockIdentifier(MjonirObject sender, string value)
     {
         if (!(string.IsNullOrEmpty(value) || value == "12HourClock" || value == "24HourClock"))
         {
@@ -117,7 +117,7 @@ public class TimeInput : TemplatedControl
     ///     Defines the <see cref="UseSeconds" /> property.
     /// </summary>
     public static readonly StyledProperty<bool> UseSecondsProperty =
-        AvaloniaProperty.Register<TimeInput, bool>(nameof(UseSeconds));
+        MjonirProperty.Register<TimeInput, bool>(nameof(UseSeconds));
 
     /// <summary>
     ///     Gets or sets whether seconds should be displayed and editable.
@@ -132,7 +132,7 @@ public class TimeInput : TemplatedControl
     ///     Defines the <see cref="InputFocus" /> property.
     /// </summary>
     internal static readonly StyledProperty<bool> InputFocusProperty =
-        AvaloniaProperty.Register<TimeInput, bool>(nameof(InputFocus));
+        MjonirProperty.Register<TimeInput, bool>(nameof(InputFocus));
 
     /// <summary>
     ///     Gets or sets whether any part of the control has input focus.
@@ -284,7 +284,7 @@ public class TimeInput : TemplatedControl
     ///     Called when a property value changes. Handles updates to the time value and updates the display strings.
     /// </summary>
     /// <param name="e">Information about the property that changed.</param>
-    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs e)
+    protected override void OnPropertyChanged(MjonirPropertyChangedEventArgs e)
     {
         base.OnPropertyChanged(e);
 
@@ -295,7 +295,7 @@ public class TimeInput : TemplatedControl
         if (e.Property == SecondStringProperty) UpdateSecond(e);
     }
 
-    private void UpdateValue(AvaloniaPropertyChangedEventArgs args)
+    private void UpdateValue(MjonirPropertyChangedEventArgs args)
     {
         _updating = true;
 
@@ -334,7 +334,7 @@ public class TimeInput : TemplatedControl
         _updating = false;
     }
 
-    private void UpdateHour(AvaloniaPropertyChangedEventArgs args)
+    private void UpdateHour(MjonirPropertyChangedEventArgs args)
     {
         int.TryParse(args.GetNewValue<string>(), out var value);
 
@@ -345,7 +345,7 @@ public class TimeInput : TemplatedControl
         Value = new TimeSpan(value, Value?.Minutes ?? 0, Value?.Seconds ?? 0);
     }
 
-    private void UpdateMinute(AvaloniaPropertyChangedEventArgs args)
+    private void UpdateMinute(MjonirPropertyChangedEventArgs args)
     {
         var parsed = int.TryParse(args.GetNewValue<string>(), out var value);
 
@@ -354,7 +354,7 @@ public class TimeInput : TemplatedControl
         Value = new TimeSpan(Value?.Hours ?? 0, value, Value?.Seconds ?? 0);
     }
 
-    private void UpdateSecond(AvaloniaPropertyChangedEventArgs args)
+    private void UpdateSecond(MjonirPropertyChangedEventArgs args)
     {
         var parsed = int.TryParse(args.GetNewValue<string>(), out var value);
 
@@ -369,7 +369,7 @@ public class TimeInput : TemplatedControl
     /// <param name="property">The property that is being validated.</param>
     /// <param name="state">The current binding state.</param>
     /// <param name="error">The validation error, if any.</param>
-    protected override void UpdateDataValidation(AvaloniaProperty property, BindingValueType state, Exception? error)
+    protected override void UpdateDataValidation(MjonirProperty property, BindingValueType state, Exception? error)
     {
         base.UpdateDataValidation(property, state, error);
 

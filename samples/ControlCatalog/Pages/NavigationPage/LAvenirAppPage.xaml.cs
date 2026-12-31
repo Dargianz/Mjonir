@@ -1,16 +1,16 @@
 using System;
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
-using Avalonia;
-using Avalonia.Animation;
-using Avalonia.Controls;
-using Avalonia.Controls.Presenters;
-using Avalonia.Controls.Shapes;
-using Avalonia.Controls.Templates;
-using Avalonia.Interactivity;
-using Avalonia.Layout;
-using Avalonia.Media;
-using Avalonia.Styling;
+using Mjonir;
+using Mjonir.Animation;
+using Mjonir.Controls;
+using Mjonir.Controls.Presenters;
+using Mjonir.Controls.Shapes;
+using Mjonir.Controls.Templates;
+using Mjonir.Interactivity;
+using Mjonir.Layout;
+using Mjonir.Media;
+using Mjonir.Styling;
 
 namespace ControlCatalog.Pages;
 
@@ -46,7 +46,7 @@ public partial class LAvenirAppPage : UserControl
         UpdateInfoPanelVisibility();
     }
 
-    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    protected override void OnPropertyChanged(MjonirPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
         if (change.Property == BoundsProperty)

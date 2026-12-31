@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Avalonia.UnitTests;
+using Mjonir.UnitTests;
 using Xunit;
 
-namespace Avalonia.UnitTests.Helpers;
+namespace Mjonir.UnitTests.Helpers;
 
 static class ScopedSanityCheck
 {

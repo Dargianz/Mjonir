@@ -1,8 +1,8 @@
 using System;
 using System.Text;
 
-using Avalonia.Controls.Platform;
-using Avalonia.Platform;
+using Mjonir.Controls.Platform;
+using Mjonir.Platform;
 
 using ControlCatalog.Pages;
 

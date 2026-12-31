@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Avalonia.SourceGenerator
+namespace Mjonir.SourceGenerator
 {
     [AttributeUsage(AttributeTargets.Method, Inherited = false, AllowMultiple = true)]
     internal sealed class SubtypesFactoryAttribute : Attribute

@@ -1,8 +1,8 @@
-using global::Avalonia;
-using global::Avalonia.Controls;
-using global::Avalonia.Controls.ApplicationLifetimes;
-using global::Avalonia.Skia;
-using global::Avalonia.Win32;
+using global::Mjonir;
+using global::Mjonir.Controls;
+using global::Mjonir.Controls.ApplicationLifetimes;
+using global::Mjonir.Skia;
+using global::Mjonir.Win32;
 using WinUIApplication = Microsoft.UI.Xaml.Application;
 using LaunchActivatedEventArgs = Microsoft.UI.Xaml.LaunchActivatedEventArgs;
 using Window = Microsoft.UI.Xaml.Window;
@@ -22,7 +22,7 @@ namespace WinUIEmbedSample
 
         protected override void OnLaunched(LaunchActivatedEventArgs args)
         {
-            AppBuilder.Configure<AvaloniaApp>()
+            AppBuilder.Configure<MjonirApp>()
                 .UseWin32()
                 .UseSkia()
                 .UseHarfBuzz()

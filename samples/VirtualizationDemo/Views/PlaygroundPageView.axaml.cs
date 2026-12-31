@@ -1,10 +1,10 @@
 using System;
 using System.Linq;
 using System.Threading;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Markup.Xaml;
-using Avalonia.Threading;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Markup.Xaml;
+using Mjonir.Threading;
 
 namespace VirtualizationDemo.Views;
 

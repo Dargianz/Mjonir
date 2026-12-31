@@ -1,7 +1,7 @@
 namespace BuildTests
 
-open Avalonia.Controls
-open Avalonia.Markup.Xaml
+open Mjonir.Controls
+open Mjonir.Markup.Xaml
 
 type MainWindow() as this =
     inherit Window()
@@ -9,4 +9,4 @@ type MainWindow() as this =
     do this.InitializeComponent()
 
     member private this.InitializeComponent() =
-        AvaloniaXamlLoader.Load(this)
+        MjonirXamlLoader.Load(this)

@@ -5,12 +5,12 @@
 
 #nullable disable
 
-using Avalonia.Controls.Utils;
-using Avalonia.Data;
-using Avalonia.Interactivity;
-using Avalonia.Utilities;
+using Mjonir.Controls.Utils;
+using Mjonir.Data;
+using Mjonir.Interactivity;
+using Mjonir.Utilities;
 
-namespace Avalonia.Controls
+namespace Mjonir.Controls
 {
     internal class DataGridFillerColumn : DataGridColumn
     {

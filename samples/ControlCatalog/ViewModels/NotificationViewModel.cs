@@ -1,4 +1,4 @@
-﻿using Avalonia.Controls.Notifications;
+﻿using Mjonir.Controls.Notifications;
 using MiniMvvm;
 
 namespace ControlCatalog.ViewModels
@@ -13,24 +13,24 @@ namespace ControlCatalog.ViewModels
         {
             ShowCustomManagedNotificationCommand = MiniCommand.Create(() =>
             {
-                NotificationManager?.Show(new NotificationViewModel() { Title = "Hey There!", Message = "Did you know that Avalonia now supports Custom In-Window Notifications?" , NotificationManager = NotificationManager}, NotificationType.Warning);
+                NotificationManager?.Show(new NotificationViewModel() { Title = "Hey There!", Message = "Did you know that Mjonir now supports Custom In-Window Notifications?" , NotificationManager = NotificationManager}, NotificationType.Warning);
             });
 
             ShowManagedNotificationCommand = MiniCommand.Create(() =>
             {
                 var notificationType = (NotificationType)CurrentNotificationType;
                 CurrentNotificationType = (++CurrentNotificationType) % MaxNotificationType;
-                NotificationManager?.Show(new Avalonia.Controls.Notifications.Notification("Welcome", "Avalonia now supports Notifications.", notificationType));
+                NotificationManager?.Show(new Mjonir.Controls.Notifications.Notification("Welcome", "Mjonir now supports Notifications.", notificationType));
             });
 
             YesCommand = MiniCommand.Create(() =>
             {
-                NotificationManager?.Show(new Avalonia.Controls.Notifications.Notification("Avalonia Notifications", "Start adding notifications to your app today."));
+                NotificationManager?.Show(new Mjonir.Controls.Notifications.Notification("Mjonir Notifications", "Start adding notifications to your app today."));
             });
 
             NoCommand = MiniCommand.Create(() =>
             {
-                NotificationManager?.Show(new Avalonia.Controls.Notifications.Notification("Avalonia Notifications", "Start adding notifications to your app today. To find out more visit..."));
+                NotificationManager?.Show(new Mjonir.Controls.Notifications.Notification("Mjonir Notifications", "Start adding notifications to your app today. To find out more visit..."));
             });
         }
 

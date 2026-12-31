@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(AvsCurrentTargetFramework);$(AvsLegacyTargetFrameworks)</TargetFrameworks>
+    <RootNamespace>Mjonir</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="Markup\Parsers\Nodes\ExpressionGrammer" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Mjonir.Base\Mjonir.Base.csproj" />
+  </ItemGroup>
+  <Import Project="..\..\..\build\NullableEnable.props" />
+  <Import Project="..\..\..\build\DevAnalyzers.props" />
+  <Import Project="..\..\..\build\TrimmingEnable.props" />
+
+  <ItemGroup Label="InternalsVisibleTo">
+    <InternalsVisibleTo Include="Mjonir.Base.UnitTests, PublicKey=$(MjonirPublicKey)" />
+    <InternalsVisibleTo Include="Mjonir.Benchmarks, PublicKey=$(MjonirPublicKey)" />
+    <InternalsVisibleTo Include="Mjonir.Controls.UnitTests, PublicKey=$(MjonirPublicKey)" />
+    <InternalsVisibleTo Include="Mjonir.Designer.HostApp, PublicKey=$(MjonirPublicKey)" />
+    <InternalsVisibleTo Include="Mjonir.Markup.Xaml, PublicKey=$(MjonirPublicKey)" />
+    <InternalsVisibleTo Include="Mjonir.Markup.Xaml.Loader, PublicKey=$(MjonirPublicKey)" />
+    <InternalsVisibleTo Include="Mjonir.Markup.UnitTests, PublicKey=$(MjonirPublicKey)" />
+    <InternalsVisibleTo Include="Mjonir.Markup.Xaml.UnitTests, PublicKey=$(MjonirPublicKey)" />
+  </ItemGroup>
+</Project>

@@ -1,16 +1,16 @@
-namespace Avalonia.SourceGenerator.CompositionGenerator
+namespace Mjonir.SourceGenerator.CompositionGenerator
 {
     public partial class Generator
     {
         void GenerateAnimations()
         {
             var code = $@"using System.Numerics;
-using Avalonia.Rendering.Composition.Animations;
-using Avalonia.Rendering.Composition.Expressions;
+using Mjonir.Rendering.Composition.Animations;
+using Mjonir.Rendering.Composition.Expressions;
 
 // Special license applies <see href=""https://raw.githubusercontent.com/AvaloniaUI/Avalonia/master/src/Avalonia.Base/Rendering/Composition/License.md\"">License.md</see>
 
-namespace Avalonia.Rendering.Composition
+namespace Mjonir.Rendering.Composition
 {{
 ";
 
@@ -25,7 +25,7 @@ namespace Avalonia.Rendering.Composition
         {{
         }}
 
-        internal override IAnimationInstance CreateInstance(Avalonia.Rendering.Composition.Server.ServerObject targetObject, ExpressionVariant? finalValue)
+        internal override IAnimationInstance CreateInstance(Mjonir.Rendering.Composition.Server.ServerObject targetObject, ExpressionVariant? finalValue)
         {{
             return new KeyFrameAnimationInstance<{a.Type}>({name}Interpolator.Instance, _keyFrames.Snapshot(), CreateSnapshot(), 
                 finalValue?.CastOrDefault<{a.Type}>(), targetObject,
@@ -36,7 +36,7 @@ namespace Avalonia.Rendering.Composition
         private KeyFrames<{a.Type}> _keyFrames = new KeyFrames<{a.Type}>();
         private protected override IKeyFrames KeyFrames => _keyFrames;
 
-        public void InsertKeyFrame(float normalizedProgressKey, {a.Type} value, Avalonia.Animation.Easings.IEasing easingFunction)
+        public void InsertKeyFrame(float normalizedProgressKey, {a.Type} value, Mjonir.Animation.Easings.IEasing easingFunction)
         {{
             _keyFrames.Insert(normalizedProgressKey, value, easingFunction);
         }}

@@ -4,11 +4,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Security;
 using System.Threading.Tasks;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Dialogs;
-using Avalonia.Layout;
-using Avalonia.Platform.Storage;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Dialogs;
+using Mjonir.Layout;
+using Mjonir.Platform.Storage;
 
 namespace ControlCatalog.Pages
 {

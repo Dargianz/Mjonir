@@ -1,5 +1,5 @@
-using Avalonia.Controls;
-using Avalonia.Media.Imaging;
+using Mjonir.Controls;
+using Mjonir.Media.Imaging;
 using MiniMvvm;
 
 namespace ControlCatalog.ViewModels;

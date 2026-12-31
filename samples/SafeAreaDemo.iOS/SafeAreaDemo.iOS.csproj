@@ -8,6 +8,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\SafeAreaDemo\SafeAreaDemo.csproj" />
-    <ProjectReference Include="..\..\src\iOS\Avalonia.iOS\Avalonia.iOS.csproj" />
+    <ProjectReference Include="..\..\src\iOS\Mjonir.iOS\Mjonir.iOS.csproj" />
   </ItemGroup>
 </Project>

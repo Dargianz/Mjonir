@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
-using Avalonia;
-using Avalonia.Platform;
+using Mjonir;
+using Mjonir.Platform;
 using MiniMvvm;
 
 namespace ControlCatalog.ViewModels;
@@ -17,7 +17,7 @@ public class PlatformInformationViewModel : ViewModelBase
         *      - or RuntimeInformation ( https://learn.microsoft.com/en-us/dotnet/api/system.runtime.interopservices.runtimeinformation )
         */
         
-        var runtimeInfo = AvaloniaLocator.Current.GetService<IRuntimePlatform>()?.GetRuntimeInfo();
+        var runtimeInfo = MjonirLocator.Current.GetService<IRuntimePlatform>()?.GetRuntimeInfo();
 
         if (runtimeInfo is { } info)
         {

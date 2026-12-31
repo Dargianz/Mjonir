@@ -1,13 +1,13 @@
 using System;
 using System.Numerics;
 using System.Threading.Tasks;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.Metadata;
-using Avalonia.Controls.Primitives;
-using Avalonia.Input;
-using Avalonia.Rendering.Composition;
-using Avalonia.Threading;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Controls.Metadata;
+using Mjonir.Controls.Primitives;
+using Mjonir.Input;
+using Mjonir.Rendering.Composition;
+using Mjonir.Threading;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;
@@ -92,7 +92,7 @@ internal class Toast : ContentControl, IDisposable
     }
 
     public static readonly StyledProperty<Notification> NotificationProperty =
-        AvaloniaProperty.Register<Toast, Notification>(nameof(Notification));
+        MjonirProperty.Register<Toast, Notification>(nameof(Notification));
 
     public Notification Notification
     {
@@ -101,7 +101,7 @@ internal class Toast : ContentControl, IDisposable
     }
 
     public static readonly StyledProperty<string> TitleProperty =
-        AvaloniaProperty.Register<Toast, string>(nameof(Title));
+        MjonirProperty.Register<Toast, string>(nameof(Title));
 
     public string Title
     {
@@ -110,7 +110,7 @@ internal class Toast : ContentControl, IDisposable
     }
 
     public static readonly StyledProperty<bool> IsEmptyContentProperty =
-        AvaloniaProperty.Register<Toast, bool>(nameof(IsEmptyContent), true);
+        MjonirProperty.Register<Toast, bool>(nameof(IsEmptyContent), true);
 
     public bool IsEmptyContent
     {
@@ -119,7 +119,7 @@ internal class Toast : ContentControl, IDisposable
     }
 
     public static readonly StyledProperty<Action?> ActionProperty =
-        AvaloniaProperty.Register<Toast, Action?>(nameof(Action));
+        MjonirProperty.Register<Toast, Action?>(nameof(Action));
 
     public Action? Action
     {
@@ -128,7 +128,7 @@ internal class Toast : ContentControl, IDisposable
     }
 
     public static readonly StyledProperty<string> ActionLabelProperty =
-        AvaloniaProperty.Register<Toast, string>(nameof(ActionLabel));
+        MjonirProperty.Register<Toast, string>(nameof(ActionLabel));
 
     public string ActionLabel
     {
@@ -137,7 +137,7 @@ internal class Toast : ContentControl, IDisposable
     }
 
     public static readonly StyledProperty<bool> CanDismissByClickingProperty =
-        AvaloniaProperty.Register<Toast, bool>(nameof(CanDismissByClicking));
+        MjonirProperty.Register<Toast, bool>(nameof(CanDismissByClicking));
 
     public bool CanDismissByClicking
     {
@@ -175,14 +175,14 @@ internal class Toast : ContentControl, IDisposable
         _closeButton.Click += OnCloseButtonClick;
     }
 
-    private void OnActionButtonClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    private void OnActionButtonClick(object? sender, Mjonir.Interactivity.RoutedEventArgs e)
     {
         Action?.Invoke();
         Task.Delay(500).ContinueWith(_ => _manager?.Dismiss(this),
             TaskScheduler.FromCurrentSynchronizationContext());
     }
 
-    private void OnCloseButtonClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    private void OnCloseButtonClick(object? sender, Mjonir.Interactivity.RoutedEventArgs e)
     {
         _manager?.Dismiss(this);
     }
@@ -238,7 +238,7 @@ internal class Toast : ContentControl, IDisposable
         visual.StartAnimation("Offset", offsetAnimation);
     }
 
-    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    protected override void OnPropertyChanged(MjonirPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
         if (change.Property == ContentProperty) IsEmptyContent = Content == null;

@@ -1,8 +1,8 @@
 using System;
-using Avalonia.Automation;
-using Avalonia.Controls;
-using Avalonia.Controls.Embedding;
-using Avalonia.Interactivity;
+using Mjonir.Automation;
+using Mjonir.Controls;
+using Mjonir.Controls.Embedding;
+using Mjonir.Interactivity;
 using IntegrationTestApp.Embedding;
 using MonoMac.AppKit;
 using MonoMac.CoreGraphics;

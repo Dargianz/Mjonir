@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NComposition>
+    <Using>System.Numerics</Using>
+    <Using>Mjonir.Rendering.Composition.Server</Using>
+    <Using>Mjonir.Rendering.Composition.Transport</Using>
+    <Using>Mjonir.Rendering.Composition.Animations</Using>
+    
+    <Manual Name="Mjonir.Platform.IGeometryImpl" Passthrough="true"/>
+    <Manual Name="Mjonir.Media.ITransform" Passthrough="true"/>
+    <Manual Name="Mjonir.Media.IBrush" Passthrough="true"/>
+    <Manual Name="Mjonir.Media.IImmutableBrush" Passthrough="true"/>
+    <Manual Name="Mjonir.Media.IImmutableEffect" Passthrough="true"/>
+    <Manual Name="Mjonir.Media.Immutable.ImmutableDashStyle" Passthrough="true"/>
+    <Manual Name="object" Passthrough="true"/>
+    <Manual Name="CompositionSurface" />
+    <Manual Name="CompositionDrawingSurface" />
+    <Object Name="CompositionVisual" Abstract="true">
+        <Property Name="Root" Type="CompositionTarget?" Internal="true" />
+        <Property Name="Parent" Type="CompositionVisual?" Internal="true"  />
+        <Property Name="Visible" Type="bool" Animated="true" DefaultValue="true"/>
+        <Property Name="Opacity" Type="float" Animated="true" DefaultValue="1"/>
+        
+        <Property Name="Clip" Type="Mjonir.Platform.IGeometryImpl?" Internal="true" />
+        <Property Name="ClipToBounds" Type="bool" Animated="true" DefaultValue="true"/>
+        <Property Name="Offset" Type="Vector3D" Animated="true"/>
+        <Property Name="Translation" Type="Vector3D" Animated="true"/>
+        <Property Name="Size" Type="Vector" Animated="true"/>
+        <Property Name="AnchorPoint" Type="Vector" Animated="true"/>
+        <Property Name="CenterPoint" Type="Vector3D" Animated="true"/>
+        <Property Name="RotationAngle" Type="float" Animated="true"/>
+        <Property Name="Orientation" Type="Quaternion" DefaultValue="Quaternion.Identity" Animated="true"/>
+        <Property Name="Scale" Type="Vector3D" DefaultValue="new Mjonir.Vector3D(1, 1, 1)" Animated="true"/>
+        <Property Name="TransformMatrix" Type="Mjonir.Matrix" DefaultValue="Mjonir.Matrix.Identity" Animated="true" Internal="true"/>
+        <Property Name="AdornedVisual" Type="CompositionVisual?" Internal="true" />
+        <Property Name="AdornerIsClipped" Type="bool" Internal="true" />
+        <Property Name="OpacityMaskBrush" ClientName="OpacityMaskBrushTransportField" Type="Mjonir.Media.IBrush?" Private="true"  />
+        <Property Name="Effect" Type="Mjonir.Media.IImmutableEffect?" Internal="true" />
+        <Property Name="BackdropEffect" Type="Mjonir.Media.IImmutableEffect?" Internal="true" />
+        <Property Name="BackdropEffectBoundsSource" Type="Mjonir.Media.BackdropEffectBoundsSource" Internal="true" />
+        <Property Name="BackdropEffectCache" Type="CompositionBackdropEffectCache?" Internal="true" />
+        <Property Name="RenderOptions" Type="Mjonir.Media.RenderOptions" />
+        <Property Name="TextOptions" Type="Mjonir.Media.TextOptions" />
+        <Property Name="CacheMode" Type="CompositionCacheMode?" Internal="true" />
+    </Object>
+    <Object Name="CompositionContainerVisual" Inherits="CompositionVisual"/>
+    <Object Name="CompositionSolidColorVisual" Inherits="CompositionContainerVisual" ServerBase="ServerSizeDependantVisual">
+        <Property Name="Color" Type="Mjonir.Media.Color" Animated="true" />
+    </Object>
+    <Object Name="CompositionSurfaceVisual" Inherits="CompositionContainerVisual" ServerBase="ServerSizeDependantVisual">
+        <Property Name="Surface" Type="CompositionSurface?" />
+    </Object>
+    <Manual Name="CompositionDrawListVisual" />
+    <Object Name="CompositionExperimentalAcrylicVisual" Inherits="CompositionDrawListVisual"
+            Internal="true" CustomCtor="true" CustomServerCtor="true">
+        <Property Name="Material" Type="Mjonir.Media.ImmutableExperimentalAcrylicMaterial" />
+        <Property Name="CornerRadius" Type="CornerRadius" />
+    </Object>
+    <List Name="CompositionVisualCollection" ItemType="CompositionVisual" CustomCtor="true"/>
+    <Object Name="CompositionTarget" CustomServerCtor="true" Internal="true">
+        <Property Name="Root" Type="CompositionVisual?"/>
+        <Property Name="IsEnabled" Type="bool"/>
+        <Property Name="DebugOverlays" Type="RendererDebugOverlays"/>
+        <Property Name="LastLayoutPassTiming" Type="LayoutPassTiming" Internal="true"/>
+        <Property Name="Scaling" Type="double"/>
+        <Property Name="Size" Type="Size" />
+        <Property Name="TransparencyLevel" Type="CompositionTransparencyLevel" />
+        <Property Name="BackgroundColor" Type="Mjonir.Media.Color" />
+        <Property Name="PlatformSpecificSceneInfo" Type="object?" />
+    </Object>
+    <KeyFrameAnimation Name="Scalar" Type="float"/>
+    <KeyFrameAnimation Name="Double" Type="double"/>
+    <KeyFrameAnimation Name="Boolean" Type="bool"/>
+    <KeyFrameAnimation Name="Color" Type="Mjonir.Media.Color"/>
+    <KeyFrameAnimation Type="Vector"/>
+    <KeyFrameAnimation Type="Vector2"/>
+    <KeyFrameAnimation Type="Vector3"/>
+    <KeyFrameAnimation Type="Vector3D"/>
+    <KeyFrameAnimation Type="Vector4"/>
+    <KeyFrameAnimation Type="Quaternion"/>
+    <KeyFrameAnimation Name="RelativePoint" Type="Mjonir.RelativePoint"/>
+    <KeyFrameAnimation Name="RelativeScalar" Type="Mjonir.RelativeScalar"/>
+    <Object Name="CompositionSimpleTransform" Internal="true" ServerOnly="true" ServerBase="SimpleServerRenderResource">
+        <Property Name="Value" Type="Mjonir.Matrix" />
+    </Object>
+    <Object Name="CompositionSimplePen" Internal="true" ServerOnly="true" ServerBase="SimpleServerRenderResource">
+        <Property Name="Brush" Type="Mjonir.Media.IBrush?" />
+        <Property Name="DashStyle" Type="Mjonir.Media.Immutable.ImmutableDashStyle?" />
+        <Property Name="LineCap" Type="Mjonir.Media.PenLineCap" />
+        <Property Name="LineJoin" Type="Mjonir.Media.PenLineJoin" />
+        <Property Name="MiterLimit" Type="double" />
+        <Property Name="Thickness" Type="double" />
+    </Object>
+    <Object Name="CompositionSimpleGeometry" Internal="true" ServerOnly="true" ServerBase="SimpleServerRenderResource">
+        <Property Name="GeometryImpl" Type="Mjonir.Platform.IGeometryImpl?" />
+    </Object>
+    <Object Name="CompositionSimpleBrush" Internal="true" ServerOnly="true" ServerBase="SimpleServerRenderResource">
+        <Property Name="Opacity" Type="double" />
+        <Property Name="TransformOrigin" Type="RelativePoint" />
+        <Property Name="Transform" Type="Mjonir.Media.ITransform?" />
+        <Property Name="RelativeTransform" Type="Mjonir.Media.ITransform?" />
+    </Object>
+    <Object Name="CompositionSimpleSolidColorBrush" Internal="true" ServerOnly="true" ServerBase="ServerCompositionSimpleBrush">
+        <Property Name="Color" Type="Mjonir.Media.Color" />
+    </Object>
+    <Manual Name="CompositionSimpleGradientBrush" />
+    <Object Name="CompositionSimpleConicGradientBrush" Internal="true" ServerOnly="true" ServerBase="ServerCompositionSimpleGradientBrush">
+        <Property Name="Angle" Type="double" />
+        <Property Name="Center" Type="Mjonir.RelativePoint" />
+    </Object>
+    <Object Name="CompositionSimpleRadialGradientBrush" Internal="true" ServerOnly="true" ServerBase="ServerCompositionSimpleGradientBrush">
+        <Property Name="Center" Type="Mjonir.RelativePoint" />
+        <Property Name="GradientOrigin" Type="Mjonir.RelativePoint" />
+        <Property Name="RadiusX" Type="Mjonir.RelativeScalar" />
+        <Property Name="RadiusY" Type="Mjonir.RelativeScalar" />
+    </Object>
+    <Object Name="CompositionSimpleLinearGradientBrush" Internal="true" ServerOnly="true" ServerBase="ServerCompositionSimpleGradientBrush">
+        <Property Name="StartPoint" Type="Mjonir.RelativePoint" />
+        <Property Name="EndPoint" Type="Mjonir.RelativePoint" />
+    </Object>
+    <Object Name="CompositionSimpleTileBrush" Internal="true" ServerOnly="true" ServerBase="ServerCompositionSimpleBrush">
+        <Property Name="AlignmentX" Type="Mjonir.Media.AlignmentX" />
+        <Property Name="AlignmentY" Type="Mjonir.Media.AlignmentY" />
+        <Property Name="DestinationRect" Type="Mjonir.RelativeRect" />
+        <Property Name="SourceRect" Type="Mjonir.RelativeRect" />
+        <Property Name="Stretch" Type="Mjonir.Media.Stretch" />
+        <Property Name="TileMode" Type="Mjonir.Media.TileMode" />
+    </Object>
+    <Object Name="CompositionCacheMode" Internal="true">
+    </Object>
+    <Object Name="CompositionBitmapCache" Internal="true" Inherits="CompositionCacheMode">
+        <Property Name="RenderAtScale" Type="double" Animated="true" DefaultValue="1.0"/>
+        <Property Name="SnapsToDevicePixels" Type="bool" Animated="true" DefaultValue="false"/>
+        <Property Name="EnableClearType" Type="bool" Animated="true" DefaultValue="false"/>
+    </Object>
+    <Object Name="CompositionBackdropEffectCache" Internal="true">
+    </Object>
+    <Object Name="CompositionRetainedBackdropEffectCache" Internal="true" Inherits="CompositionBackdropEffectCache">
+    </Object>
+    <Object Name="CompositionVolatileBackdropEffectCache" Internal="true" Inherits="CompositionBackdropEffectCache">
+    </Object>
+    <Object Name="CompositionBrush" ServerBase="ServerRenderResource">
+        <Property Name="Opacity" Type="double" Animated="true" DefaultValue="1"/>
+        <Property Name="TransformOrigin" Type="RelativePoint" />
+        <Property Name="Transform" Type="Mjonir.Media.ITransform?" />
+        <Property Name="RelativeTransform" Type="Mjonir.Media.ITransform?" />
+    </Object>
+    <Object Name="CompositionSolidColorBrush" Inherits="CompositionBrush" ServerBase="ServerCompositionBrush">
+        <Property Name="Color" Type="Mjonir.Media.Color" Animated="true"/>
+    </Object>
+    <Manual Name="CompositionGradientBrush" />
+    <Object Name="CompositionConicGradientBrush" Inherits="CompositionGradientBrush" ServerBase="ServerCompositionGradientBrush">
+        <Property Name="Angle" Type="double" Animated="true"/>
+        <Property Name="Center" Type="Mjonir.RelativePoint"  Animated="true"/>
+    </Object>
+    <Object Name="CompositionRadialGradientBrush" Inherits="CompositionGradientBrush" ServerBase="ServerCompositionGradientBrush">
+        <Property Name="Center" Type="Mjonir.RelativePoint" Animated="true"/>
+        <Property Name="GradientOrigin" Type="Mjonir.RelativePoint"  Animated="true"/>
+        <Property Name="RadiusX" Type="Mjonir.RelativeScalar" Animated="true" DefaultValue="RelativeScalar.Middle"/>
+        <Property Name="RadiusY" Type="Mjonir.RelativeScalar" Animated="true" DefaultValue="RelativeScalar.Middle"/>
+    </Object>
+    <Object Name="CompositionLinearGradientBrush" Inherits="CompositionGradientBrush" ServerBase="ServerCompositionGradientBrush">
+        <Property Name="StartPoint" Type="Mjonir.RelativePoint" Animated="true"/>
+        <Property Name="EndPoint" Type="Mjonir.RelativePoint" Animated="true"/>
+    </Object>
+    <Object Name="CompositionTileBrush" Internal="true" ServerOnly="true" ServerBase="ServerCompositionBrush">
+        <Property Name="AlignmentX" Type="Mjonir.Media.AlignmentX" />
+        <Property Name="AlignmentY" Type="Mjonir.Media.AlignmentY" />
+        <Property Name="DestinationRect" Type="Mjonir.RelativeRect" />
+        <Property Name="SourceRect" Type="Mjonir.RelativeRect" />
+        <Property Name="Stretch" Type="Mjonir.Media.Stretch" />
+        <Property Name="TileMode" Type="Mjonir.Media.TileMode" />
+    </Object>
+    <Object Name="CompositionGradientStop" ServerBase="ServerRenderResource">
+        <Property Name="Color" Type="Mjonir.Media.Color" Animated="true"/>
+        <Property Name="Offset" Type="double" Animated="true"/>
+    </Object>
+</NComposition>

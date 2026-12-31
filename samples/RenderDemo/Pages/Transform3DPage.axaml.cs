@@ -1,6 +1,6 @@
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Markup.Xaml;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Markup.Xaml;
 using RenderDemo.ViewModels;
 
 namespace RenderDemo.Pages;
@@ -15,7 +15,7 @@ public class Transform3DPage : UserControl
 
     private void InitializeComponent()
     {
-        AvaloniaXamlLoader.Load(this);
+        MjonirXamlLoader.Load(this);
     }
 }
 

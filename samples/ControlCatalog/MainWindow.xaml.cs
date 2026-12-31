@@ -1,7 +1,7 @@
 using System;
 using System.Runtime.InteropServices;
-using Avalonia.Controls;
-using Avalonia.Input;
+using Mjonir.Controls;
+using Mjonir.Input;
 using ControlCatalog.ViewModels;
 
 namespace ControlCatalog
@@ -17,7 +17,7 @@ namespace ControlCatalog
             _recentMenu = ((NativeMenu.GetMenu(this)?.Items[0] as NativeMenuItem)?.Menu?.Items[2] as NativeMenuItem)?.Menu;
         }
 
-        public static string MenuQuitHeader => RuntimeInformation.IsOSPlatform(OSPlatform.OSX) ? "Quit Avalonia" : "E_xit";
+        public static string MenuQuitHeader => RuntimeInformation.IsOSPlatform(OSPlatform.OSX) ? "Quit Mjonir" : "E_xit";
 
         public static KeyGesture MenuQuitGesture => RuntimeInformation.IsOSPlatform(OSPlatform.OSX) ?
             new KeyGesture(Key.Q, KeyModifiers.Meta) :

@@ -32,7 +32,7 @@ jobs:
     env:
       SkipBuildingSamples: 'True'
       SkipBuildingTests: 'True'
-      ForcePackAvaloniaNative: 'True'
+      ForcePackMjonirNative: 'True'
     steps:
       - uses: actions/checkout@v7
         with:
@@ -64,12 +64,12 @@ jobs:
           global-json-file: global.json
       - shell: bash
         run: >-
-          dotnet pack src/Avalonia.Native/Avalonia.Native.csproj -c Release
+          dotnet pack src/Mjonir.Native/Mjonir.Native.csproj -c Release
           -p:PackageVersion="$BUNDLE_VERSION" -o artifacts/mac-native
       - uses: actions/upload-artifact@v7
         with:
           name: mac-native-package
-          path: artifacts/mac-native/Avalonia.Native.*.nupkg
+          path: artifacts/mac-native/Mjonir.Native.*.nupkg
           if-no-files-found: error
 
   bundle:
@@ -102,7 +102,7 @@ jobs:
           INCLUDE_MACOS: ${{ inputs.include_macos }}
         run: |
           if [[ "$INCLUDE_MACOS" == 'true' ]]; then
-            packages=(artifacts/mac-native/Avalonia.Native.*.nupkg)
+            packages=(artifacts/mac-native/Mjonir.Native.*.nupkg)
             test "${#packages[@]}" -eq 1
             test -f "${packages[0]}"
             export MjonirMacNativePackage="${packages[0]}"

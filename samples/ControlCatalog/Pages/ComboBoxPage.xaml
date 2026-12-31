@@ -1,6 +1,6 @@
 <ContentPage
     x:Class="ControlCatalog.Pages.ComboBoxPage"
-    xmlns="https://github.com/avaloniaui"
+    xmlns="https://github.com/Dargianz/Mjonir"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:col="using:System.Collections"
     xmlns:sys="using:System"

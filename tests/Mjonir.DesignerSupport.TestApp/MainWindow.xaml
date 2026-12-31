@@ -1,0 +1,6 @@
+﻿<Window xmlns="https://github.com/Dargianz/Mjonir"
+        Title="TESTAPP"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Mjonir.DesignerSupport.TestApp.MainWindow">
+    <Button/>
+</Window>

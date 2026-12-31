@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Runtime.CompilerServices;
-using Avalonia;
-using Avalonia.Rendering.Composition;
-using Avalonia.VisualTree;
+using Mjonir;
+using Mjonir.Rendering.Composition;
+using Mjonir.VisualTree;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;

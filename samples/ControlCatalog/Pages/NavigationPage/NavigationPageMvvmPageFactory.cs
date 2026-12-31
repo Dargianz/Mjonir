@@ -1,9 +1,9 @@
 using System;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.Templates;
-using Avalonia.Layout;
-using Avalonia.Media;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Controls.Templates;
+using Mjonir.Layout;
+using Mjonir.Media;
 using MiniMvvm;
 
 namespace ControlCatalog.Pages

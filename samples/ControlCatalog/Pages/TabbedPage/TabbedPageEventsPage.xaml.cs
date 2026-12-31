@@ -1,8 +1,8 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Avalonia.Controls;
-using Avalonia.Interactivity;
+using Mjonir.Controls;
+using Mjonir.Interactivity;
 
 namespace ControlCatalog.Pages
 {
@@ -28,8 +28,8 @@ namespace ControlCatalog.Pages
                     Content = new TextBlock
                     {
                         Text = $"{name} tab content",
-                        HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
-                        VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
+                        HorizontalAlignment = Mjonir.Layout.HorizontalAlignment.Center,
+                        VerticalAlignment = Mjonir.Layout.VerticalAlignment.Center,
                         FontSize = 18,
                         Opacity = 0.7
                     }

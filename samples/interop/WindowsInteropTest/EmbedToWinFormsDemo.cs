@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Windows.Forms;
 using ControlCatalog;
-using AvaloniaButton = Avalonia.Controls.Button;
-using AvaloniaStackPanel = Avalonia.Controls.StackPanel;
-using AvaloniaTextBox = Avalonia.Controls.TextBox;
-using AvaloniaWindow = Avalonia.Controls.Window;
+using MjonirButton = Mjonir.Controls.Button;
+using MjonirStackPanel = Mjonir.Controls.StackPanel;
+using MjonirTextBox = Mjonir.Controls.TextBox;
+using MjonirWindow = Mjonir.Controls.Window;
 
 namespace WindowsInteropTest
 {
@@ -18,16 +18,16 @@ namespace WindowsInteropTest
 
         private void OpenWindowButton_Click(object sender, EventArgs e)
         {
-            var window = new AvaloniaWindow
+            var window = new MjonirWindow
             {
                 Width = 300,
                 Height = 300,
-                Content = new AvaloniaStackPanel
+                Content = new MjonirStackPanel
                 {
                     Children =
                     {
-                        new AvaloniaButton { Content = "Button" },
-                        new AvaloniaTextBox { Text = "Text" }
+                        new MjonirButton { Content = "Button" },
+                        new MjonirTextBox { Text = "Text" }
                     }
                 }
             };

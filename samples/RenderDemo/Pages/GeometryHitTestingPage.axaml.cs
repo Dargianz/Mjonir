@@ -1,11 +1,11 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.Shapes;
-using Avalonia.Input;
-using Avalonia.Markup.Xaml;
-using Avalonia.Media;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Controls.Shapes;
+using Mjonir.Input;
+using Mjonir.Markup.Xaml;
+using Mjonir.Media;
 
 namespace RenderDemo.Pages;
 
@@ -47,7 +47,7 @@ public class GeometryHitTestingPage : UserControl
 
     private void InitializeComponent()
     {
-        AvaloniaXamlLoader.Load(this);
+        MjonirXamlLoader.Load(this);
     }
 
     private Geometry CreateProbeGeometry()

@@ -5,16 +5,16 @@
 
 #nullable disable
 
-using Avalonia.Controls.Metadata;
-using Avalonia.Controls.Mixins;
-using Avalonia.Controls.Primitives;
-using Avalonia.Input;
-using Avalonia.Media;
+using Mjonir.Controls.Metadata;
+using Mjonir.Controls.Mixins;
+using Mjonir.Controls.Primitives;
+using Mjonir.Input;
+using Mjonir.Media;
 using System;
-using Avalonia.Controls.Utils;
-using Avalonia.LogicalTree;
+using Mjonir.Controls.Utils;
+using Mjonir.LogicalTree;
 
-namespace Avalonia.Controls
+namespace Mjonir.Controls
 {
     [TemplatePart(DATAGRIDROWGROUPHEADER_expanderButton,      typeof(ToggleButton))]
     [TemplatePart(DATAGRIDROWGROUPHEADER_indentSpacer,        typeof(Control))]
@@ -43,7 +43,7 @@ namespace Avalonia.Controls
         private double _totalIndent;
 
         public static readonly StyledProperty<bool> IsItemCountVisibleProperty =
-            AvaloniaProperty.Register<DataGridRowGroupHeader, bool>(nameof(IsItemCountVisible));
+            MjonirProperty.Register<DataGridRowGroupHeader, bool>(nameof(IsItemCountVisible));
 
         /// <summary>
         /// Gets or sets a value that indicates whether the item count is visible.
@@ -56,7 +56,7 @@ namespace Avalonia.Controls
 
 
         public static readonly StyledProperty<string> ItemCountFormatProperty =
-            AvaloniaProperty.Register<DataGridRowGroupHeader, string>(nameof(ItemCountFormat));
+            MjonirProperty.Register<DataGridRowGroupHeader, string>(nameof(ItemCountFormat));
 
         /// <summary>
         /// Gets or sets a value that indicates number format of items count
@@ -69,10 +69,10 @@ namespace Avalonia.Controls
 
 
         public static readonly StyledProperty<string> PropertyNameProperty =
-            AvaloniaProperty.Register<DataGridRowGroupHeader, string>(nameof(PropertyName));
+            MjonirProperty.Register<DataGridRowGroupHeader, string>(nameof(PropertyName));
 
         /// <summary>
-        /// Gets or sets the name of the property that this <see cref="T:Avalonia.Controls.DataGrid" /> row is bound to.
+        /// Gets or sets the name of the property that this <see cref="T:Mjonir.Controls.DataGrid" /> row is bound to.
         /// </summary>
         public string PropertyName
         {
@@ -81,7 +81,7 @@ namespace Avalonia.Controls
         }
 
         public static readonly StyledProperty<bool> IsPropertyNameVisibleProperty =
-            AvaloniaProperty.Register<DataGridRowGroupHeader, bool>(nameof(IsPropertyNameVisible));
+            MjonirProperty.Register<DataGridRowGroupHeader, bool>(nameof(IsPropertyNameVisible));
 
         /// <summary>
         /// Gets or sets a value that indicates whether the property name is visible.
@@ -93,7 +93,7 @@ namespace Avalonia.Controls
         }
 
         public static readonly StyledProperty<double> SublevelIndentProperty =
-            AvaloniaProperty.Register<DataGridRowGroupHeader, double>(
+            MjonirProperty.Register<DataGridRowGroupHeader, double>(
                 nameof(SublevelIndent),
                 defaultValue: DataGrid.DATAGRID_defaultRowGroupSublevelIndent,
                 validate: IsValidSublevelIndent);
@@ -105,7 +105,7 @@ namespace Avalonia.Controls
 
         /// <summary>
         /// Gets or sets a value that indicates the amount that the
-        /// children of the <see cref="T:Avalonia.Controls.RowGroupHeader" /> are indented.
+        /// children of the <see cref="T:Mjonir.Controls.RowGroupHeader" /> are indented.
         /// </summary>
         public double SublevelIndent
         {
@@ -113,7 +113,7 @@ namespace Avalonia.Controls
             set { SetValue(SublevelIndentProperty, value); }
         }
 
-        private void OnSublevelIndentChanged(AvaloniaPropertyChangedEventArgs e)
+        private void OnSublevelIndentChanged(MjonirPropertyChangedEventArgs e)
         {
             if (OwningGrid != null)
             {

@@ -1,6 +1,6 @@
-using Avalonia;
-using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Markup.Xaml;
+using Mjonir;
+using Mjonir.Controls.ApplicationLifetimes;
+using Mjonir.Markup.Xaml;
 using SafeAreaDemo.ViewModels;
 using SafeAreaDemo.Views;
 
@@ -10,7 +10,7 @@ namespace SafeAreaDemo
     {
         public override void Initialize()
         {
-            AvaloniaXamlLoader.Load(this);
+            MjonirXamlLoader.Load(this);
         }
 
         public override void OnFrameworkInitializationCompleted()

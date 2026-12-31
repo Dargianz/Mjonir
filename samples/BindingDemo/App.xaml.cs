@@ -1,6 +1,6 @@
-using Avalonia;
-using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Markup.Xaml;
+using Mjonir;
+using Mjonir.Controls.ApplicationLifetimes;
+using Mjonir.Markup.Xaml;
 
 namespace BindingDemo
 {
@@ -8,7 +8,7 @@ namespace BindingDemo
     {
         public override void Initialize()
         {
-            AvaloniaXamlLoader.Load(this);
+            MjonirXamlLoader.Load(this);
         }
 
         public override void OnFrameworkInitializationCompleted()
@@ -19,9 +19,9 @@ namespace BindingDemo
         }
 
         public static int Main(string[] args)
-            => BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+            => BuildMjonirApp().StartWithClassicDesktopLifetime(args);
 
-        public static AppBuilder BuildAvaloniaApp()
+        public static AppBuilder BuildMjonirApp()
           => AppBuilder.Configure<App>()
                 .UsePlatformDetect()
                 .WithDataAnnotationsValidation()

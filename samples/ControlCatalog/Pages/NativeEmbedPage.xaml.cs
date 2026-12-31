@@ -1,9 +1,9 @@
 using System;
 using System.Threading.Tasks;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Interactivity;
-using Avalonia.Platform;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Interactivity;
+using Mjonir.Platform;
 
 namespace ControlCatalog.Pages
 {
@@ -31,7 +31,7 @@ namespace ControlCatalog.Pages
             }.Open((Control)sender);
         }
 
-        protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+        protected override void OnPropertyChanged(MjonirPropertyChangedEventArgs change)
         {
             base.OnPropertyChanged(change);
 

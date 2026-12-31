@@ -12,8 +12,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\Avalonia.X11\Avalonia.X11.csproj"/>
-    <ProjectReference Include="../../src/HarfBuzz/Avalonia.HarfBuzz/Avalonia.HarfBuzz.csproj"/>
+    <ProjectReference Include="..\..\src\Mjonir.X11\Mjonir.X11.csproj"/>
+    <ProjectReference Include="../../src/HarfBuzz/Mjonir.HarfBuzz/Mjonir.HarfBuzz.csproj"/>
 
     <ProjectReference Include="..\ControlCatalog\ControlCatalog.csproj"/>
   </ItemGroup>

@@ -1,8 +1,8 @@
 using System;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Input;
-using Avalonia.Interactivity;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Input;
+using Mjonir.Interactivity;
 
 namespace ControlCatalog.Pages
 {
@@ -29,7 +29,7 @@ namespace ControlCatalog.Pages
             UpdateInfoPanelVisibility();
         }
 
-        protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+        protected override void OnPropertyChanged(MjonirPropertyChangedEventArgs change)
         {
             base.OnPropertyChanged(change);
             if (change.Property == BoundsProperty)

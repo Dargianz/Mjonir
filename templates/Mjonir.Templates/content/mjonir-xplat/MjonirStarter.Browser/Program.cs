@@ -1,6 +1,6 @@
 using System.Threading.Tasks;
-using Avalonia;
-using Avalonia.Browser;
+using Mjonir;
+using Mjonir.Browser;
 
 namespace MjonirStarter.Browser;
 

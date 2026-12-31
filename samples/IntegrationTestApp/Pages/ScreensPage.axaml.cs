@@ -1,9 +1,9 @@
 using System;
 using System.Globalization;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Interactivity;
-using Avalonia.Platform;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Interactivity;
+using Mjonir.Platform;
 
 namespace IntegrationTestApp.Pages;
 
@@ -22,7 +22,7 @@ public partial class ScreensPage : UserControl
     private void OnAttachedToVisualTree(object? sender, VisualTreeAttachmentEventArgs e)
     {
         _lastWindow = TopLevel.GetTopLevel(this) as Window ??
-                      throw new AvaloniaInternalException("ScreensPage is not attached to a Window.");
+                      throw new MjonirInternalException("ScreensPage is not attached to a Window.");
         _lastWindow.Screens.Changed += OnScreenChanged;
 
         _onScreenChangedCounter = 0;
@@ -44,7 +44,7 @@ public partial class ScreensPage : UserControl
     private void ScreenRefresh_Click(object? sender, RoutedEventArgs e)
     {
         var window = TopLevel.GetTopLevel(this) as Window ??
-            throw new AvaloniaInternalException("ScreensPage is not attached to a Window.");
+            throw new MjonirInternalException("ScreensPage is not attached to a Window.");
         var lastScreen = _lastScreen;
         var screen = _lastScreen = window.Screens.ScreenFromWindow(window);
         ScreenName.Text = screen?.DisplayName;

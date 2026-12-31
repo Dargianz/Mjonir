@@ -5,16 +5,16 @@
 
 #nullable disable
 
-using Avalonia.Automation;
-using Avalonia.Controls.Metadata;
-using Avalonia.Input;
-using Avalonia.Media;
+using Mjonir.Automation;
+using Mjonir.Controls.Metadata;
+using Mjonir.Input;
+using Mjonir.Media;
 using System.Diagnostics;
 
-namespace Avalonia.Controls.Primitives
+namespace Mjonir.Controls.Primitives
 {
     /// <summary>
-    /// Represents an individual <see cref="T:Avalonia.Controls.DataGrid" /> row header. 
+    /// Represents an individual <see cref="T:Mjonir.Controls.DataGrid" /> row header.
     /// </summary>
     [TemplatePart(DATAGRIDROWHEADER_elementRootName, typeof(Control))]
     [PseudoClasses(":invalid", ":selected", ":editing", ":current")]
@@ -27,7 +27,7 @@ namespace Avalonia.Controls.Primitives
         private Control _rootElement;
 
         public static readonly StyledProperty<IBrush> SeparatorBrushProperty =
-            AvaloniaProperty.Register<DataGridRowHeader, IBrush>(nameof(SeparatorBrush));
+            MjonirProperty.Register<DataGridRowHeader, IBrush>(nameof(SeparatorBrush));
 
         public IBrush SeparatorBrush
         {
@@ -36,7 +36,7 @@ namespace Avalonia.Controls.Primitives
         }
 
         public static readonly StyledProperty<bool> AreSeparatorsVisibleProperty =
-            AvaloniaProperty.Register<DataGridRowHeader, bool>(
+            MjonirProperty.Register<DataGridRowHeader, bool>(
                 nameof(AreSeparatorsVisible));
 
         /// <summary>
@@ -49,7 +49,7 @@ namespace Avalonia.Controls.Primitives
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="T:Avalonia.Controls.Primitives.DataGridRowHeader" /> class. 
+        /// Initializes a new instance of the <see cref="T:Mjonir.Controls.Primitives.DataGridRowHeader" /> class.
         /// </summary>
         public DataGridRowHeader()
         {
@@ -116,13 +116,13 @@ namespace Avalonia.Controls.Primitives
         } 
 
         /// <summary>
-        /// Measures the children of a <see cref="T:Avalonia.Controls.Primitives.DataGridRowHeader" /> to prepare for arranging them during the <see cref="M:System.Windows.FrameworkElement.ArrangeOverride(System.Windows.Size)" /> pass.
+        /// Measures the children of a <see cref="T:Mjonir.Controls.Primitives.DataGridRowHeader" /> to prepare for arranging them during the <see cref="M:System.Windows.FrameworkElement.ArrangeOverride(System.Windows.Size)" /> pass.
         /// </summary>
         /// <param name="availableSize">
         /// The available size that this element can give to child elements. Indicates an upper limit that child elements should not exceed.
         /// </param>
         /// <returns>
-        /// The size that the <see cref="T:Avalonia.Controls.Primitives.DataGridRowHeader" /> determines it needs during layout, based on its calculations of child object allocated sizes.
+        /// The size that the <see cref="T:Mjonir.Controls.Primitives.DataGridRowHeader" /> determines it needs during layout, based on its calculations of child object allocated sizes.
         /// </returns>
         protected override Size MeasureOverride(Size availableSize)
         {

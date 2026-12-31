@@ -14,25 +14,25 @@ using System.ComponentModel.DataAnnotations;
 using System.Diagnostics;
 using System.Linq;
 using System.Text;
-using Avalonia.Automation.Peers;
-using Avalonia.Collections;
-using Avalonia.Controls.Automation.Peers;
-using Avalonia.Controls.Metadata;
-using Avalonia.Controls.Primitives;
-using Avalonia.Controls.Templates;
-using Avalonia.Controls.Utils;
-using Avalonia.Data;
-using Avalonia.Input;
-using Avalonia.Input.Platform;
-using Avalonia.Interactivity;
-using Avalonia.Layout;
-using Avalonia.Media;
-using Avalonia.Reactive;
-using Avalonia.Styling;
-using Avalonia.Utilities;
-using Avalonia.VisualTree;
+using Mjonir.Automation.Peers;
+using Mjonir.Collections;
+using Mjonir.Controls.Automation.Peers;
+using Mjonir.Controls.Metadata;
+using Mjonir.Controls.Primitives;
+using Mjonir.Controls.Templates;
+using Mjonir.Controls.Utils;
+using Mjonir.Data;
+using Mjonir.Input;
+using Mjonir.Input.Platform;
+using Mjonir.Interactivity;
+using Mjonir.Layout;
+using Mjonir.Media;
+using Mjonir.Reactive;
+using Mjonir.Styling;
+using Mjonir.Utilities;
+using Mjonir.VisualTree;
 
-namespace Avalonia.Controls
+namespace Mjonir.Controls
 {
     /// <summary>
     /// Displays data in a customizable grid.
@@ -161,7 +161,7 @@ namespace Avalonia.Controls
         /// Identifies the CanUserReorderColumns dependency property.
         /// </summary>
         public static readonly StyledProperty<bool> CanUserReorderColumnsProperty =
-            AvaloniaProperty.Register<DataGrid, bool>(nameof(CanUserReorderColumns));
+            MjonirProperty.Register<DataGrid, bool>(nameof(CanUserReorderColumns));
 
         /// <summary>
         /// Gets or sets a value that indicates whether the user can change
@@ -177,7 +177,7 @@ namespace Avalonia.Controls
         /// Identifies the CanUserResizeColumns dependency property.
         /// </summary>
         public static readonly StyledProperty<bool> CanUserResizeColumnsProperty =
-            AvaloniaProperty.Register<DataGrid, bool>(nameof(CanUserResizeColumns));
+            MjonirProperty.Register<DataGrid, bool>(nameof(CanUserResizeColumns));
 
         /// <summary>
         /// Gets or sets a value that indicates whether the user can adjust column widths using the mouse.
@@ -192,7 +192,7 @@ namespace Avalonia.Controls
         /// Identifies the CanUserSortColumns dependency property.
         /// </summary>
         public static readonly StyledProperty<bool> CanUserSortColumnsProperty =
-            AvaloniaProperty.Register<DataGrid, bool>(nameof(CanUserSortColumns), true);
+            MjonirProperty.Register<DataGrid, bool>(nameof(CanUserSortColumns), true);
 
         /// <summary>
         /// Gets or sets a value that indicates whether the user can sort columns by clicking the column header.
@@ -207,7 +207,7 @@ namespace Avalonia.Controls
         /// Identifies the ColumnHeaderHeight dependency property.
         /// </summary>
         public static readonly StyledProperty<double> ColumnHeaderHeightProperty =
-            AvaloniaProperty.Register<DataGrid, double>(
+            MjonirProperty.Register<DataGrid, double>(
                 nameof(ColumnHeaderHeight),
                 defaultValue: double.NaN,
                 validate: IsValidColumnHeaderHeight);
@@ -231,13 +231,13 @@ namespace Avalonia.Controls
         /// Identifies the ColumnWidth dependency property.
         /// </summary>
         public static readonly StyledProperty<DataGridLength> ColumnWidthProperty =
-            AvaloniaProperty.Register<DataGrid, DataGridLength>(nameof(ColumnWidth), defaultValue: DataGridLength.Auto);
+            MjonirProperty.Register<DataGrid, DataGridLength>(nameof(ColumnWidth), defaultValue: DataGridLength.Auto);
 
         /// <summary>
         /// Identifies the <see cref="RowTheme"/> dependency property.
         /// </summary>
         public static readonly StyledProperty<ControlTheme> RowThemeProperty =
-            AvaloniaProperty.Register<DataGrid, ControlTheme>(nameof(RowTheme));
+            MjonirProperty.Register<DataGrid, ControlTheme>(nameof(RowTheme));
 
         /// <summary>
         /// Gets or sets the theme applied to all rows.
@@ -252,7 +252,7 @@ namespace Avalonia.Controls
         /// Identifies the <see cref="CellTheme"/> dependency property.
         /// </summary>
         public static readonly StyledProperty<ControlTheme> CellThemeProperty =
-            AvaloniaProperty.Register<DataGrid, ControlTheme>(nameof(CellTheme));
+            MjonirProperty.Register<DataGrid, ControlTheme>(nameof(CellTheme));
 
         /// <summary>
         /// Gets or sets the theme applied to all cells.
@@ -267,7 +267,7 @@ namespace Avalonia.Controls
         /// Identifies the <see cref="ColumnHeaderTheme"/> dependency property.
         /// </summary>
         public static readonly StyledProperty<ControlTheme> ColumnHeaderThemeProperty =
-            AvaloniaProperty.Register<DataGrid, ControlTheme>(nameof(ColumnHeaderTheme));
+            MjonirProperty.Register<DataGrid, ControlTheme>(nameof(ColumnHeaderTheme));
 
         /// <summary>
         /// Gets or sets the theme applied to all column headers.
@@ -282,7 +282,7 @@ namespace Avalonia.Controls
         /// Identifies the <see cref="RowGroupTheme"/> dependency property.
         /// </summary>
         public static readonly StyledProperty<ControlTheme> RowGroupThemeProperty =
-            AvaloniaProperty.Register<DataGrid, ControlTheme>(nameof(RowGroupTheme));
+            MjonirProperty.Register<DataGrid, ControlTheme>(nameof(RowGroupTheme));
 
         /// <summary>
         /// Gets or sets the theme applied to all row groups.
@@ -303,7 +303,7 @@ namespace Avalonia.Controls
         }
 
         public static readonly StyledProperty<int> FrozenColumnCountProperty =
-            AvaloniaProperty.Register<DataGrid, int>(
+            MjonirProperty.Register<DataGrid, int>(
                 nameof(FrozenColumnCount),
                 validate: ValidateFrozenColumnCount);
 
@@ -319,7 +319,7 @@ namespace Avalonia.Controls
         private static bool ValidateFrozenColumnCount(int value) => value >= 0;
 
         public static readonly StyledProperty<DataGridGridLinesVisibility> GridLinesVisibilityProperty =
-            AvaloniaProperty.Register<DataGrid, DataGridGridLinesVisibility>(nameof(GridLinesVisibility));
+            MjonirProperty.Register<DataGrid, DataGridGridLinesVisibility>(nameof(GridLinesVisibility));
 
         /// <summary>
         /// Gets or sets a value that indicates which grid lines separating inner cells are shown.
@@ -331,7 +331,7 @@ namespace Avalonia.Controls
         }
 
         public static readonly StyledProperty<DataGridHeadersVisibility> HeadersVisibilityProperty =
-            AvaloniaProperty.Register<DataGrid, DataGridHeadersVisibility>(nameof(HeadersVisibility));
+            MjonirProperty.Register<DataGrid, DataGridHeadersVisibility>(nameof(HeadersVisibility));
 
         /// <summary>
         /// Gets or sets a value that indicates the visibility of row and column headers.
@@ -343,7 +343,7 @@ namespace Avalonia.Controls
         }
 
         public static readonly StyledProperty<IBrush> HorizontalGridLinesBrushProperty =
-            AvaloniaProperty.Register<DataGrid, IBrush>(nameof(HorizontalGridLinesBrush));
+            MjonirProperty.Register<DataGrid, IBrush>(nameof(HorizontalGridLinesBrush));
 
         /// <summary>
         /// Gets or sets the <see cref="T:System.Windows.Media.Brush" /> that is used to paint grid lines separating rows.
@@ -355,7 +355,7 @@ namespace Avalonia.Controls
         }
 
         public static readonly StyledProperty<ScrollBarVisibility> HorizontalScrollBarVisibilityProperty =
-            AvaloniaProperty.Register<DataGrid, ScrollBarVisibility>(nameof(HorizontalScrollBarVisibility));
+            MjonirProperty.Register<DataGrid, ScrollBarVisibility>(nameof(HorizontalScrollBarVisibility));
 
         /// <summary>
         /// Gets or sets a value that indicates how the horizontal scroll bar is displayed.
@@ -367,7 +367,7 @@ namespace Avalonia.Controls
         }
 
         public static readonly StyledProperty<bool> IsReadOnlyProperty =
-            AvaloniaProperty.Register<DataGrid, bool>(nameof(IsReadOnly));
+            MjonirProperty.Register<DataGrid, bool>(nameof(IsReadOnly));
 
         /// <summary>
         /// Gets or sets a value that indicates whether the user can edit the values in the control.
@@ -379,7 +379,7 @@ namespace Avalonia.Controls
         }
 
         public static readonly StyledProperty<bool> AreRowGroupHeadersFrozenProperty =
-            AvaloniaProperty.Register<DataGrid, bool>(
+            MjonirProperty.Register<DataGrid, bool>(
                 nameof(AreRowGroupHeadersFrozen),
                 defaultValue: true);
 
@@ -393,7 +393,7 @@ namespace Avalonia.Controls
             set { SetValue(AreRowGroupHeadersFrozenProperty, value); }
         }
 
-        private void OnAreRowGroupHeadersFrozenChanged(AvaloniaPropertyChangedEventArgs e)
+        private void OnAreRowGroupHeadersFrozenChanged(MjonirPropertyChangedEventArgs e)
         {
             var value = (bool)e.NewValue;
             ProcessFrozenColumnCount();
@@ -432,7 +432,7 @@ namespace Avalonia.Controls
         private bool _isValid = true;
 
         public static readonly DirectProperty<DataGrid, bool> IsValidProperty =
-            AvaloniaProperty.RegisterDirect<DataGrid, bool>(
+            MjonirProperty.RegisterDirect<DataGrid, bool>(
                 nameof(IsValid),
                 o => o.IsValid);
 
@@ -447,7 +447,7 @@ namespace Avalonia.Controls
         }
 
         public static readonly StyledProperty<double> MaxColumnWidthProperty =
-            AvaloniaProperty.Register<DataGrid, double>(
+            MjonirProperty.Register<DataGrid, double>(
                 nameof(MaxColumnWidth),
                 defaultValue: DATAGRID_defaultMaxColumnWidth,
                 validate: IsValidColumnWidth);
@@ -458,7 +458,7 @@ namespace Avalonia.Controls
         }
 
         /// <summary>
-        /// Gets or sets the maximum width of columns in the <see cref="T:Avalonia.Controls.DataGrid" /> .
+        /// Gets or sets the maximum width of columns in the <see cref="T:Mjonir.Controls.DataGrid" /> .
         /// </summary>
         public double MaxColumnWidth
         {
@@ -467,7 +467,7 @@ namespace Avalonia.Controls
         }
 
         public static readonly StyledProperty<double> MinColumnWidthProperty =
-            AvaloniaProperty.Register<DataGrid, double>(
+            MjonirProperty.Register<DataGrid, double>(
                 nameof(MinColumnWidth),
                 defaultValue: DATAGRID_defaultMinColumnWidth,
                 validate: IsValidMinColumnWidth);
@@ -478,7 +478,7 @@ namespace Avalonia.Controls
         }
 
         /// <summary>
-        /// Gets or sets the minimum width of columns in the <see cref="T:Avalonia.Controls.DataGrid" />.
+        /// Gets or sets the minimum width of columns in the <see cref="T:Mjonir.Controls.DataGrid" />.
         /// </summary>
         public double MinColumnWidth
         {
@@ -487,7 +487,7 @@ namespace Avalonia.Controls
         }
 
         public static readonly StyledProperty<IBrush> RowBackgroundProperty =
-            AvaloniaProperty.Register<DataGrid, IBrush>(nameof(RowBackground));
+            MjonirProperty.Register<DataGrid, IBrush>(nameof(RowBackground));
 
         /// <summary>
         /// Gets or sets the <see cref="T:System.Windows.Media.Brush" /> that is used to paint row backgrounds.
@@ -499,7 +499,7 @@ namespace Avalonia.Controls
         }
 
         public static readonly StyledProperty<double> RowHeightProperty =
-            AvaloniaProperty.Register<DataGrid, double>(
+            MjonirProperty.Register<DataGrid, double>(
                 nameof(RowHeight),
                 defaultValue: double.NaN,
                 validate: IsValidRowHeight);
@@ -520,7 +520,7 @@ namespace Avalonia.Controls
         }
 
         public static readonly StyledProperty<double> RowHeaderWidthProperty =
-            AvaloniaProperty.Register<DataGrid, double>(
+            MjonirProperty.Register<DataGrid, double>(
                 nameof(RowHeaderWidth),
                 defaultValue: double.NaN,
                 validate: IsValidRowHeaderWidth);
@@ -541,7 +541,7 @@ namespace Avalonia.Controls
         }
 
         public static readonly StyledProperty<DataGridSelectionMode> SelectionModeProperty =
-            AvaloniaProperty.Register<DataGrid, DataGridSelectionMode>(nameof(SelectionMode));
+            MjonirProperty.Register<DataGrid, DataGridSelectionMode>(nameof(SelectionMode));
 
         /// <summary>
         /// Gets or sets the selection behavior of the data grid.
@@ -553,7 +553,7 @@ namespace Avalonia.Controls
         }
 
         public static readonly StyledProperty<IBrush> VerticalGridLinesBrushProperty =
-            AvaloniaProperty.Register<DataGrid, IBrush>(nameof(VerticalGridLinesBrush));
+            MjonirProperty.Register<DataGrid, IBrush>(nameof(VerticalGridLinesBrush));
 
         /// <summary>
         /// Gets or sets the <see cref="T:System.Windows.Media.Brush" /> that is used to paint grid lines separating columns.
@@ -565,7 +565,7 @@ namespace Avalonia.Controls
         }
 
         public static readonly StyledProperty<ScrollBarVisibility> VerticalScrollBarVisibilityProperty =
-            AvaloniaProperty.Register<DataGrid, ScrollBarVisibility>(nameof(VerticalScrollBarVisibility));
+            MjonirProperty.Register<DataGrid, ScrollBarVisibility>(nameof(VerticalScrollBarVisibility));
 
         /// <summary>
         /// Gets or sets a value that indicates how the vertical scroll bar is displayed.
@@ -577,7 +577,7 @@ namespace Avalonia.Controls
         }
 
         public static readonly StyledProperty<ITemplate<Control>> DropLocationIndicatorTemplateProperty =
-            AvaloniaProperty.Register<DataGrid, ITemplate<Control>>(nameof(DropLocationIndicatorTemplate));
+            MjonirProperty.Register<DataGrid, ITemplate<Control>>(nameof(DropLocationIndicatorTemplate));
 
         /// <summary>
         /// Gets or sets the template that is used when rendering the column headers.
@@ -592,7 +592,7 @@ namespace Avalonia.Controls
         private object _selectedItem;
 
         public static readonly DirectProperty<DataGrid, int> SelectedIndexProperty =
-            AvaloniaProperty.RegisterDirect<DataGrid, int>(
+            MjonirProperty.RegisterDirect<DataGrid, int>(
                 nameof(SelectedIndex),
                 o => o.SelectedIndex,
                 (o, v) => o.SelectedIndex = v,
@@ -611,7 +611,7 @@ namespace Avalonia.Controls
         }
 
         public static readonly DirectProperty<DataGrid, object> SelectedItemProperty =
-            AvaloniaProperty.RegisterDirect<DataGrid, object>(
+            MjonirProperty.RegisterDirect<DataGrid, object>(
                 nameof(SelectedItem),
                 o => o.SelectedItem,
                 (o, v) => o.SelectedItem = v,
@@ -627,7 +627,7 @@ namespace Avalonia.Controls
         }
 
         public static readonly StyledProperty<DataGridClipboardCopyMode> ClipboardCopyModeProperty =
-            AvaloniaProperty.Register<DataGrid, DataGridClipboardCopyMode>(
+            MjonirProperty.Register<DataGrid, DataGridClipboardCopyMode>(
                 nameof(ClipboardCopyMode),
                 defaultValue: DataGridClipboardCopyMode.ExcludeHeader);
 
@@ -641,11 +641,11 @@ namespace Avalonia.Controls
         }
 
         public static readonly StyledProperty<bool> AutoGenerateColumnsProperty =
-            AvaloniaProperty.Register<DataGrid, bool>(nameof(AutoGenerateColumns));
+            MjonirProperty.Register<DataGrid, bool>(nameof(AutoGenerateColumns));
 
         /// <summary>
         /// Gets or sets a value that indicates whether columns are created
-        /// automatically when the <see cref="P:Avalonia.Controls.DataGrid.ItemsSource" /> property is set.
+        /// automatically when the <see cref="P:Mjonir.Controls.DataGrid.ItemsSource" /> property is set.
         /// </summary>
         public bool AutoGenerateColumns
         {
@@ -653,7 +653,7 @@ namespace Avalonia.Controls
             set { SetValue(AutoGenerateColumnsProperty, value); }
         }
 
-        private void OnAutoGenerateColumnsChanged(AvaloniaPropertyChangedEventArgs e)
+        private void OnAutoGenerateColumnsChanged(MjonirPropertyChangedEventArgs e)
         {
             var value = (bool)e.NewValue;
             if (value)
@@ -670,7 +670,7 @@ namespace Avalonia.Controls
         /// Identifies the ItemsSource property.
         /// </summary>
         public static readonly StyledProperty<IEnumerable> ItemsSourceProperty =
-            AvaloniaProperty.Register<DataGrid, IEnumerable>(nameof(ItemsSource));
+            MjonirProperty.Register<DataGrid, IEnumerable>(nameof(ItemsSource));
 
         /// <summary>
         /// Gets or sets a collection that is used to generate the content of the control.
@@ -682,7 +682,7 @@ namespace Avalonia.Controls
         }
 
         public static readonly StyledProperty<bool> AreRowDetailsFrozenProperty =
-            AvaloniaProperty.Register<DataGrid, bool>(nameof(AreRowDetailsFrozen));
+            MjonirProperty.Register<DataGrid, bool>(nameof(AreRowDetailsFrozen));
 
         /// <summary>
         /// Gets or sets a value that indicates whether the row details sections remain
@@ -695,7 +695,7 @@ namespace Avalonia.Controls
         }
 
         public static readonly StyledProperty<IDataTemplate> RowDetailsTemplateProperty =
-            AvaloniaProperty.Register<DataGrid, IDataTemplate>(nameof(RowDetailsTemplate));
+            MjonirProperty.Register<DataGrid, IDataTemplate>(nameof(RowDetailsTemplate));
 
         /// <summary>
         /// Gets or sets the template that is used to display the content of the details section of rows.
@@ -707,7 +707,7 @@ namespace Avalonia.Controls
         }
 
         public static readonly StyledProperty<DataGridRowDetailsVisibilityMode> RowDetailsVisibilityModeProperty =
-            AvaloniaProperty.Register<DataGrid, DataGridRowDetailsVisibilityMode>(nameof(RowDetailsVisibilityMode));
+            MjonirProperty.Register<DataGrid, DataGridRowDetailsVisibilityMode>(nameof(RowDetailsVisibilityMode));
 
         /// <summary>
         /// Gets or sets a value that indicates when the details sections of rows are displayed.
@@ -720,7 +720,7 @@ namespace Avalonia.Controls
 
 
         public static readonly DirectProperty<DataGrid, IDataGridCollectionView> CollectionViewProperty =
-            AvaloniaProperty.RegisterDirect<DataGrid, IDataGridCollectionView>(nameof(CollectionView),
+            MjonirProperty.RegisterDirect<DataGrid, IDataGridCollectionView>(nameof(CollectionView),
                 o => o.CollectionView);
 
         /// <summary>
@@ -762,7 +762,7 @@ namespace Avalonia.Controls
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="T:Avalonia.Controls.DataGrid" /> class.
+        /// Initializes a new instance of the <see cref="T:Mjonir.Controls.DataGrid" /> class.
         /// </summary>
         public DataGrid()
         {
@@ -806,7 +806,7 @@ namespace Avalonia.Controls
             return new DataGridAutomationPeer(this);
         }
 
-        private void SetValueNoCallback<T>(AvaloniaProperty<T> property, T value, BindingPriority priority = BindingPriority.LocalValue)
+        private void SetValueNoCallback<T>(MjonirProperty<T> property, T value, BindingPriority priority = BindingPriority.LocalValue)
         {
             _areHandlersSuspended = true;
             try
@@ -819,12 +819,12 @@ namespace Avalonia.Controls
             }
         }
 
-        private void OnRowDetailsVisibilityModeChanged(AvaloniaPropertyChangedEventArgs e)
+        private void OnRowDetailsVisibilityModeChanged(MjonirPropertyChangedEventArgs e)
         {
             UpdateRowDetailsVisibilityMode((DataGridRowDetailsVisibilityMode)e.NewValue);
         }
 
-        private void OnRowDetailsTemplateChanged(AvaloniaPropertyChangedEventArgs e)
+        private void OnRowDetailsTemplateChanged(MjonirPropertyChangedEventArgs e)
         {
 
             // Update the RowDetails templates if necessary
@@ -848,7 +848,7 @@ namespace Avalonia.Controls
         /// ItemsSourceProperty property changed handler.
         /// </summary>
         /// <param name="e">The event arguments.</param>
-        private void OnItemsSourcePropertyChanged(AvaloniaPropertyChangedEventArgs e)
+        private void OnItemsSourcePropertyChanged(MjonirPropertyChangedEventArgs e)
         {
             if (!_areHandlersSuspended)
             {
@@ -961,7 +961,7 @@ namespace Avalonia.Controls
             PseudoClasses.Set(":empty-rows", !DataConnection.Any());
         }
 
-        private void OnSelectedIndexChanged(AvaloniaPropertyChangedEventArgs e)
+        private void OnSelectedIndexChanged(MjonirPropertyChangedEventArgs e)
         {
             if (!_areHandlersSuspended)
             {
@@ -979,7 +979,7 @@ namespace Avalonia.Controls
             }
         }
 
-        private void OnSelectedItemChanged(AvaloniaPropertyChangedEventArgs e)
+        private void OnSelectedItemChanged(MjonirPropertyChangedEventArgs e)
         {
             if (!_areHandlersSuspended)
             {
@@ -1055,7 +1055,7 @@ namespace Avalonia.Controls
             }
         }
 
-        private void OnVerticalGridLinesBrushChanged(AvaloniaPropertyChangedEventArgs e)
+        private void OnVerticalGridLinesBrushChanged(MjonirPropertyChangedEventArgs e)
         {
             if (_rowsPresenter != null)
             {
@@ -1066,7 +1066,7 @@ namespace Avalonia.Controls
             }
         }
 
-        private void OnSelectionModeChanged(AvaloniaPropertyChangedEventArgs e)
+        private void OnSelectionModeChanged(MjonirPropertyChangedEventArgs e)
         {
             if (!_areHandlersSuspended)
             {
@@ -1074,7 +1074,7 @@ namespace Avalonia.Controls
             }
         }
 
-        private void OnRowHeaderWidthChanged(AvaloniaPropertyChangedEventArgs e)
+        private void OnRowHeaderWidthChanged(MjonirPropertyChangedEventArgs e)
         {
             if (!_areHandlersSuspended)
             {
@@ -1082,7 +1082,7 @@ namespace Avalonia.Controls
             }
         }
 
-        private void OnRowHeightChanged(AvaloniaPropertyChangedEventArgs e)
+        private void OnRowHeightChanged(MjonirPropertyChangedEventArgs e)
         {
             if (!_areHandlersSuspended)
             {
@@ -1094,7 +1094,7 @@ namespace Avalonia.Controls
             }
         }
 
-        private void OnMinColumnWidthChanged(AvaloniaPropertyChangedEventArgs e)
+        private void OnMinColumnWidthChanged(MjonirPropertyChangedEventArgs e)
         {
             if (!_areHandlersSuspended)
             {
@@ -1106,7 +1106,7 @@ namespace Avalonia.Controls
             }
         }
 
-        private void OnMaxColumnWidthChanged(AvaloniaPropertyChangedEventArgs e)
+        private void OnMaxColumnWidthChanged(MjonirPropertyChangedEventArgs e)
         {
             if (!_areHandlersSuspended)
             {
@@ -1118,7 +1118,7 @@ namespace Avalonia.Controls
             }
         }
 
-        private void OnIsReadOnlyChanged(AvaloniaPropertyChangedEventArgs e)
+        private void OnIsReadOnlyChanged(MjonirPropertyChangedEventArgs e)
         {
             if (!_areHandlersSuspended)
             {
@@ -1130,7 +1130,7 @@ namespace Avalonia.Controls
             }
         }
 
-        private void OnHorizontalGridLinesBrushChanged(AvaloniaPropertyChangedEventArgs e)
+        private void OnHorizontalGridLinesBrushChanged(MjonirPropertyChangedEventArgs e)
         {
             if (!_areHandlersSuspended && _rowsPresenter != null)
             {
@@ -1141,7 +1141,7 @@ namespace Avalonia.Controls
             }
         }
 
-        private void OnHeadersVisibilityChanged(AvaloniaPropertyChangedEventArgs e)
+        private void OnHeadersVisibilityChanged(MjonirPropertyChangedEventArgs e)
         {
             var oldValue = (DataGridHeadersVisibility)e.OldValue;
             var newValue = (DataGridHeadersVisibility)e.NewValue;
@@ -1207,7 +1207,7 @@ namespace Avalonia.Controls
 
         }
 
-        private void OnGridLinesVisibilityChanged(AvaloniaPropertyChangedEventArgs e)
+        private void OnGridLinesVisibilityChanged(MjonirPropertyChangedEventArgs e)
         {
             foreach (DataGridRow row in GetAllRows())
             {
@@ -1216,7 +1216,7 @@ namespace Avalonia.Controls
             }
         }
 
-        private void OnFrozenColumnCountChanged(AvaloniaPropertyChangedEventArgs e)
+        private void OnFrozenColumnCountChanged(MjonirPropertyChangedEventArgs e)
         {
             ProcessFrozenColumnCount();
         }
@@ -1230,7 +1230,7 @@ namespace Avalonia.Controls
             InvalidateCellsArrange();
         }
 
-        private void OnColumnWidthChanged(AvaloniaPropertyChangedEventArgs e)
+        private void OnColumnWidthChanged(MjonirPropertyChangedEventArgs e)
         {
             var value = (DataGridLength)e.NewValue;
 
@@ -1245,15 +1245,15 @@ namespace Avalonia.Controls
             EnsureHorizontalLayout();
         }
 
-        private void OnCanUserResizeColumnsChanged(AvaloniaPropertyChangedEventArgs e)
+        private void OnCanUserResizeColumnsChanged(MjonirPropertyChangedEventArgs e)
         {
             EnsureHorizontalLayout();
         }
 
         /// <summary>
         /// Occurs one time for each public, non-static property in the bound data type when the
-        /// <see cref="P:Avalonia.Controls.DataGrid.ItemsSource" /> property is changed and the
-        /// <see cref="P:Avalonia.Controls.DataGrid.AutoGenerateColumns" /> property is true.
+        /// <see cref="P:Mjonir.Controls.DataGrid.ItemsSource" /> property is changed and the
+        /// <see cref="P:Mjonir.Controls.DataGrid.AutoGenerateColumns" /> property is true.
         /// </summary>
         public event EventHandler<DataGridAutoGeneratingColumnEventArgs> AutoGeneratingColumn;
 
@@ -1278,7 +1278,7 @@ namespace Avalonia.Controls
         public event EventHandler<DataGridCellPointerPressedEventArgs> CellPointerPressed;
 
         /// <summary>
-        /// Occurs when the <see cref="P:Avalonia.Controls.DataGridColumn.DisplayIndex" />
+        /// Occurs when the <see cref="P:Mjonir.Controls.DataGridColumn.DisplayIndex" />
         /// property of a column changes.
         /// </summary>
         public event EventHandler<DataGridColumnEventArgs> ColumnDisplayIndexChanged;
@@ -1301,13 +1301,13 @@ namespace Avalonia.Controls
         public event EventHandler<EventArgs> CurrentCellChanged;
 
         /// <summary>
-        /// Occurs after a <see cref="T:Avalonia.Controls.DataGridRow" />
+        /// Occurs after a <see cref="T:Mjonir.Controls.DataGridRow" />
         /// is instantiated, so that you can customize it before it is used.
         /// </summary>
         public event EventHandler<DataGridRowEventArgs> LoadingRow;
 
         /// <summary>
-        /// Occurs when a cell in a <see cref="T:Avalonia.Controls.DataGridTemplateColumn" /> enters editing mode.
+        /// Occurs when a cell in a <see cref="T:Mjonir.Controls.DataGridTemplateColumn" /> enters editing mode.
         ///
         /// </summary>
         public event EventHandler<DataGridPreparingCellForEditEventArgs> PreparingCellForEdit;
@@ -1326,8 +1326,8 @@ namespace Avalonia.Controls
             RoutedEvent.Register<DataGrid, SelectionChangedEventArgs>(nameof(SelectionChanged), RoutingStrategies.Bubble);
 
         /// <summary>
-        /// Occurs when the <see cref="P:Avalonia.Controls.DataGrid.SelectedItem" /> or
-        /// <see cref="P:Avalonia.Controls.DataGrid.SelectedItems" /> property value changes.
+        /// Occurs when the <see cref="P:Mjonir.Controls.DataGrid.SelectedItem" /> or
+        /// <see cref="P:Mjonir.Controls.DataGrid.SelectedItems" /> property value changes.
         /// </summary>
         public event EventHandler<SelectionChangedEventArgs> SelectionChanged
         {
@@ -1341,7 +1341,7 @@ namespace Avalonia.Controls
         public event EventHandler<DataGridColumnEventArgs> Sorting;
 
         /// <summary>
-        /// Occurs when a <see cref="T:Avalonia.Controls.DataGridRow" />
+        /// Occurs when a <see cref="T:Mjonir.Controls.DataGridRow" />
         /// object becomes available for reuse.
         /// </summary>
         public event EventHandler<DataGridRowEventArgs> UnloadingRow;
@@ -1353,7 +1353,7 @@ namespace Avalonia.Controls
         public event EventHandler<DataGridRowDetailsEventArgs> LoadingRowDetails;
 
         /// <summary>
-        /// Occurs when the <see cref="P:Avalonia.Controls.DataGrid.RowDetailsVisibilityMode" />
+        /// Occurs when the <see cref="P:Mjonir.Controls.DataGrid.RowDetailsVisibilityMode" />
         /// property value changes.
         /// </summary>
         public event EventHandler<DataGridRowDetailsEventArgs> RowDetailsVisibilityChanged;
@@ -2146,13 +2146,13 @@ namespace Avalonia.Controls
         }
 
         /// <summary>
-        /// Arranges the content of the <see cref="T:Avalonia.Controls.DataGridRow" />.
+        /// Arranges the content of the <see cref="T:Mjonir.Controls.DataGridRow" />.
         /// </summary>
         /// <param name="finalSize">
         /// The final area within the parent that this element should use to arrange itself and its children.
         /// </param>
         /// <returns>
-        /// The actual size used by the <see cref="T:Avalonia.Controls.DataGridRow" />.
+        /// The actual size used by the <see cref="T:Mjonir.Controls.DataGridRow" />.
         /// </returns>
         protected override Size ArrangeOverride(Size finalSize)
         {
@@ -2172,12 +2172,12 @@ namespace Avalonia.Controls
         }
 
         /// <summary>
-        /// Measures the children of a <see cref="T:Avalonia.Controls.DataGridRow" /> to prepare for
+        /// Measures the children of a <see cref="T:Mjonir.Controls.DataGridRow" /> to prepare for
         /// arranging them during the
-        /// <see cref="M:Avalonia.Controls.DataGridRow.ArrangeOverride(System.Windows.Size)" /> pass.
+        /// <see cref="M:Mjonir.Controls.DataGridRow.ArrangeOverride(System.Windows.Size)" /> pass.
         /// </summary>
         /// <returns>
-        /// The size that the <see cref="T:Avalonia.Controls.DataGridRow" /> determines it needs during layout, based on its calculations of child object allocated sizes.
+        /// The size that the <see cref="T:Mjonir.Controls.DataGridRow" /> determines it needs during layout, based on its calculations of child object allocated sizes.
         /// </returns>
         /// <param name="availableSize">
         /// The available size that this element can give to child elements. Indicates an upper limit that
@@ -3951,7 +3951,7 @@ namespace Avalonia.Controls
         }
 
         //TODO: Check
-        private void DataGrid_IsEnabledChanged(AvaloniaPropertyChangedEventArgs e)
+        private void DataGrid_IsEnabledChanged(MjonirPropertyChangedEventArgs e)
         {
         }
 

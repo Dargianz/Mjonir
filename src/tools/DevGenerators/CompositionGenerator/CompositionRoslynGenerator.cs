@@ -2,7 +2,7 @@ using System.IO;
 using System.Xml.Serialization;
 using Microsoft.CodeAnalysis;
 
-namespace Avalonia.SourceGenerator.CompositionGenerator
+namespace Mjonir.SourceGenerator.CompositionGenerator
 {
     [Generator(LanguageNames.CSharp)]
     public class CompositionRoslynGenerator : IIncrementalGenerator

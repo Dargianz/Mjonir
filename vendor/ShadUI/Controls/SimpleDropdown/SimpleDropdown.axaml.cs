@@ -1,12 +1,12 @@
 using System.Linq;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.Metadata;
-using Avalonia.Controls.Presenters;
-using Avalonia.Controls.Primitives;
-using Avalonia.Controls.Templates;
-using Avalonia.Input;
-using Avalonia.Interactivity;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Controls.Metadata;
+using Mjonir.Controls.Presenters;
+using Mjonir.Controls.Primitives;
+using Mjonir.Controls.Templates;
+using Mjonir.Input;
+using Mjonir.Interactivity;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;
@@ -24,7 +24,7 @@ public class SimpleDropdown : ItemsControl
     ///     Defines the <see cref="TriggerContent" /> property.
     /// </summary>
     public static readonly StyledProperty<object?> TriggerContentProperty =
-        AvaloniaProperty.Register<SimpleDropdown, object?>(
+        MjonirProperty.Register<SimpleDropdown, object?>(
             nameof(TriggerContent));
 
     /// <summary>
@@ -40,7 +40,7 @@ public class SimpleDropdown : ItemsControl
     ///     Defines the <see cref="MenuLabel" /> property.
     /// </summary>
     public static readonly StyledProperty<object?> MenuLabelProperty =
-        AvaloniaProperty.Register<SimpleDropdown, object?>(
+        MjonirProperty.Register<SimpleDropdown, object?>(
             nameof(MenuLabel));
 
     /// <summary>
@@ -56,7 +56,7 @@ public class SimpleDropdown : ItemsControl
     ///     Defines the <see cref="IsDropDownOpen" /> property.
     /// </summary>
     public static readonly StyledProperty<bool> IsDropDownOpenProperty =
-        AvaloniaProperty.Register<SimpleDropdown, bool>(
+        MjonirProperty.Register<SimpleDropdown, bool>(
             nameof(IsDropDownOpen));
 
     /// <summary>
@@ -72,7 +72,7 @@ public class SimpleDropdown : ItemsControl
     ///     Defines the <see cref="PopupPlacement" /> property.
     /// </summary>
     public static readonly StyledProperty<PlacementMode> PopupPlacementProperty =
-        AvaloniaProperty.Register<SimpleDropdown, PlacementMode>(
+        MjonirProperty.Register<SimpleDropdown, PlacementMode>(
             nameof(PopupPlacement));
 
     /// <summary>
@@ -88,7 +88,7 @@ public class SimpleDropdown : ItemsControl
     ///     Defines the <see cref="PopupVerticalOffset" /> property.
     /// </summary>
     public static readonly StyledProperty<double> PopupVerticalOffsetProperty =
-        AvaloniaProperty.Register<SimpleDropdown, double>(
+        MjonirProperty.Register<SimpleDropdown, double>(
             nameof(PopupVerticalOffset));
 
     /// <summary>
@@ -104,7 +104,7 @@ public class SimpleDropdown : ItemsControl
     ///     Defines the <see cref="PopupHorizontalOffset" /> property.
     /// </summary>
     public static readonly StyledProperty<double> PopupHorizontalOffsetProperty =
-        AvaloniaProperty.Register<SimpleDropdown, double>(
+        MjonirProperty.Register<SimpleDropdown, double>(
             nameof(PopupHorizontalOffset));
 
     /// <summary>
@@ -120,7 +120,7 @@ public class SimpleDropdown : ItemsControl
     ///     Defines the <see cref="PopupWidth" /> property.
     /// </summary>
     public static readonly StyledProperty<double> PopupWidthProperty =
-        AvaloniaProperty.Register<SimpleDropdown, double>(
+        MjonirProperty.Register<SimpleDropdown, double>(
             nameof(PopupWidth), double.NaN);
 
     /// <summary>
@@ -192,7 +192,7 @@ public class SimpleDropdown : ItemsControl
     ///     Called when a property value changes.
     /// </summary>
     /// <param name="change">Contains event data.</param>
-    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    protected override void OnPropertyChanged(MjonirPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
 

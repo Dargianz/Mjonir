@@ -1,11 +1,11 @@
 using System;
 using System.Threading.Tasks;
-using Avalonia.Controls.Platform;
-using Avalonia.Platform.Interop;
-using Avalonia.X11.Interop;
-using Avalonia.X11.NativeDialogs;
-using static Avalonia.X11.NativeDialogs.Gtk;
-using static Avalonia.X11.Interop.Glib;
+using Mjonir.Controls.Platform;
+using Mjonir.Platform.Interop;
+using Mjonir.X11.Interop;
+using Mjonir.X11.NativeDialogs;
+using static Mjonir.X11.NativeDialogs.Gtk;
+using static Mjonir.X11.Interop.Glib;
 
 namespace ControlCatalog.Desktop;
 

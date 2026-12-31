@@ -2,16 +2,16 @@
 using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
-using Avalonia;
-using Avalonia.Animation;
-using Avalonia.Animation.Easings;
-using Avalonia.Styling;
+using Mjonir;
+using Mjonir.Animation;
+using Mjonir.Animation.Easings;
+using Mjonir.Styling;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;
 
 /// <summary>
-///     Provides fluent extension methods for animating Avalonia controls.
+///     Provides fluent extension methods for animating Mjonir controls.
 ///     <para>
 ///         Code extracted from SukiUI (https://github.com/kikipoulet/SukiUI).
 ///     </para>
@@ -50,14 +50,14 @@ public static class FluentAnimatorExtensions
     ///                  .Start();
     ///     </code>
     /// </example>
-    public static FluentAnimator<T> Animate<T>(this Animatable control, AvaloniaProperty<T> property)
+    public static FluentAnimator<T> Animate<T>(this Animatable control, MjonirProperty<T> property)
     {
         return new FluentAnimator<T>(control, property);
     }
 }
 
 /// <summary>
-///     A fluent animator that provides a chainable API for configuring and running animations on Avalonia controls.
+///     A fluent animator that provides a chainable API for configuring and running animations on Mjonir controls.
 ///     This struct allows for easy creation of animations with custom duration, easing, and cancellation support.
 ///     <para>
 ///         Code extracted from SukiUI (https://github.com/kikipoulet/SukiUI).
@@ -66,7 +66,7 @@ public static class FluentAnimatorExtensions
 /// <typeparam name="T">The type of the property being animated.</typeparam>
 /// <param name="control">The control to animate.</param>
 /// <param name="property">The property to animate.</param>
-public ref struct FluentAnimator<T>(Animatable control, AvaloniaProperty<T> property)
+public ref struct FluentAnimator<T>(Animatable control, MjonirProperty<T> property)
 {
     private static readonly TimeSpan DefaultDuration = TimeSpan.FromSeconds(.5);
     private static readonly Easing DefaultEasing = new CubicEaseInOut();

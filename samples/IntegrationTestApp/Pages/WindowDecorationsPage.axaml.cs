@@ -1,6 +1,6 @@
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Media;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Media;
 
 namespace IntegrationTestApp.Pages;
 
@@ -27,7 +27,7 @@ public partial class WindowDecorationsPage : UserControl
         window.Background = Brushes.Transparent;
         window.PropertyChanged += WindowOnPropertyChanged;
 
-        void WindowOnPropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
+        void WindowOnPropertyChanged(object? sender, MjonirPropertyChangedEventArgs e)
         {
             var window = (Window)sender!;
             if (e.Property == Window.OffScreenMarginProperty || e.Property == Window.WindowDecorationMarginProperty)
@@ -48,14 +48,14 @@ public partial class WindowDecorationsPage : UserControl
         }
     }
 
-    private void ApplyWindowDecorations_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    private void ApplyWindowDecorations_Click(object? sender, Mjonir.Interactivity.RoutedEventArgs e)
     {
         var window = TopLevel.GetTopLevel(this) as Window ??
-            throw new AvaloniaInternalException("WindowDecorationsPage is not attached to a Window.");
+            throw new MjonirInternalException("WindowDecorationsPage is not attached to a Window.");
         SetWindowDecorations(window);
     }
 
-    private void ShowNewWindowDecorations_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    private void ShowNewWindowDecorations_Click(object? sender, Mjonir.Interactivity.RoutedEventArgs e)
     {
         var window = new ShowWindowTest();
         SetWindowDecorations(window);

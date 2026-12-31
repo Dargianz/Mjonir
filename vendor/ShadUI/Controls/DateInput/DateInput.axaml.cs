@@ -1,10 +1,10 @@
 using System;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.Metadata;
-using Avalonia.Controls.Primitives;
-using Avalonia.Data;
-using Avalonia.Interactivity;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Controls.Metadata;
+using Mjonir.Controls.Primitives;
+using Mjonir.Data;
+using Mjonir.Interactivity;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;
@@ -21,7 +21,7 @@ public class DateInput : TemplatedControl
     ///     Defines the <see cref="Value" /> property.
     /// </summary>
     public static readonly StyledProperty<DateTimeOffset?> ValueProperty =
-        AvaloniaProperty.Register<DateInput, DateTimeOffset?>(nameof(Value),
+        MjonirProperty.Register<DateInput, DateTimeOffset?>(nameof(Value),
             defaultBindingMode: BindingMode.TwoWay, enableDataValidation: true);
 
     /// <summary>
@@ -37,7 +37,7 @@ public class DateInput : TemplatedControl
     ///     Defines the <see cref="DayString" /> property.
     /// </summary>
     internal static readonly StyledProperty<string> DayStringProperty =
-        AvaloniaProperty.Register<DateInput, string>(nameof(DayString));
+        MjonirProperty.Register<DateInput, string>(nameof(DayString));
 
     /// <summary>
     ///     Gets or sets the string representation of the day.
@@ -52,7 +52,7 @@ public class DateInput : TemplatedControl
     ///     Defines the <see cref="MonthString" /> property.
     /// </summary>
     internal static readonly StyledProperty<string> MonthStringProperty =
-        AvaloniaProperty.Register<DateInput, string>(nameof(MonthString));
+        MjonirProperty.Register<DateInput, string>(nameof(MonthString));
 
     /// <summary>
     ///     Gets or sets the string representation of the month.
@@ -67,7 +67,7 @@ public class DateInput : TemplatedControl
     ///     Defines the <see cref="YearString" /> property.
     /// </summary>
     internal static readonly StyledProperty<string> YearStringProperty =
-        AvaloniaProperty.Register<DateInput, string>(nameof(YearString));
+        MjonirProperty.Register<DateInput, string>(nameof(YearString));
 
     /// <summary>
     ///     Gets or sets the string representation of the year.
@@ -82,7 +82,7 @@ public class DateInput : TemplatedControl
     ///     Defines the <see cref="InputFocus" /> property.
     /// </summary>
     internal static readonly StyledProperty<bool> InputFocusProperty =
-        AvaloniaProperty.Register<DateInput, bool>(nameof(InputFocus));
+        MjonirProperty.Register<DateInput, bool>(nameof(InputFocus));
 
     /// <summary>
     ///     Gets or sets whether any part of the control has input focus.
@@ -257,7 +257,7 @@ public class DateInput : TemplatedControl
     ///     Called when a property value changes. Handles updates to the date value and updates the display strings.
     /// </summary>
     /// <param name="e">Information about the property that changed.</param>
-    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs e)
+    protected override void OnPropertyChanged(MjonirPropertyChangedEventArgs e)
     {
         base.OnPropertyChanged(e);
 
@@ -268,7 +268,7 @@ public class DateInput : TemplatedControl
         if (e.Property == YearStringProperty) UpdateInput();
     }
 
-    private void UpdateValue(AvaloniaPropertyChangedEventArgs args)
+    private void UpdateValue(MjonirPropertyChangedEventArgs args)
     {
         _updating = true;
 
@@ -302,7 +302,7 @@ public class DateInput : TemplatedControl
     /// <param name="property">The property that is being validated.</param>
     /// <param name="state">The current binding state.</param>
     /// <param name="error">The validation error, if any.</param>
-    protected override void UpdateDataValidation(AvaloniaProperty property, BindingValueType state, Exception? error)
+    protected override void UpdateDataValidation(MjonirProperty property, BindingValueType state, Exception? error)
     {
         base.UpdateDataValidation(property, state, error);
 

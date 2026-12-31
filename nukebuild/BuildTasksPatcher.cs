@@ -64,7 +64,7 @@ public class BuildTasksPatcher
 
             foreach (var entry in archive.Entries.ToList())
             {
-                if (entry.Name == "Avalonia.Build.Tasks.dll")
+                if (entry.Name == "Mjonir.Build.Tasks.dll")
                 {
                     var tempDir = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString());
                     Directory.CreateDirectory(tempDir);
@@ -99,7 +99,7 @@ public class BuildTasksPatcher
                             }))
                         {
                             asm.Name = new AssemblyNameDefinition(
-                                "Avalonia.Build.Tasks."
+                                "Mjonir.Build.Tasks."
                                 + Guid.NewGuid().ToString().Replace("-", ""),
                                 new Version(0, 0, 0));
 
@@ -115,7 +115,7 @@ public class BuildTasksPatcher
                             var reader = mainModule.SymbolReader;
                             var hasDebugInfo = reader is not null;
                             var proivder = reader?.GetWriterProvider() is ISymbolWriterProvider p
-                                ? new Wrapper(p, "Avalonia.Build.Tasks.dll")
+                                ? new Wrapper(p, "Mjonir.Build.Tasks.dll")
                                 : default(ISymbolWriterProvider);
 
                             var parameters = new WriterParameters

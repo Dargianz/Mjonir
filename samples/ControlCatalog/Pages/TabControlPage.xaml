@@ -1,7 +1,7 @@
 <ContentPage
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     x:Class="ControlCatalog.Pages.TabControlPage"
-    xmlns="https://github.com/avaloniaui"
+    xmlns="https://github.com/Dargianz/Mjonir"
              Header="TabControl"
     xmlns:viewModels="using:ControlCatalog.ViewModels"
     x:DataType="viewModels:TabControlPageViewModel">

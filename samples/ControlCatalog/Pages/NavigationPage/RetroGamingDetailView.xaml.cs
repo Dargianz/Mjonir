@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using Avalonia.Controls;
-using Avalonia.Media;
-using Avalonia.Media.Imaging;
-using Avalonia.Platform;
+using Mjonir.Controls;
+using Mjonir.Media;
+using Mjonir.Media.Imaging;
+using Mjonir.Platform;
 
 namespace ControlCatalog.Pages;
 
@@ -59,11 +59,11 @@ public partial class RetroGamingDetailView : UserControl
     {
         var grad = new LinearGradientBrush
         {
-            StartPoint = new Avalonia.RelativePoint(0, 0, Avalonia.RelativeUnit.Relative),
-            EndPoint   = new Avalonia.RelativePoint(1, 1, Avalonia.RelativeUnit.Relative),
+            StartPoint = new Mjonir.RelativePoint(0, 0, Mjonir.RelativeUnit.Relative),
+            EndPoint   = new Mjonir.RelativePoint(1, 1, Mjonir.RelativeUnit.Relative),
         };
-        grad.GradientStops.Add(new GradientStop(Avalonia.Media.Color.Parse("#3d2060"), 0));
-        grad.GradientStops.Add(new GradientStop(Avalonia.Media.Color.Parse("#120a1f"), 1));
+        grad.GradientStops.Add(new GradientStop(Mjonir.Media.Color.Parse("#3d2060"), 0));
+        grad.GradientStops.Add(new GradientStop(Mjonir.Media.Color.Parse("#120a1f"), 1));
         DetailHeroImageBorder.Background = grad;
     }
 }

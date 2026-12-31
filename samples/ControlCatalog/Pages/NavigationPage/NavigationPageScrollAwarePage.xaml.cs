@@ -1,12 +1,12 @@
 using System;
 using System.Linq;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Interactivity;
-using Avalonia.Layout;
-using Avalonia.Media;
-using Avalonia.Threading;
-using Avalonia.VisualTree;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Interactivity;
+using Mjonir.Layout;
+using Mjonir.Media;
+using Mjonir.Threading;
+using Mjonir.VisualTree;
 
 namespace ControlCatalog.Pages
 {
@@ -136,8 +136,8 @@ namespace ControlCatalog.Pages
                     Background = i % 2 == 0
                         ? new SolidColorBrush(Color.FromArgb(12, 128, 128, 128))
                         : Brushes.Transparent,
-                    Padding = new Avalonia.Thickness(16, 20),
-                    Margin = i == 0 ? new Avalonia.Thickness(0, 52, 0, 0) : new Avalonia.Thickness(0),
+                    Padding = new Mjonir.Thickness(16, 20),
+                    Margin = i == 0 ? new Mjonir.Thickness(0, 52, 0, 0) : new Mjonir.Thickness(0),
                     Child = new StackPanel
                     {
                         Spacing = 4,

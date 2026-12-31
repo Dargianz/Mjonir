@@ -1,6 +1,6 @@
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Input;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Input;
 
 namespace IntegrationTestApp.Pages;
 
@@ -20,7 +20,7 @@ public partial class PointerPage : UserControl
         }
 
         var window = TopLevel.GetTopLevel(this) as Window ??
-            throw new AvaloniaInternalException("PointerPage is not attached to a Window.");
+            throw new MjonirInternalException("PointerPage is not attached to a Window.");
         var captured = e.Pointer.Captured as Control;
 
         if (captured is not null)

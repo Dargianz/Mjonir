@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(AvsCurrentTargetFramework);$(AvsLegacyTargetFrameworks)</TargetFrameworks>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableRuntimeMarshalling>true</EnableRuntimeMarshalling>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\packages\Mjonir\Mjonir.csproj" />
+    <ProjectReference Include="..\Skia\Mjonir.Skia\Mjonir.Skia.csproj" />
+    <ProjectReference Include="..\Mjonir.FreeDesktop\Mjonir.FreeDesktop.csproj" />
+    <ProjectReference Include="..\Mjonir.FreeDesktop.AtSpi\Mjonir.FreeDesktop.AtSpi.csproj" />
+    <Compile Include="..\Shared\RawEventGrouping.cs" />
+  </ItemGroup>
+  <Import Project="..\..\build\SourceGenerators.props" />
+  <Import Project="..\..\build\TrimmingEnable.props" />
+  <Import Project="..\..\build\NullableEnable.props" />
+
+  <ItemGroup>
+    <Compile Remove="..\Shared\SourceGeneratorAttributes.cs"/>
+    <None Include="..\Shared\SourceGeneratorAttributes.cs" Visible="false"/>
+  </ItemGroup>
+</Project>

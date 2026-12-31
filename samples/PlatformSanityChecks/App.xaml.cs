@@ -1,5 +1,5 @@
-using Avalonia;
-using Avalonia.Markup.Xaml;
+using Mjonir;
+using Mjonir.Markup.Xaml;
 
 namespace PlatformSanityChecks
 {
@@ -7,7 +7,7 @@ namespace PlatformSanityChecks
     {
         public override void Initialize()
         {
-            AvaloniaXamlLoader.Load(this);
+            MjonirXamlLoader.Load(this);
         }
     }
 }

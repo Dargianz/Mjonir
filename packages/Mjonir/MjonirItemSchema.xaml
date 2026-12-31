@@ -1,0 +1,18 @@
+<ProjectSchemaDefinitions xmlns="http://schemas.microsoft.com/build/2009/properties">
+    <ContentType
+        Name="MjonirXaml"
+        DisplayName="Mjonir XAML"
+        ItemType="MjonirXaml">
+      <NameValuePair Name="DependentFileExtensions" Value=".cs" />
+      <NameValuePair Name="DefaultMetadata_SubType" Value="Designer" />
+    </ContentType>
+
+    <ItemType Name="MjonirXaml" DisplayName="Mjonir XAML" />
+    <FileExtension Name=".axaml" ContentType="MjonirXaml" />
+    <FileExtension Name=".paml" ContentType="MjonirXaml" />
+    <ContentType
+        Name="MjonirResource"
+        DisplayName="Mjonir Resource"
+        ItemType="MjonirResource"
+    />
+</ProjectSchemaDefinitions>

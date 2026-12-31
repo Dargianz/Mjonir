@@ -1,8 +1,8 @@
 using System;
-using Avalonia;
-using Avalonia.Animation;
-using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
+using Mjonir;
+using Mjonir.Animation;
+using Mjonir.Controls;
+using Mjonir.Controls.Primitives;
 using ControlCatalog.Pages.Transitions;
 
 namespace ControlCatalog.Pages
@@ -128,8 +128,8 @@ namespace ControlCatalog.Pages
                 left.Padding = new Thickness(20, 10);
                 right.Padding = new Thickness(20, 10);
 
-                leftArrow.RenderTransform = new Avalonia.Media.RotateTransform(90);
-                rightArrow.RenderTransform = new Avalonia.Media.RotateTransform(90);
+                leftArrow.RenderTransform = new Mjonir.Media.RotateTransform(90);
+                rightArrow.RenderTransform = new Mjonir.Media.RotateTransform(90);
             }
             else
             {

@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using Avalonia.Controls;
-using Avalonia.Media;
+using Mjonir.Controls;
+using Mjonir.Media;
 using ControlCatalog.Controls;
 using ControlCatalog.Models;
 using ControlCatalog.Pages;

@@ -1,6 +1,6 @@
 using System;
-using Avalonia.Controls;
-using Avalonia.Controls.Templates;
+using Mjonir.Controls;
+using Mjonir.Controls.Templates;
 using MiniMvvm;
 
 namespace SafeAreaDemo

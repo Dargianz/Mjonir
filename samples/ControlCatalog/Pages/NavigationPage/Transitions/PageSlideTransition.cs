@@ -2,12 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
-using Avalonia;
-using Avalonia.Animation;
-using Avalonia.Animation.Easings;
-using Avalonia.Media;
-using Avalonia.Styling;
-using Avalonia.VisualTree;
+using Mjonir;
+using Mjonir.Animation;
+using Mjonir.Animation.Easings;
+using Mjonir.Media;
+using Mjonir.Styling;
+using Mjonir.VisualTree;
 
 namespace ControlCatalog.Pages
 {
@@ -39,7 +39,7 @@ namespace ControlCatalog.Pages
 
         private async Task StartAxis(
             Visual? from, Visual? to, bool forward, CancellationToken cancellationToken,
-            Avalonia.AvaloniaProperty<double> prop, Func<double> getDistance)
+            Mjonir.MjonirProperty<double> prop, Func<double> getDistance)
         {
             if (cancellationToken.IsCancellationRequested)
                 return;
@@ -48,7 +48,7 @@ namespace ControlCatalog.Pages
 
             if (from != null)
             {
-                var anim = new Avalonia.Animation.Animation
+                var anim = new Mjonir.Animation.Animation
                 {
                     FillMode = FillMode.Forward,
                     Easing = SlideEasing,
@@ -65,7 +65,7 @@ namespace ControlCatalog.Pages
             if (to != null)
             {
                 to.IsVisible = true;
-                var anim = new Avalonia.Animation.Animation
+                var anim = new Mjonir.Animation.Animation
                 {
                     FillMode = FillMode.Forward,
                     Easing = SlideEasing,

@@ -1,13 +1,13 @@
-﻿namespace Avalonia.Controls
+﻿namespace Mjonir.Controls
 {
     internal static class DataGridHelper
     {
-        internal static void SyncColumnProperty<T>(AvaloniaObject column, AvaloniaObject content, AvaloniaProperty<T> property)
+        internal static void SyncColumnProperty<T>(MjonirObject column, MjonirObject content, MjonirProperty<T> property)
         {
             SyncColumnProperty(column, content, property, property);
         }
 
-        internal static void SyncColumnProperty<T>(AvaloniaObject column, AvaloniaObject content, AvaloniaProperty<T> contentProperty, AvaloniaProperty<T> columnProperty)
+        internal static void SyncColumnProperty<T>(MjonirObject column, MjonirObject content, MjonirProperty<T> contentProperty, MjonirProperty<T> columnProperty)
         {
             if (!column.IsSet(columnProperty))
             {

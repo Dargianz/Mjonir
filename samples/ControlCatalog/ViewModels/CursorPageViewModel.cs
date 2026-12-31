@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using Avalonia;
-using Avalonia.Input;
-using Avalonia.Media.Imaging;
-using Avalonia.Platform;
+using Mjonir;
+using Mjonir.Input;
+using Mjonir.Media.Imaging;
+using Mjonir.Platform;
 using MiniMvvm;
 
 namespace ControlCatalog.ViewModels

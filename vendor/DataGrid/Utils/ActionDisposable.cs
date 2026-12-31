@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Threading;
 
-namespace Avalonia.Controls.Utils;
+namespace Mjonir.Controls.Utils;
 
 internal sealed class ActionDisposable(Action dispose) : IDisposable
 {

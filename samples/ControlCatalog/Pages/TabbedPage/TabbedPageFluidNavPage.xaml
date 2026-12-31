@@ -1,4 +1,4 @@
-<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns="https://github.com/Dargianz/Mjonir"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="using:ControlCatalog.Pages"
              x:Class="ControlCatalog.Pages.TabbedPageFluidNavPage">
@@ -23,7 +23,7 @@
 
         <TextBlock Text="Skia rendering" FontSize="13" FontWeight="SemiBold" />
         <TextBlock TextWrapping="Wrap" FontSize="12" Opacity="0.7"
-                   Text="The entire bar (background + circles + icons) renders in a single ICustomDrawOperation that receives the raw SKCanvas from Avalonia's Skia backend. No XAML controls are used inside the bar." />
+                   Text="The entire bar (background + circles + icons) renders in a single ICustomDrawOperation that receives the raw SKCanvas from Mjonir's Skia backend. No XAML controls are used inside the bar." />
 
         <Separator />
 

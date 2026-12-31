@@ -1,5 +1,5 @@
-using Avalonia;
-using Avalonia.iOS;
+using Mjonir;
+using Mjonir.iOS;
 using Foundation;
 using UIKit;
 
@@ -11,7 +11,7 @@ internal static class Program
 }
 
 [Register("AppDelegate")]
-public sealed class AppDelegate : AvaloniaAppDelegate<App>
+public sealed class AppDelegate : MjonirAppDelegate<App>
 {
     protected override AppBuilder CustomizeAppBuilder(AppBuilder builder) =>
         base.CustomizeAppBuilder(builder).WithInterFont();

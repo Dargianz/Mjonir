@@ -7,6 +7,6 @@
     <PublishAot>true</PublishAot>
   </PropertyGroup>
 
-  <Import Project="../IncludeBuildTestsAvaloniaItems.props" />
+  <Import Project="../IncludeBuildTestsMjonirItems.props" />
 
 </Project>

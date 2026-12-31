@@ -1,18 +1,18 @@
-﻿using Avalonia;
-using Avalonia.Controls;
+﻿using Mjonir;
+using Mjonir.Controls;
 using System;
 
 namespace AppWithoutLifetime;
 
 class Program
 {
-    // Initialization code. Don't use any Avalonia, third-party APIs or any
+    // Initialization code. Don't use any Mjonir, third-party APIs or any
     // SynchronizationContext-reliant code before AppMain is called: things aren't initialized
     // yet and stuff might break.
     [STAThread]
     public static void Main(string[] args)
     {
-        BuildAvaloniaApp().Start(AppMain, args);
+        BuildMjonirApp().Start(AppMain, args);
     }
 
     private static void AppMain(Application app, string[] args)
@@ -20,8 +20,8 @@ class Program
         app.Run(new MainWindow());
     }
 
-    // Avalonia configuration, don't remove; also used by visual designer.
-    public static AppBuilder BuildAvaloniaApp()
+    // Mjonir configuration, don't remove; also used by visual designer.
+    public static AppBuilder BuildMjonirApp()
         => AppBuilder.Configure<App>()
             .UsePlatformDetect()
 #if DEBUG

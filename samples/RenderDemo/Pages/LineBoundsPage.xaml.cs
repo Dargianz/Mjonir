@@ -1,6 +1,6 @@
-﻿using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Markup.Xaml;
+﻿using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Markup.Xaml;
 
 namespace RenderDemo.Pages
 {
@@ -13,7 +13,7 @@ namespace RenderDemo.Pages
 
         private void InitializeComponent()
         {
-            AvaloniaXamlLoader.Load(this);
+            MjonirXamlLoader.Load(this);
         }
     }
 }

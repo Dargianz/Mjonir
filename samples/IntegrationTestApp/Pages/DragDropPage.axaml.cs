@@ -1,9 +1,9 @@
 using System;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Input;
-using Avalonia.Input.Platform;
-using Avalonia.Interactivity;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Input;
+using Mjonir.Input.Platform;
+using Mjonir.Interactivity;
 
 namespace IntegrationTestApp.Pages;
 

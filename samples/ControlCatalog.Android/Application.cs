@@ -5,13 +5,13 @@ using System.Text;
 using System.Threading.Tasks;
 using Android.App;
 using Android.Runtime;
-using Avalonia;
-using Avalonia.Android;
+using Mjonir;
+using Mjonir.Android;
 
 namespace ControlCatalog.Android
 {
     [Application]
-    public class Application : AvaloniaAndroidApplication<App>
+    public class Application : MjonirAndroidApplication<App>
     {
         protected Application(nint javaReference, JniHandleOwnership transfer) : base(javaReference, transfer)
         {

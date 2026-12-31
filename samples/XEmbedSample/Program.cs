@@ -1,7 +1,7 @@
-﻿using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
-using Avalonia.Media;
+﻿using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Controls.Primitives;
+using Mjonir.Media;
 using ControlCatalog;
 using ControlCatalog.Models;
 using Gdk;
@@ -34,7 +34,7 @@ class Program
 
 
         var w = new Gtk.Window("XEmbed Test Window");
-        var socket = new AvaloniaXEmbedGtkSocket(GetBackgroundColor(w))
+        var socket = new MjonirXEmbedGtkSocket(GetBackgroundColor(w))
         {
             Content = new ScrollViewer()
             {

@@ -3,7 +3,7 @@ using System.Linq;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using static Microsoft.CodeAnalysis.CSharp.SyntaxFactory;
-namespace Avalonia.SourceGenerator.CompositionGenerator
+namespace Mjonir.SourceGenerator.CompositionGenerator
 {
     public static class Extensions
     {

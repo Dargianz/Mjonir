@@ -1,5 +1,5 @@
 ﻿using System;
-using Avalonia;
+using Mjonir;
 
 namespace BuildTests.Desktop;
 
@@ -7,15 +7,15 @@ internal static class Program
 {
     [STAThread]
     public static void Main(string[] args)
-        => BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+        => BuildMjonirApp().StartWithClassicDesktopLifetime(args);
 
-    public static AppBuilder BuildAvaloniaApp()
+    public static AppBuilder BuildMjonirApp()
     {
         var builder = AppBuilder.Configure<App>()
             .UseSkia()
             .LogToTrace();
 
-        // We don't use Avalonia.Desktop with UsePlatformDetect() because Avalonia.Native is only built on macOS,
+        // We don't use Mjonir.Desktop with UsePlatformDetect() because Mjonir.Native is only built on macOS,
         // causing restore to fail for the exact package versions we're using in this solution.
         if (OperatingSystem.IsWindows())
             builder.UseWin32();

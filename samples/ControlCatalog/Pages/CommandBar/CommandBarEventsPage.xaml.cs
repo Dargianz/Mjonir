@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Interactivity;
-using Avalonia.Media;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Interactivity;
+using Mjonir.Media;
 using MiniMvvm;
 
 namespace ControlCatalog.Pages
@@ -116,7 +116,7 @@ namespace ControlCatalog.Pages
             RefreshState();
         }
 
-        private void OnBarPropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
+        private void OnBarPropertyChanged(object? sender, MjonirPropertyChangedEventArgs e)
         {
             if (e.Property == CommandBar.IsOpenProperty
                 || e.Property == CommandBar.HasSecondaryCommandsProperty

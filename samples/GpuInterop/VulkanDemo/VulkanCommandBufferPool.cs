@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Silk.NET.Vulkan;
 using SilkNetDemo;
 
-namespace Avalonia.Vulkan
+namespace Mjonir.Vulkan
 {
     public class VulkanCommandBufferPool : IDisposable
     {

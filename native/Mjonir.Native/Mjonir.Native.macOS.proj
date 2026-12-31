@@ -1,0 +1,95 @@
+<Project Sdk="Microsoft.Build.NoTargets/3.7.134">
+
+  <!--
+    Generates inc/avalonia-native.h from avn.idl and builds the Xcode project producing libMjonir.Native.OSX.dylib,
+    which Mjonir.Native.csproj then copies and packs.
+
+    This lives in a project of its own rather than in Mjonir.Native.csproj because the latter is multi-targeted:
+    a target hosted there would run once per inner build, concurrently.
+  -->
+
+  <Import Project="../../build/MjonirNative.props" />
+
+  <PropertyGroup>
+    <!-- There is nothing to compile here: the target framework is only needed so that PackageReference can be restored. -->
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <IsPackable>false</IsPackable>
+
+    <UseMicroComGeneratorMSBuild>true</UseMicroComGeneratorMSBuild>
+    <BuildMjonirNativeXcodeProject Condition="'$(BuildMjonirNativeXcodeProject)' == ''">$([MSBuild]::IsOSPlatform(OSX))</BuildMjonirNativeXcodeProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <MicroComIdl Include="$(MjonirNativeIdl)"
+                 Link="avn.idl"
+                 CppHeaderPath="$(MjonirNativeHeader)"
+                 CppSmartPointerWrappers="true" />
+  </ItemGroup>
+
+  <!-- Build the underlying Xcode project whenever one of its sources changed -->
+  <ItemGroup Condition="'$(BuildMjonirNativeXcodeProject)' == 'true'">
+    <MjonirNativeSource Include="$(MjonirNativeSourceDir)/**/*.mm;$(MjonirNativeSourceDir)/**/*.cpp;$(MjonirNativeSourceDir)/**/*.h" />
+    <MjonirNativeSource Include="$(MjonirNativeXcodeProject)/**/*"
+                          Exclude="$(MjonirNativeXcodeProject)/build/**/*;$(MjonirNativeXcodeProject)/DerivedData/**/*;$(MjonirNativeXcodeProject)/**/xcuserdata/**/*" />
+  </ItemGroup>
+
+  <Target Name="_GenerateMjonirNativeDependencyCache"
+          DependsOnTargets="GenerateMicroComItems"
+          Condition="'$(BuildMjonirNativeXcodeProject)' == 'true'">
+    <PropertyGroup>
+      <_MjonirNativeInputsCacheFilePath>$(IntermediateOutputPath)/MjonirNative/Sources.Inputs.cache</_MjonirNativeInputsCacheFilePath>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <CustomAdditionalCompileMjonirNativeInputs Include="$(_MjonirNativeInputsCacheFilePath)" />
+    </ItemGroup>
+
+    <Hash ItemsToHash="@(MjonirNativeSource);$(MSBuildAllProjects)">
+      <Output TaskParameter="HashResult" PropertyName="MjonirNativeDependencyHash" />
+    </Hash>
+
+    <MakeDir Directories="$(IntermediateOutputPath)/MjonirNative" />
+    <WriteLinesToFile File="$(_MjonirNativeInputsCacheFilePath)"
+                      Lines="$(MjonirNativeDependencyHash)"
+                      WriteOnlyWhenDifferent="True"
+                      Overwrite="True" />
+
+    <ItemGroup>
+      <FileWrites Include="$(_MjonirNativeInputsCacheFilePath)" />
+      <UpToDateCheckInput Include="@(CustomAdditionalCompileMjonirNativeInputs)"/>
+    </ItemGroup>
+  </Target>
+
+  <Target Name="CompileMjonirNativeXcodeProject"
+          Condition="'$(BuildMjonirNativeXcodeProject)' == 'true'"
+          DependsOnTargets="GenerateMicroComItems;_GenerateMjonirNativeDependencyCache"
+          BeforeTargets="CoreBuild"
+          Inputs="@(MjonirNativeSource);@(CustomAdditionalCompileMjonirNativeInputs)"
+          Outputs="$(MjonirNativeDylibPath)">
+
+    <Message Text="Building native library $([System.IO.Path]::GetFileName($(MjonirNativeDylibPath)))"
+             Importance="high" />
+
+    <!-- TODO: Don't ignore xcode warnings, fix them instead -->
+    <Exec Command="xcodebuild -quiet -project &quot;$(MjonirNativeXcodeProject)&quot; -configuration $(Configuration) CONFIGURATION_BUILD_DIR=&quot;$(MjonirNativeBuildDir)&quot; GCC_WARN_INHIBIT_ALL_WARNINGS=YES ONLY_ACTIVE_ARCH=NO"
+          ConsoleToMSBuild="true"
+          IgnoreExitCode="false"
+          IgnoreStandardErrorWarningFormat="false"
+          StandardOutputImportance="low"
+          StandardErrorImportance="high" />
+
+    <!-- Make sure the dylib is newer than its inputs, so the incremental check above doesn't run xcodebuild again -->
+    <Touch Files="$(MjonirNativeDylibPath)"
+           Condition="Exists($(MjonirNativeDylibPath))" />
+
+  </Target>
+
+  <Target Name="CleanMjonirNativeOutput"
+          Condition="'$(BuildMjonirNativeXcodeProject)' == 'true'"
+          BeforeTargets="CoreClean">
+    <Delete Files="$(MjonirNativeDylibPath)" />
+  </Target>
+
+  <Import Project="../../build/MicroCOM.props" />
+</Project>

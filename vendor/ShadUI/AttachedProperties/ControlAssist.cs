@@ -1,6 +1,6 @@
-﻿using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
+﻿using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Controls.Primitives;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;
@@ -30,7 +30,7 @@ public static class ControlAssist
     ///     Add a label or override the default control floating watermark.
     /// </summary>
     public static readonly AttachedProperty<string> LabelProperty =
-        AvaloniaProperty.RegisterAttached<TemplatedControl, string>("Label", typeof(TemplatedControl));
+        MjonirProperty.RegisterAttached<TemplatedControl, string>("Label", typeof(TemplatedControl));
 
     /// <summary>
     ///     Get the value of the <see cref="LabelProperty" />.
@@ -53,7 +53,7 @@ public static class ControlAssist
     ///     Show a hint text.
     /// </summary>
     public static readonly AttachedProperty<string> HintProperty =
-        AvaloniaProperty.RegisterAttached<TemplatedControl, string>("Hint", typeof(TemplatedControl));
+        MjonirProperty.RegisterAttached<TemplatedControl, string>("Hint", typeof(TemplatedControl));
 
     /// <summary>
     ///     Get the value of the <see cref="HintProperty" />.
@@ -76,7 +76,7 @@ public static class ControlAssist
     ///     Indicates whether the control should show progress.
     /// </summary>
     public static readonly AttachedProperty<bool> ShowProgressProperty =
-        AvaloniaProperty.RegisterAttached<TemplatedControl, bool>("ShowProgress", typeof(TemplatedControl));
+        MjonirProperty.RegisterAttached<TemplatedControl, bool>("ShowProgress", typeof(TemplatedControl));
 
     /// <summary>
     ///     Gets the value of the <see cref="ShowProgressProperty" />.
@@ -99,7 +99,7 @@ public static class ControlAssist
     ///     Defines an attached property for setting the height excluding label and hint of a control.
     /// </summary>
     public static readonly AttachedProperty<double> HeightProperty =
-        AvaloniaProperty.RegisterAttached<TemplatedControl, double>("Height", typeof(TemplatedControl));
+        MjonirProperty.RegisterAttached<TemplatedControl, double>("Height", typeof(TemplatedControl));
 
     /// <summary>
     ///     Gets the value of the <see cref="HeightProperty" />.
@@ -122,7 +122,7 @@ public static class ControlAssist
     ///     Defines an attached property for setting the minimum height of a control.
     /// </summary>
     public static readonly AttachedProperty<double> MinHeightProperty =
-        AvaloniaProperty.RegisterAttached<TemplatedControl, double>("MinHeight", typeof(TemplatedControl));
+        MjonirProperty.RegisterAttached<TemplatedControl, double>("MinHeight", typeof(TemplatedControl));
 
     /// <summary>
     ///     Gets the value of the <see cref="MinHeightProperty" />.
@@ -145,7 +145,7 @@ public static class ControlAssist
     ///     Defines an attached property for setting the maximum height of a control.
     /// </summary>
     public static readonly AttachedProperty<double> MaxHeightProperty =
-        AvaloniaProperty.RegisterAttached<TemplatedControl, double>("MaxHeight", typeof(TemplatedControl));
+        MjonirProperty.RegisterAttached<TemplatedControl, double>("MaxHeight", typeof(TemplatedControl));
 
     /// <summary>
     ///     Gets the value of the <see cref="MaxHeightProperty" />.
@@ -168,7 +168,7 @@ public static class ControlAssist
     ///     Defines an attached property that determines if a control should be read-only.
     /// </summary>
     public static readonly AttachedProperty<bool> ReadOnlyProperty =
-        AvaloniaProperty.RegisterAttached<TemplatedControl, bool>("ReadOnly", typeof(ControlAssist));
+        MjonirProperty.RegisterAttached<TemplatedControl, bool>("ReadOnly", typeof(ControlAssist));
 
     /// <summary>
     ///     Gets the value of the <see cref="ReadOnlyProperty" />.
@@ -190,7 +190,7 @@ public static class ControlAssist
     ///     Defines an attached property that determines if a control should display an icon.
     /// </summary>
     public static readonly AttachedProperty<bool> ShowIconProperty =
-        AvaloniaProperty.RegisterAttached<TemplatedControl, bool>("ShowIcon", typeof(ControlAssist));
+        MjonirProperty.RegisterAttached<TemplatedControl, bool>("ShowIcon", typeof(ControlAssist));
 
     /// <summary>
     ///     Sets the value of the <see cref="ShowIconProperty" />.

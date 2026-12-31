@@ -1,5 +1,5 @@
-﻿using Avalonia;
-using Avalonia.Controls.ApplicationLifetimes;
+﻿using Mjonir;
+using Mjonir.Controls.ApplicationLifetimes;
 using MiniMvvm;
 
 namespace ControlCatalog.ViewModels

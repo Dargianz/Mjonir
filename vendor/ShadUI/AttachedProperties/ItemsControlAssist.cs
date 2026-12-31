@@ -1,11 +1,11 @@
-using Avalonia;
-using Avalonia.Controls;
+using Mjonir;
+using Mjonir.Controls;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;
 
 /// <summary>
-///     Useful extension methods for <see cref="Avalonia.Controls.ItemsControl" />
+///     Useful extension methods for <see cref="Mjonir.Controls.ItemsControl" />
 /// </summary>
 public static class ItemsControlAssist
 {
@@ -13,7 +13,7 @@ public static class ItemsControlAssist
     ///     Gets or sets if scroll is animated.
     /// </summary>
     public static readonly AttachedProperty<bool> AnimatedScrollProperty =
-        AvaloniaProperty.RegisterAttached<ItemsControl, bool>("AnimatedScroll",
+        MjonirProperty.RegisterAttached<ItemsControl, bool>("AnimatedScroll",
             typeof(ItemsControl));
 
     static ItemsControlAssist()
@@ -22,7 +22,7 @@ public static class ItemsControlAssist
     }
 
     private static void HandleAnimatedScrollChanged(ItemsControl interactElem,
-        AvaloniaPropertyChangedEventArgs args)
+        MjonirPropertyChangedEventArgs args)
     {
         ScrollableExt.SetAnimatedScroll(interactElem, GetAnimatedScroll(interactElem));
     }

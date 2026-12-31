@@ -1,4 +1,4 @@
-﻿using Avalonia.Media;
+﻿using Mjonir.Media;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;

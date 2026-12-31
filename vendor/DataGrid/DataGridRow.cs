@@ -5,25 +5,25 @@
 
 #nullable disable
 
-using Avalonia.Controls.Metadata;
-using Avalonia.Controls.Primitives;
-using Avalonia.Controls.Shapes;
-using Avalonia.Controls.Templates;
-using Avalonia.Controls.Utils;
-using Avalonia.Data;
-using Avalonia.Input;
-using Avalonia.Media;
-using Avalonia.Utilities;
-using Avalonia.VisualTree;
+using Mjonir.Controls.Metadata;
+using Mjonir.Controls.Primitives;
+using Mjonir.Controls.Shapes;
+using Mjonir.Controls.Templates;
+using Mjonir.Controls.Utils;
+using Mjonir.Data;
+using Mjonir.Input;
+using Mjonir.Media;
+using Mjonir.Utilities;
+using Mjonir.VisualTree;
 using System;
 using System.Diagnostics;
-using Avalonia.Automation.Peers;
-using Avalonia.Automation;
+using Mjonir.Automation.Peers;
+using Mjonir.Automation;
 
-namespace Avalonia.Controls
+namespace Mjonir.Controls
 {
     /// <summary>
-    /// Represents a <see cref="T:Avalonia.Controls.DataGrid" /> row.
+    /// Represents a <see cref="T:Mjonir.Controls.DataGrid" /> row.
     /// </summary>
     [TemplatePart(DATAGRIDROW_elementBottomGridLine, typeof(Rectangle))]
     [TemplatePart(DATAGRIDROW_elementCells,          typeof(DataGridCellsPresenter))]
@@ -80,7 +80,7 @@ namespace Avalonia.Controls
         /// Identifies the Header dependency property.
         /// </summary>
         public static readonly StyledProperty<object> HeaderProperty =
-            AvaloniaProperty.Register<DataGridRow, object>(nameof(Header));
+            MjonirProperty.Register<DataGridRow, object>(nameof(Header));
 
         /// <summary>
         /// Gets or sets the row header.
@@ -92,7 +92,7 @@ namespace Avalonia.Controls
         }
 
         public static readonly DirectProperty<DataGridRow, bool> IsSelectedProperty =
-            AvaloniaProperty.RegisterDirect<DataGridRow, bool>(
+            MjonirProperty.RegisterDirect<DataGridRow, bool>(
                 nameof(IsSelected),
                 o => o.IsSelected,
                 (o, v) => o.IsSelected = v);
@@ -104,7 +104,7 @@ namespace Avalonia.Controls
         }
 
         public static readonly DirectProperty<DataGridRow, bool> IsValidProperty =
-            AvaloniaProperty.RegisterDirect<DataGridRow, bool>(
+            MjonirProperty.RegisterDirect<DataGridRow, bool>(
                 nameof(IsValid),
                 o => o.IsValid);
 
@@ -118,7 +118,7 @@ namespace Avalonia.Controls
         }
 
         public static readonly StyledProperty<IDataTemplate> DetailsTemplateProperty =
-            AvaloniaProperty.Register<DataGridRow, IDataTemplate>(nameof(DetailsTemplate));
+            MjonirProperty.Register<DataGridRow, IDataTemplate>(nameof(DetailsTemplate));
 
         /// <summary>
         /// Gets or sets the template that is used to display the details section of the row.
@@ -130,7 +130,7 @@ namespace Avalonia.Controls
         }
 
         public static readonly StyledProperty<bool> AreDetailsVisibleProperty =
-            AvaloniaProperty.Register<DataGridRow, bool>(nameof(AreDetailsVisible));
+            MjonirProperty.Register<DataGridRow, bool>(nameof(AreDetailsVisible));
 
         /// <summary>
         /// Gets or sets a value that indicates when the details section of the row is displayed.
@@ -152,7 +152,7 @@ namespace Avalonia.Controls
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="T:Avalonia.Controls.DataGridRow" /> class.
+        /// Initializes a new instance of the <see cref="T:Mjonir.Controls.DataGridRow" /> class.
         /// </summary>
         public DataGridRow()
         {
@@ -175,7 +175,7 @@ namespace Avalonia.Controls
             return new DataGridRowAutomationPeer(this);
         }
 
-        private void SetValueNoCallback<T>(AvaloniaProperty<T> property, T value, BindingPriority priority = BindingPriority.LocalValue)
+        private void SetValueNoCallback<T>(MjonirProperty<T> property, T value, BindingPriority priority = BindingPriority.LocalValue)
         {
             _areHandlersSuspended = true;
             try
@@ -188,7 +188,7 @@ namespace Avalonia.Controls
             }
         }
 
-        private void OnHeaderChanged(AvaloniaPropertyChangedEventArgs e)
+        private void OnHeaderChanged(MjonirPropertyChangedEventArgs e)
         {
             if (_headerElement != null)
             {
@@ -196,7 +196,7 @@ namespace Avalonia.Controls
             }
         }
 
-        private void OnDetailsTemplateChanged(AvaloniaPropertyChangedEventArgs e)
+        private void OnDetailsTemplateChanged(MjonirPropertyChangedEventArgs e)
         {
             var oldValue = (IDataTemplate)e.OldValue;
             var newValue = (IDataTemplate)e.NewValue;
@@ -214,7 +214,7 @@ namespace Avalonia.Controls
             }
         }
 
-        private void OnAreDetailsVisibleChanged(AvaloniaPropertyChangedEventArgs e)
+        private void OnAreDetailsVisibleChanged(MjonirPropertyChangedEventArgs e)
         {
             if (!_areHandlersSuspended)
             {
@@ -241,7 +241,7 @@ namespace Avalonia.Controls
 
         private int _index;
 
-        public static readonly DirectProperty<DataGridRow, int> IndexProperty = AvaloniaProperty.RegisterDirect<DataGridRow, int>(
+        public static readonly DirectProperty<DataGridRow, int> IndexProperty = MjonirProperty.RegisterDirect<DataGridRow, int>(
             nameof(Index), o => o.Index, (o, v) => o.Index = v);
 
         /// <summary>
@@ -471,10 +471,10 @@ namespace Avalonia.Controls
         }
 
         /// <summary>
-        /// Arranges the content of the <see cref="T:Avalonia.Controls.DataGridRow" />.
+        /// Arranges the content of the <see cref="T:Mjonir.Controls.DataGridRow" />.
         /// </summary>
         /// <returns>
-        /// The actual size used by the <see cref="T:Avalonia.Controls.DataGridRow" />.
+        /// The actual size used by the <see cref="T:Mjonir.Controls.DataGridRow" />.
         /// </returns>
         /// <param name="finalSize">
         /// The final area within the parent that this element should use to arrange itself and its children.
@@ -527,14 +527,14 @@ namespace Avalonia.Controls
         }
 
         /// <summary>
-        /// Measures the children of a <see cref="T:Avalonia.Controls.DataGridRow" /> to
+        /// Measures the children of a <see cref="T:Mjonir.Controls.DataGridRow" /> to
         /// prepare for arranging them during the <see cref="M:System.Windows.FrameworkElement.ArrangeOverride(System.Windows.Size)" /> pass.
         /// </summary>
         /// <param name="availableSize">
         /// The available size that this element can give to child elements. Indicates an upper limit that child elements should not exceed.
         /// </param>
         /// <returns>
-        /// The size that the <see cref="T:Avalonia.Controls.Primitives.DataGridRow" /> determines it needs during layout, based on its calculations of child object allocated sizes.
+        /// The size that the <see cref="T:Mjonir.Controls.Primitives.DataGridRow" /> determines it needs during layout, based on its calculations of child object allocated sizes.
         /// </returns>
         protected override Size MeasureOverride(Size availableSize)
         {
@@ -1070,7 +1070,7 @@ namespace Avalonia.Controls
             }
         }
 
-        protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+        protected override void OnPropertyChanged(MjonirPropertyChangedEventArgs change)
         {
             if (change.Property == DataContextProperty)
             {

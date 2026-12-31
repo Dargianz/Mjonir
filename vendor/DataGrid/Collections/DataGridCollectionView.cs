@@ -5,8 +5,8 @@
 
 #nullable disable
 
-using Avalonia.Controls.Utils;
-using Avalonia.Utilities;
+using Mjonir.Controls.Utils;
+using Mjonir.Utilities;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -18,7 +18,7 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 
-namespace Avalonia.Collections
+namespace Mjonir.Collections
 {
     /// <summary>
     /// Event argument used for page index change notifications. The requested page move
@@ -655,7 +655,7 @@ namespace Avalonia.Collections
         /// <summary>
         /// Gets the description of grouping, indexed by level.
         /// </summary>
-        public AvaloniaList<DataGridGroupDescription> GroupDescriptions
+        public MjonirList<DataGridGroupDescription> GroupDescriptions
         {
             get
             {
@@ -681,7 +681,7 @@ namespace Avalonia.Collections
         /// Gets the top-level groups, constructed according to the descriptions
         /// given in GroupDescriptions.
         /// </summary>
-        public IAvaloniaReadOnlyList<object> Groups
+        public IMjonirReadOnlyList<object> Groups
         {
             get
             {

@@ -13,13 +13,13 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
 using System.Text;
-using Avalonia.Controls;
-using Avalonia.Controls.Utils;
-using Avalonia.Data;
-using Avalonia.Data.Converters;
-using Avalonia.Utilities;
+using Mjonir.Controls;
+using Mjonir.Controls.Utils;
+using Mjonir.Data;
+using Mjonir.Data.Converters;
+using Mjonir.Utilities;
 
-namespace Avalonia.Collections
+namespace Mjonir.Collections
 {
 #if !DATAGRID_INTERNAL
     public
@@ -27,11 +27,11 @@ namespace Avalonia.Collections
 
     abstract class DataGridGroupDescription : INotifyPropertyChanged
     {
-        public AvaloniaList<object> GroupKeys { get; }
+        public MjonirList<object> GroupKeys { get; }
 
         public DataGridGroupDescription()
         {
-            GroupKeys = new AvaloniaList<object>();
+            GroupKeys = new MjonirList<object>();
             GroupKeys.CollectionChanged += (sender, e) => OnPropertyChanged(new PropertyChangedEventArgs(nameof(GroupKeys)));
         }
 
@@ -136,9 +136,9 @@ namespace Avalonia.Collections
 
         public object Key { get; }
         public int ItemCount => _itemCount;
-        public IAvaloniaReadOnlyList<object> Items => ProtectedItems;
+        public IMjonirReadOnlyList<object> Items => ProtectedItems;
 
-        protected AvaloniaList<object> ProtectedItems { get; }
+        protected MjonirList<object> ProtectedItems { get; }
         protected int ProtectedItemCount
         {
             get { return _itemCount; }
@@ -155,7 +155,7 @@ namespace Avalonia.Collections
         protected DataGridCollectionViewGroup(object key)
         {
             Key = key;
-            ProtectedItems = new AvaloniaList<object>();
+            ProtectedItems = new MjonirList<object>();
         }
 
         public abstract bool IsBottomLevel { get; }
@@ -274,14 +274,14 @@ namespace Avalonia.Collections
 
                     // we shouldn't get here, but just in case...
 
-                    return AvaloniaProperty.UnsetValue;
+                    return MjonirProperty.UnsetValue;
                 }
                 else
                 {
                     // the group is empty, or it has explicit subgroups.
                     // In either case, we cannot determine the first item -
                     // it could have gone into any of the subgroups.
-                    return AvaloniaProperty.UnsetValue;
+                    return MjonirProperty.UnsetValue;
                 }
             }
         }
@@ -342,7 +342,7 @@ namespace Avalonia.Collections
                 for (index = low; index < high; ++index)
                 {
                     object seed1 = (ProtectedItems[index] is DataGridCollectionViewGroupInternal subgroup) ? subgroup.SeedItem : ProtectedItems[index];
-                    if (seed1 == AvaloniaProperty.UnsetValue)
+                    if (seed1 == MjonirProperty.UnsetValue)
                     {
                         continue;
                     }
@@ -873,7 +873,7 @@ namespace Avalonia.Collections
         /// <summary>
         /// Private accessor for an ObservableCollection containing group descriptions
         /// </summary>
-        private readonly AvaloniaList<DataGridGroupDescription> _groupBy = new AvaloniaList<DataGridGroupDescription>();
+        private readonly MjonirList<DataGridGroupDescription> _groupBy = new MjonirList<DataGridGroupDescription>();
 
         /// <summary>
         /// Indicates whether the list of items (after applying the sort and filters, if any) 
@@ -911,7 +911,7 @@ namespace Avalonia.Collections
         /// <summary>
         /// Gets the description of grouping, indexed by level.
         /// </summary>
-        public virtual AvaloniaList<DataGridGroupDescription> GroupDescriptions => _groupBy;
+        public virtual MjonirList<DataGridGroupDescription> GroupDescriptions => _groupBy;
 
         /// <summary>
         /// Gets or sets the current IComparer being used

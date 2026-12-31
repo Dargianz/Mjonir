@@ -1,10 +1,10 @@
 ﻿using System;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.Metadata;
-using Avalonia.Controls.Primitives;
-using Avalonia.Data;
-using Avalonia.Interactivity;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Controls.Metadata;
+using Mjonir.Controls.Primitives;
+using Mjonir.Data;
+using Mjonir.Interactivity;
 
 namespace ControlCatalog.Controls
 {
@@ -15,7 +15,7 @@ namespace ControlCatalog.Controls
         /// Defines the <see cref="IsSelected"/> property.
         /// </summary>
         public static readonly StyledProperty<bool> IsSelectedProperty =
-            AvaloniaProperty.Register<SelectableButton, bool>(nameof(IsSelected), false,
+            MjonirProperty.Register<SelectableButton, bool>(nameof(IsSelected), false,
                 defaultBindingMode: BindingMode.TwoWay);
 
         /// <summary>
@@ -50,7 +50,7 @@ namespace ControlCatalog.Controls
         }
 
         /// <inheritdoc/>
-        protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+        protected override void OnPropertyChanged(MjonirPropertyChangedEventArgs change)
         {
             base.OnPropertyChanged(change);
 

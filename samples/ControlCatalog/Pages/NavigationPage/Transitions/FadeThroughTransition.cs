@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
-using Avalonia;
-using Avalonia.Animation;
-using Avalonia.Animation.Easings;
-using Avalonia.Media;
-using Avalonia.Styling;
+using Mjonir;
+using Mjonir.Animation;
+using Mjonir.Animation.Easings;
+using Mjonir.Media;
+using Mjonir.Styling;
 
 namespace ControlCatalog.Pages
 {
@@ -49,7 +49,7 @@ namespace ControlCatalog.Pages
 
             if (from != null)
             {
-                var outAnim = new Avalonia.Animation.Animation
+                var outAnim = new Mjonir.Animation.Animation
                 {
                     FillMode = FillMode.Forward,
                     Easing = FadeEasing,
@@ -85,7 +85,7 @@ namespace ControlCatalog.Pages
             {
                 to.IsVisible = true;
 
-                var inAnim = new Avalonia.Animation.Animation
+                var inAnim = new Mjonir.Animation.Animation
                 {
                     FillMode = FillMode.Forward,
                     Easing = FadeEasing,

@@ -1,5 +1,5 @@
-using Avalonia;
-using Avalonia.Controls;
+using Mjonir;
+using Mjonir.Controls;
 
 namespace ControlCatalog.Pages
 {
@@ -16,7 +16,7 @@ namespace ControlCatalog.Pages
             UpdateLengthStatus();
         }
 
-        private void OnLengthBoxPropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
+        private void OnLengthBoxPropertyChanged(object? sender, MjonirPropertyChangedEventArgs e)
         {
             if (e.Property == TextBox.TextProperty || e.Property == TextBox.MaxLengthProperty)
             {

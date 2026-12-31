@@ -9,9 +9,9 @@ using System.ComponentModel.DataAnnotations;
 using System.Text;
 using System.Threading;
 using System.Linq;
-using Avalonia.Data;
+using Mjonir.Data;
 
-namespace Avalonia.Controls.Utils
+namespace Mjonir.Controls.Utils
 {
     internal static class ValidationUtil
     {

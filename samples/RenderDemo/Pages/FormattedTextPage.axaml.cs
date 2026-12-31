@@ -1,9 +1,9 @@
 ﻿using System.Globalization;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Markup.Xaml;
-using Avalonia.Media;
-using Avalonia.Media.Immutable;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Markup.Xaml;
+using Mjonir.Media;
+using Mjonir.Media.Immutable;
 
 namespace RenderDemo.Pages
 {
@@ -16,7 +16,7 @@ namespace RenderDemo.Pages
 
         private void InitializeComponent()
         {
-            AvaloniaXamlLoader.Load(this);
+            MjonirXamlLoader.Load(this);
         }
 
         public override void Render(DrawingContext context)

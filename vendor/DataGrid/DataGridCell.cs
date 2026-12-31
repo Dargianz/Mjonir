@@ -5,18 +5,18 @@
 
 #nullable disable
 
-using Avalonia.Automation;
-using Avalonia.Automation.Peers;
-using Avalonia.Controls.Automation.Peers;
-using Avalonia.Controls.Metadata;
-using Avalonia.Controls.Primitives;
-using Avalonia.Controls.Shapes;
-using Avalonia.Input;
+using Mjonir.Automation;
+using Mjonir.Automation.Peers;
+using Mjonir.Controls.Automation.Peers;
+using Mjonir.Controls.Metadata;
+using Mjonir.Controls.Primitives;
+using Mjonir.Controls.Shapes;
+using Mjonir.Input;
 
-namespace Avalonia.Controls
+namespace Mjonir.Controls
 {
     /// <summary>
-    /// Represents an individual <see cref="T:Avalonia.Controls.DataGrid" /> cell.
+    /// Represents an individual <see cref="T:Mjonir.Controls.DataGrid" /> cell.
     /// </summary>
     [TemplatePart(DATAGRIDCELL_elementRightGridLine, typeof(Rectangle))]
     [PseudoClasses(":selected", ":current", ":edited", ":invalid", ":focus")]
@@ -33,7 +33,7 @@ namespace Avalonia.Controls
         bool _isValid = true;
 
         public static readonly DirectProperty<DataGridCell, bool> IsValidProperty =
-            AvaloniaProperty.RegisterDirect<DataGridCell, bool>(
+            MjonirProperty.RegisterDirect<DataGridCell, bool>(
                 nameof(IsValid),
                 o => o.IsValid);
 

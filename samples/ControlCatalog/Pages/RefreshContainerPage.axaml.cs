@@ -1,4 +1,4 @@
-﻿using Avalonia.Controls;
+﻿using Mjonir.Controls;
 using ControlCatalog.ViewModels;
 
 namespace ControlCatalog.Pages
@@ -18,7 +18,7 @@ namespace ControlCatalog.Pages
             DataContext = _viewModel;
         }
 
-        private void RefreshButton_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        private void RefreshButton_Click(object? sender, Mjonir.Interactivity.RoutedEventArgs e)
         {
             Refresh.RequestRefresh();
         }

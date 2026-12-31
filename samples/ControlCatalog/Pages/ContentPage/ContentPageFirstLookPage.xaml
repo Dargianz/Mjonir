@@ -1,4 +1,4 @@
-<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns="https://github.com/Dargianz/Mjonir"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="ControlCatalog.Pages.ContentPageFirstLookPage">
   <DockPanel>
@@ -20,7 +20,7 @@
 
         <TextBlock Text="Key Properties" FontWeight="SemiBold" />
         <TextBlock Text="• Header: nav bar title (string or Control)" FontSize="12" Opacity="0.8" TextWrapping="Wrap" />
-        <TextBlock Text="• Content: any Avalonia control" FontSize="12" Opacity="0.8" TextWrapping="Wrap" />
+        <TextBlock Text="• Content: any Mjonir control" FontSize="12" Opacity="0.8" TextWrapping="Wrap" />
         <TextBlock Text="• Background: page background brush" FontSize="12" Opacity="0.8" TextWrapping="Wrap" />
         <TextBlock Text="• HorizontalContentAlignment" FontSize="12" Opacity="0.8" />
         <TextBlock Text="• VerticalContentAlignment" FontSize="12" Opacity="0.8" />

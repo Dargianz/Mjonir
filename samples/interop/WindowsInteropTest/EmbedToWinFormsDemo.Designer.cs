@@ -1,4 +1,4 @@
-﻿using Avalonia.Win32.Interoperability;
+﻿using Mjonir.Win32.Interoperability;
 
 namespace WindowsInteropTest
 {
@@ -34,7 +34,7 @@ namespace WindowsInteropTest
             monthCalendar1 = new System.Windows.Forms.MonthCalendar();
             groupBox1 = new System.Windows.Forms.GroupBox();
             groupBox2 = new System.Windows.Forms.GroupBox();
-            avaloniaHost = new Avalonia.Win32.Interoperability.WinFormsAvaloniaControlHost();
+            avaloniaHost = new Mjonir.Win32.Interoperability.WinFormsMjonirControlHost();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             SuspendLayout();
@@ -46,7 +46,7 @@ namespace WindowsInteropTest
             OpenWindowButton.Name = "OpenWindowButton";
             OpenWindowButton.Size = new System.Drawing.Size(191, 84);
             OpenWindowButton.TabIndex = 0;
-            OpenWindowButton.Text = "Open Avalonia Window";
+            OpenWindowButton.Text = "Open Mjonir Window";
             OpenWindowButton.UseVisualStyleBackColor = true;
             OpenWindowButton.Click += OpenWindowButton_Click;
             //
@@ -82,7 +82,7 @@ namespace WindowsInteropTest
             groupBox2.Size = new System.Drawing.Size(584, 482);
             groupBox2.TabIndex = 3;
             groupBox2.TabStop = false;
-            groupBox2.Text = "Avalonia";
+            groupBox2.Text = "Mjonir";
             //
             // avaloniaHost
             //
@@ -115,6 +115,6 @@ namespace WindowsInteropTest
         private System.Windows.Forms.MonthCalendar monthCalendar1;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.GroupBox groupBox2;
-        private WinFormsAvaloniaControlHost avaloniaHost;
+        private WinFormsMjonirControlHost avaloniaHost;
     }
 }

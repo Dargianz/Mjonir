@@ -1,2 +1,2 @@
-T:Avalonia.Metadata.NotClientImplementableAttribute
-T:Avalonia.Metadata.UnstableAttribute
+T:Mjonir.Metadata.NotClientImplementableAttribute
+T:Mjonir.Metadata.UnstableAttribute

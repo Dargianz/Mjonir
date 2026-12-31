@@ -2,11 +2,11 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.Metadata;
-using Avalonia.Controls.Primitives;
-using Avalonia.Interactivity;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Controls.Metadata;
+using Mjonir.Controls.Primitives;
+using Mjonir.Interactivity;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;
@@ -36,7 +36,7 @@ internal class SimpleDialog : TemplatedControl, IDisposable
     }
 
     public static readonly StyledProperty<string> TitleProperty =
-        AvaloniaProperty.Register<SimpleDialog, string>(nameof(Title));
+        MjonirProperty.Register<SimpleDialog, string>(nameof(Title));
 
     public string Title
     {
@@ -45,7 +45,7 @@ internal class SimpleDialog : TemplatedControl, IDisposable
     }
 
     public static readonly StyledProperty<string> MessageProperty =
-        AvaloniaProperty.Register<SimpleDialog, string>(nameof(Message));
+        MjonirProperty.Register<SimpleDialog, string>(nameof(Message));
 
     public string Message
     {
@@ -54,7 +54,7 @@ internal class SimpleDialog : TemplatedControl, IDisposable
     }
 
     public static readonly StyledProperty<string> PrimaryButtonTextProperty =
-        AvaloniaProperty.Register<SimpleDialog, string>(nameof(PrimaryButtonText));
+        MjonirProperty.Register<SimpleDialog, string>(nameof(PrimaryButtonText));
 
     public string PrimaryButtonText
     {
@@ -63,7 +63,7 @@ internal class SimpleDialog : TemplatedControl, IDisposable
     }
 
     public static readonly StyledProperty<DialogButtonStyle> PrimaryButtonStyleProperty =
-        AvaloniaProperty.Register<SimpleDialog, DialogButtonStyle>(nameof(PrimaryButtonStyle));
+        MjonirProperty.Register<SimpleDialog, DialogButtonStyle>(nameof(PrimaryButtonStyle));
 
     public DialogButtonStyle PrimaryButtonStyle
     {
@@ -76,7 +76,7 @@ internal class SimpleDialog : TemplatedControl, IDisposable
     public Func<Task>? PrimaryCallbackAsync { get; set; }
 
     public static readonly StyledProperty<string> SecondaryButtonTextProperty =
-        AvaloniaProperty.Register<SimpleDialog, string>(nameof(SecondaryButtonText));
+        MjonirProperty.Register<SimpleDialog, string>(nameof(SecondaryButtonText));
 
     public string SecondaryButtonText
     {
@@ -85,7 +85,7 @@ internal class SimpleDialog : TemplatedControl, IDisposable
     }
 
     public static readonly StyledProperty<DialogButtonStyle> SecondaryButtonStyleProperty =
-        AvaloniaProperty.Register<SimpleDialog, DialogButtonStyle>(nameof(SecondaryButtonStyle),
+        MjonirProperty.Register<SimpleDialog, DialogButtonStyle>(nameof(SecondaryButtonStyle),
             DialogButtonStyle.Secondary);
 
     public DialogButtonStyle SecondaryButtonStyle
@@ -99,7 +99,7 @@ internal class SimpleDialog : TemplatedControl, IDisposable
     public Func<Task>? SecondaryCallbackAsync { get; set; }
 
     public static readonly StyledProperty<string> TertiaryButtonTextProperty =
-        AvaloniaProperty.Register<SimpleDialog, string>(nameof(TertiaryButtonText));
+        MjonirProperty.Register<SimpleDialog, string>(nameof(TertiaryButtonText));
 
     public string TertiaryButtonText
     {
@@ -108,7 +108,7 @@ internal class SimpleDialog : TemplatedControl, IDisposable
     }
 
     public static readonly StyledProperty<DialogButtonStyle> TertiaryButtonStyleProperty =
-        AvaloniaProperty.Register<SimpleDialog, DialogButtonStyle>(nameof(TertiaryButtonStyle),
+        MjonirProperty.Register<SimpleDialog, DialogButtonStyle>(nameof(TertiaryButtonStyle),
             DialogButtonStyle.Outline);
 
     public DialogButtonStyle TertiaryButtonStyle
@@ -122,7 +122,7 @@ internal class SimpleDialog : TemplatedControl, IDisposable
     public Func<Task>? TertiaryCallbackAsync { get; set; }
 
     public static readonly StyledProperty<string> CancelButtonTextProperty =
-        AvaloniaProperty.Register<SimpleDialog, string>(nameof(CancelButtonText));
+        MjonirProperty.Register<SimpleDialog, string>(nameof(CancelButtonText));
 
     public string CancelButtonText
     {
@@ -135,7 +135,7 @@ internal class SimpleDialog : TemplatedControl, IDisposable
     public Func<Task>? CancelCallbackAsync { get; set; }
 
     public static readonly StyledProperty<DialogButtonStyle> CancelButtonStyleProperty =
-        AvaloniaProperty.Register<SimpleDialog, DialogButtonStyle>(nameof(CancelButtonStyle),
+        MjonirProperty.Register<SimpleDialog, DialogButtonStyle>(nameof(CancelButtonStyle),
             DialogButtonStyle.Outline);
 
     public DialogButtonStyle CancelButtonStyle

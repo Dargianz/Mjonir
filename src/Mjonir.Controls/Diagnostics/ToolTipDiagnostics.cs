@@ -1,0 +1,13 @@
+﻿namespace Mjonir.Controls.Diagnostics
+{
+    /// <summary>
+    /// Helper class to provide diagnostics information for <see cref="ToolTip"/>.
+    /// </summary>
+    public static class ToolTipDiagnostics
+    {
+        /// <summary>
+        /// Provides access to the internal <see cref="ToolTip.ToolTipProperty"/> for use in DevTools.
+        /// </summary>
+        public static readonly MjonirProperty<ToolTip?> ToolTipProperty = ToolTip.ToolTipProperty;
+    }
+}

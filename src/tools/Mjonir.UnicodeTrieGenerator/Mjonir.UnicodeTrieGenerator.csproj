@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>$(AvsCurrentTargetFramework)</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Mjonir.UnicodeTrieGenerator</RootNamespace>
+    <Nullable>enable</Nullable>
+    <NoWarn>$(NoWarn);CA1304;CA1815;CA1854</NoWarn>
+  </PropertyGroup>
+  <!--
+    The generator deliberately does NOT reference Mjonir.Base. It links only
+    the trie data structures, the bit-packing constants, and the Unicode
+    version/URL source-of-truth — never the enum types it generates, since
+    that would be a circular dependency. The generator instead resolves every
+    UCD tag/name to an int index via the DataEntry list each Create*Enum
+    method returns.
+  -->
+  <ItemGroup>
+    <Compile Include="..\..\Mjonir.Base\Media\TextFormatting\Unicode\UnicodeTrie.cs"
+             LinkBase="Linked\Mjonir.Base\Unicode" />
+    <Compile Include="..\..\Mjonir.Base\Media\TextFormatting\Unicode\UnicodeTrieBuilder.cs"
+             LinkBase="Linked\Mjonir.Base\Unicode" />
+    <Compile Include="..\..\Mjonir.Base\Media\TextFormatting\Unicode\UnicodeTrieBuilder.Constants.cs"
+             LinkBase="Linked\Mjonir.Base\Unicode" />
+    <Compile Include="..\..\Mjonir.Base\Media\TextFormatting\Unicode\UnicodeData.cs"
+             LinkBase="Linked\Mjonir.Base\Unicode" />
+    <Compile Include="..\..\Mjonir.Base\Media\TextFormatting\Unicode\UnicodeDataSource.cs"
+             LinkBase="Linked\Mjonir.Base\Unicode" />
+  </ItemGroup>
+</Project>

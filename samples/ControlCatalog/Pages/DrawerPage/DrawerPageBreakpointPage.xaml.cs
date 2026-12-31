@@ -1,6 +1,6 @@
-using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
-using Avalonia.Interactivity;
+using Mjonir.Controls;
+using Mjonir.Controls.Primitives;
+using Mjonir.Interactivity;
 
 namespace ControlCatalog.Pages
 {
@@ -27,7 +27,7 @@ namespace ControlCatalog.Pages
             DemoDrawer.PropertyChanged -= OnDrawerPropertyChanged;
         }
 
-        private void OnDrawerPropertyChanged(object? sender, Avalonia.AvaloniaPropertyChangedEventArgs e)
+        private void OnDrawerPropertyChanged(object? sender, Mjonir.MjonirPropertyChangedEventArgs e)
         {
             if (e.Property == DrawerPage.BoundsProperty)
                 UpdateStatus();

@@ -1,9 +1,9 @@
 using System;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Input;
-using Avalonia.LogicalTree;
-using Avalonia.Rendering.Composition;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Input;
+using Mjonir.LogicalTree;
+using Mjonir.Rendering.Composition;
 
 namespace ControlCatalog.Pages
 {

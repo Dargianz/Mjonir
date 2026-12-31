@@ -1,14 +1,14 @@
 using System;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Media;
-using Avalonia.OpenGL;
-using Avalonia.Platform;
-using Avalonia.Rendering.Composition;
-using Avalonia.Skia;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Media;
+using Mjonir.OpenGL;
+using Mjonir.Platform;
+using Mjonir.Rendering.Composition;
+using Mjonir.Skia;
 using ControlCatalog.Pages.OpenGl;
 using SkiaSharp;
-using static Avalonia.OpenGL.GlConsts;
+using static Mjonir.OpenGL.GlConsts;
 
 namespace ControlCatalog.Pages;
 
@@ -160,7 +160,7 @@ public partial class OpenGlLeasePage : ContentPage
         InitializeComponent();
     }
 
-    private void KnobsPropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs change)
+    private void KnobsPropertyChanged(object? sender, MjonirPropertyChangedEventArgs change)
     {
         if (change.Property == GlPageKnobs.YawProperty
             || change.Property == GlPageKnobs.RollProperty

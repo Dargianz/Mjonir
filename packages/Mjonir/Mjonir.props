@@ -1,0 +1,18 @@
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <MjonirPreviewerNetCoreToolPath>$(MSBuildThisFileDirectory)\..\tools\net8.0\designer\Mjonir.Designer.HostApp.dll</MjonirPreviewerNetCoreToolPath>
+    <MjonirBuildTasksLocation>$(MSBuildThisFileDirectory)\..\tools\netstandard2.0\Mjonir.Build.Tasks.dll</MjonirBuildTasksLocation>
+    <EnableMjonirXamlCompilation Condition="'$(EnableMjonirXamlCompilation)'==''">true</EnableMjonirXamlCompilation>
+    <MjonirXamlIlVerifyIl Condition="'$(MjonirXamlIlVerifyIl)'==''">false</MjonirXamlIlVerifyIl>
+    <MjonirUseCompiledBindingsByDefault Condition="'$(MjonirUseCompiledBindingsByDefault)'==''">true</MjonirUseCompiledBindingsByDefault>
+    <MjonirNameGeneratorAttachDevTools Condition="'$(MjonirNameGeneratorAttachDevTools)' == ''">true</MjonirNameGeneratorAttachDevTools>
+  </PropertyGroup>
+  <Import Project="$(MSBuildThisFileDirectory)\MjonirBuildTasks.props"/>
+  <Import Project="$(MSBuildThisFileDirectory)\Mjonir.Generators.props"/>
+  <Import Project="$(MSBuildThisFileDirectory)..\build\MjonirVersion.props" />
+
+  <!-- Allow loading the MjonirVS extension when referencing the Mjonir nuget package -->
+  <ItemGroup>
+    <ProjectCapability Include="Mjonir"/>
+  </ItemGroup>
+</Project>

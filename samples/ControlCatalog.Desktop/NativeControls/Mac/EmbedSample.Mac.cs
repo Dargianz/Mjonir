@@ -1,8 +1,8 @@
 using System;
 using System.Runtime.InteropServices;
 
-using Avalonia.Controls.Platform;
-using Avalonia.Platform;
+using Mjonir.Controls.Platform;
+using Mjonir.Platform;
 using ControlCatalog.Pages;
 
 namespace ControlCatalog.Desktop;

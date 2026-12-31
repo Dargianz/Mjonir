@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
-using Avalonia;
-using Avalonia.Controls;
+using Mjonir;
+using Mjonir.Controls;
 using IntegrationTestApp.Models;
 using IntegrationTestApp.Pages;
 using IntegrationTestApp.ViewModels;

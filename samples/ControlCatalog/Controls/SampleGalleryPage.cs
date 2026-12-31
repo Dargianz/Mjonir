@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Input;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Layout;
-using Avalonia.Media;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Layout;
+using Mjonir.Media;
 using MiniMvvm;
 
 namespace ControlCatalog.Controls
@@ -21,14 +21,14 @@ namespace ControlCatalog.Controls
     public class SampleGalleryPage : ContentPage
     {
         public static readonly StyledProperty<string?> DescriptionProperty =
-            AvaloniaProperty.Register<SampleGalleryPage, string?>(nameof(Description));
+            MjonirProperty.Register<SampleGalleryPage, string?>(nameof(Description));
 
         public static readonly DirectProperty<SampleGalleryPage, IReadOnlyList<SampleInfo>> SamplesProperty =
-            AvaloniaProperty.RegisterDirect<SampleGalleryPage, IReadOnlyList<SampleInfo>>(
+            MjonirProperty.RegisterDirect<SampleGalleryPage, IReadOnlyList<SampleInfo>>(
                 nameof(Samples), o => o.Samples, (o, v) => o.Samples = v);
 
         public static readonly DirectProperty<SampleGalleryPage, IReadOnlyList<SampleInfoGroup>> GroupsProperty =
-            AvaloniaProperty.RegisterDirect<SampleGalleryPage, IReadOnlyList<SampleInfoGroup>>(
+            MjonirProperty.RegisterDirect<SampleGalleryPage, IReadOnlyList<SampleInfoGroup>>(
                 nameof(Groups), o => o.Groups);
 
         private IReadOnlyList<SampleInfo> _samples = [];
@@ -70,7 +70,7 @@ namespace ControlCatalog.Controls
         // Pages derive from this class, and a theme is looked up by the exact type.
         protected override Type StyleKeyOverride => typeof(SampleGalleryPage);
 
-        protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+        protected override void OnPropertyChanged(MjonirPropertyChangedEventArgs change)
         {
             base.OnPropertyChanged(change);
 

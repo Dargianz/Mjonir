@@ -2,7 +2,7 @@ using System;
 using System.ComponentModel;
 using System.Linq.Expressions;
 using System.Reflection;
-using Avalonia.Reactive;
+using Mjonir.Reactive;
 
 namespace MiniMvvm
 {

@@ -1,13 +1,13 @@
 using System.Diagnostics;
 using System.Runtime.InteropServices;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.LogicalTree;
-using Avalonia.Media;
-using Avalonia.Media.Imaging;
-using Avalonia.Media.Immutable;
-using Avalonia.Platform;
-using Avalonia.Threading;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.LogicalTree;
+using Mjonir.Media;
+using Mjonir.Media.Imaging;
+using Mjonir.Media.Immutable;
+using Mjonir.Platform;
+using Mjonir.Threading;
 
 namespace RenderDemo.Pages
 {

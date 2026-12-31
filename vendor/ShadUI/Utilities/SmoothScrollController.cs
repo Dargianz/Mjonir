@@ -1,10 +1,10 @@
 ﻿using System;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
-using Avalonia.Input;
-using Avalonia.Interactivity;
-using Avalonia.VisualTree;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Controls.Primitives;
+using Mjonir.Input;
+using Mjonir.Interactivity;
+using Mjonir.VisualTree;
 using System.Linq;
 
 // ReSharper disable once CheckNamespace

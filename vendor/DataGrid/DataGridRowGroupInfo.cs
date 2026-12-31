@@ -3,9 +3,9 @@
 // Please see http://go.microsoft.com/fwlink/?LinkID=131993 for details.
 // All other rights reserved.
 
-using Avalonia.Collections;
+using Mjonir.Collections;
 
-namespace Avalonia.Controls
+namespace Mjonir.Controls
 {
 
     internal class DataGridRowGroupInfo

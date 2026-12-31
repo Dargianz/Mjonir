@@ -1,7 +1,7 @@
 using System.Linq;
-using Avalonia.Controls;
-using Avalonia.Input.GestureRecognizers;
-using Avalonia.Interactivity;
+using Mjonir.Controls;
+using Mjonir.Input.GestureRecognizers;
+using Mjonir.Interactivity;
 
 namespace ControlCatalog.Pages
 {
@@ -50,11 +50,11 @@ namespace ControlCatalog.Pages
                     {
                         Text = $"{item.Content} page content",
                         FontSize = 16,
-                        HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
-                        VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center
+                        HorizontalAlignment = Mjonir.Layout.HorizontalAlignment.Center,
+                        VerticalAlignment = Mjonir.Layout.VerticalAlignment.Center
                     },
-                    HorizontalContentAlignment = Avalonia.Layout.HorizontalAlignment.Stretch,
-                    VerticalContentAlignment = Avalonia.Layout.VerticalAlignment.Stretch
+                    HorizontalContentAlignment = Mjonir.Layout.HorizontalAlignment.Stretch,
+                    VerticalContentAlignment = Mjonir.Layout.VerticalAlignment.Stretch
                 };
                 DemoDrawer.IsOpen = false;
             }

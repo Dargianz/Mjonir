@@ -4,9 +4,9 @@ using System.IO;
 using System.Linq;
 using System.Numerics;
 using System.Runtime.InteropServices;
-using Avalonia;
-using Avalonia.OpenGL;
-using static Avalonia.OpenGL.GlConsts;
+using Mjonir;
+using Mjonir.OpenGL;
+using static Mjonir.OpenGL.GlConsts;
 // ReSharper disable StringLiteralTypo
 
 namespace ControlCatalog.Pages.OpenGl;

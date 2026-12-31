@@ -1,14 +1,14 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Input;
-using Avalonia.Media;
-using Avalonia.Platform;
-using Avalonia.Rendering.SceneGraph;
-using Avalonia.Skia;
-using Avalonia.Threading;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Input;
+using Mjonir.Media;
+using Mjonir.Platform;
+using Mjonir.Rendering.SceneGraph;
+using Mjonir.Skia;
+using Mjonir.Threading;
 using SkiaSharp;
 
 namespace ControlCatalog.Pages
@@ -18,7 +18,7 @@ namespace ControlCatalog.Pages
     /// The bar background has a bezier "dip" that travels to the selected tab.
     /// Each icon is drawn progressively using SKPathMeasure for the fill animation.
     /// </summary>
-    public partial class FluidNavBar : Control, Avalonia.Rendering.ICustomHitTest
+    public partial class FluidNavBar : Control, Mjonir.Rendering.ICustomHitTest
     {
         internal const double NominalHeight    = 56.0;
         internal const double CircleRadius     = 25.0;
@@ -90,7 +90,7 @@ namespace ControlCatalog.Pages
             Cursor = new Cursor(StandardCursorType.Hand);
         }
 
-        protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+        protected override void OnPropertyChanged(MjonirPropertyChangedEventArgs change)
         {
             base.OnPropertyChanged(change);
 

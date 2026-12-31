@@ -1,15 +1,15 @@
-using Avalonia;
-using Avalonia.X11;
+using Mjonir;
+using Mjonir.X11;
 using Gdk;
 using Color = Cairo.Color;
 
 namespace XEmbedSample;
 
-public class AvaloniaXEmbedGtkSocket : Gtk.Socket
+public class MjonirXEmbedGtkSocket : Gtk.Socket
 {
     private readonly RGBA _backgroundColor;
     private XEmbedPlug? _avaloniaPlug;
-    public AvaloniaXEmbedGtkSocket(RGBA backgroundColor)
+    public MjonirXEmbedGtkSocket(RGBA backgroundColor)
     {
         _backgroundColor = backgroundColor;
     }
@@ -31,7 +31,7 @@ public class AvaloniaXEmbedGtkSocket : Gtk.Socket
         base.OnRealized();
         _avaloniaPlug ??= XEmbedPlug.Create();
         _avaloniaPlug.ScaleFactor = ScaleFactor;
-        _avaloniaPlug.BackgroundColor = Avalonia.Media.Color.FromRgb((byte)(_backgroundColor.Red * 255),
+        _avaloniaPlug.BackgroundColor = Mjonir.Media.Color.FromRgb((byte)(_backgroundColor.Red * 255),
             (byte)(_backgroundColor.Green * 255),
             (byte)(_backgroundColor.Blue * 255)
         );

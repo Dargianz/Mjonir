@@ -4,13 +4,13 @@ using System.IO;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using Avalonia;
-using Avalonia.Animation;
-using Avalonia.Media;
-using Avalonia.Media.Imaging;
-using Avalonia.Platform;
-using Avalonia.Styling;
-using Avalonia.VisualTree;
+using Mjonir;
+using Mjonir.Animation;
+using Mjonir.Media;
+using Mjonir.Media.Imaging;
+using Mjonir.Platform;
+using Mjonir.Styling;
+using Mjonir.VisualTree;
 using MiniMvvm;
 
 namespace ControlCatalog.ViewModels

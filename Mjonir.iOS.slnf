@@ -1,0 +1,31 @@
+﻿{
+  "solution": {
+    "path": "Mjonir.slnx",
+    "projects": [
+      "packages\\Mjonir\\Mjonir.csproj",
+      "samples\\ControlCatalog.iOS\\ControlCatalog.iOS.csproj",
+      "samples\\ControlCatalog\\ControlCatalog.csproj",
+      "samples\\MiniMvvm\\MiniMvvm.csproj",
+      "samples\\SafeAreaDemo.iOS\\SafeAreaDemo.iOS.csproj",
+      "samples\\SafeAreaDemo\\SafeAreaDemo.csproj",
+      "src\\Mjonir.Base\\Mjonir.Base.csproj",
+      "src\\Mjonir.Build.Tasks\\Mjonir.Build.Tasks.csproj",
+      "src\\Mjonir.Controls.ColorPicker\\Mjonir.Controls.ColorPicker.csproj",
+      "src\\Mjonir.Controls\\Mjonir.Controls.csproj",
+      "src\\Mjonir.Dialogs\\Mjonir.Dialogs.csproj",
+      "src\\Mjonir.Fonts.Inter\\Mjonir.Fonts.Inter.csproj",
+      "src\\Mjonir.Remote.Protocol\\Mjonir.Remote.Protocol.csproj",
+      "src\\Mjonir.Themes.Fluent\\Mjonir.Themes.Fluent.csproj",
+      "src\\Mjonir.Themes.Simple\\Mjonir.Themes.Simple.csproj",
+      "src\\HarfBuzz\\Mjonir.HarfBuzz\\Mjonir.HarfBuzz.csproj",
+      "src\\iOS\\Mjonir.iOS\\Mjonir.iOS.csproj",
+      "src\\Markup\\Mjonir.Markup.Xaml\\Mjonir.Markup.Xaml.csproj",
+      "src\\Markup\\Mjonir.Markup\\Mjonir.Markup.csproj",
+      "src\\Skia\\Mjonir.Skia\\Mjonir.Skia.csproj",
+      "src\\tools\\Mjonir.Analyzers.CodeFixes.CSharp\\Mjonir.Analyzers.CodeFixes.CSharp.csproj",
+      "src\\tools\\Mjonir.Analyzers.CSharp\\Mjonir.Analyzers.CSharp.csproj",
+      "src\\tools\\Mjonir.Analyzers.VisualBasic\\Mjonir.Analyzers.VisualBasic.csproj",
+      "src\\tools\\Mjonir.Generators\\Mjonir.Generators.csproj"
+    ]
+  }
+}

@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using Avalonia.Controls;
-using Avalonia.Data;
-using Avalonia.Data.Converters;
-using Avalonia.LogicalTree;
+using Mjonir.Controls;
+using Mjonir.Data;
+using Mjonir.Data.Converters;
+using Mjonir.LogicalTree;
 using ControlCatalog.Models;
 
 namespace ControlCatalog.Pages

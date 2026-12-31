@@ -1,6 +1,6 @@
-using Avalonia.Controls;
-using Avalonia.Interactivity;
-using Avalonia.Markup.Xaml;
+using Mjonir.Controls;
+using Mjonir.Interactivity;
+using Mjonir.Markup.Xaml;
 using SafeAreaDemo.ViewModels;
 
 namespace SafeAreaDemo.Views
@@ -9,7 +9,7 @@ namespace SafeAreaDemo.Views
     {
         public MainView()
         {
-            AvaloniaXamlLoader.Load(this);
+            MjonirXamlLoader.Load(this);
         }
 
         /// <inheritdoc/>

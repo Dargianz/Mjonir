@@ -1,7 +1,7 @@
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
-using Avalonia.Controls.Metadata;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Controls.Primitives;
+using Mjonir.Controls.Metadata;
 
 namespace ControlCatalog.Controls
 {
@@ -36,25 +36,25 @@ namespace ControlCatalog.Controls
         private const double NarrowThreshold = 620;
 
         public static readonly StyledProperty<string?> DescriptionProperty =
-            AvaloniaProperty.Register<SampleSection, string?>(nameof(Description));
+            MjonirProperty.Register<SampleSection, string?>(nameof(Description));
 
         public static readonly StyledProperty<object?> OptionsProperty =
-            AvaloniaProperty.Register<SampleSection, object?>(nameof(Options));
+            MjonirProperty.Register<SampleSection, object?>(nameof(Options));
 
         public static readonly StyledProperty<string?> CodeProperty =
-            AvaloniaProperty.Register<SampleSection, string?>(nameof(Code));
+            MjonirProperty.Register<SampleSection, string?>(nameof(Code));
 
         public static readonly StyledProperty<CodeLanguage> CodeLanguageProperty =
-            AvaloniaProperty.Register<SampleSection, CodeLanguage>(nameof(CodeLanguage));
+            MjonirProperty.Register<SampleSection, CodeLanguage>(nameof(CodeLanguage));
 
         public static readonly StyledProperty<SampleStage> StageProperty =
-            AvaloniaProperty.Register<SampleSection, SampleStage>(nameof(Stage), SampleStage.Padded);
+            MjonirProperty.Register<SampleSection, SampleStage>(nameof(Stage), SampleStage.Padded);
 
         public static readonly StyledProperty<double> StageMinHeightProperty =
-            AvaloniaProperty.Register<SampleSection, double>(nameof(StageMinHeight), 72);
+            MjonirProperty.Register<SampleSection, double>(nameof(StageMinHeight), 72);
 
         public static readonly StyledProperty<double> StageHeightProperty =
-            AvaloniaProperty.Register<SampleSection, double>(nameof(StageHeight), double.NaN);
+            MjonirProperty.Register<SampleSection, double>(nameof(StageHeight), double.NaN);
 
         /// <summary>
         /// What this example shows, in one sentence.
@@ -122,7 +122,7 @@ namespace ControlCatalog.Controls
             set => SetValue(StageHeightProperty, value);
         }
 
-        protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+        protected override void OnPropertyChanged(MjonirPropertyChangedEventArgs change)
         {
             base.OnPropertyChanged(change);
 

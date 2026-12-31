@@ -1,9 +1,9 @@
 using System;
 using System.IO;
 using System.Threading.Tasks;
-using Avalonia.Controls;
-using Avalonia.Interactivity;
-using Avalonia.Markup.Xaml;
+using Mjonir.Controls;
+using Mjonir.Interactivity;
+using Mjonir.Markup.Xaml;
 
 namespace UnloadableAssemblyLoadContext;
 
@@ -14,7 +14,7 @@ public partial class MainWindow : Window
 
     public MainWindow()
     {
-        AvaloniaXamlLoader.Load(this);
+        MjonirXamlLoader.Load(this);
     }
 
     protected override void OnOpened(EventArgs e)

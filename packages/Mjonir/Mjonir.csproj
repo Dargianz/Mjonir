@@ -1,0 +1,96 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+      <TargetFrameworks>$(AvsCurrentTargetFramework);$(AvsLegacyTargetFrameworks)</TargetFrameworks>
+      <PackageId>Mjonir</PackageId>
+  </PropertyGroup>
+
+  <ItemGroup>
+      <ProjectReference Include="../../src/Mjonir.Remote.Protocol/Mjonir.Remote.Protocol.csproj" />
+      <ProjectReference Include="../../src/Mjonir.Build.Tasks/Mjonir.Build.Tasks.csproj"
+                        PrivateAssets="all" />
+      <ProjectReference Include="../../src/tools/Mjonir.Generators/Mjonir.Generators.csproj"
+                        ReferenceOutputAssembly="false"
+                        PrivateAssets="all"
+                        OutputItemType="Analyzer" />
+      <ProjectReference Include="../../src/tools/Mjonir.Analyzers.CSharp/Mjonir.Analyzers.CSharp.csproj"
+                        ReferenceOutputAssembly="false" 
+                        PrivateAssets="all"
+                        OutputItemType="Analyzer" />
+      <ProjectReference Include="../../src/tools/Mjonir.Analyzers.CodeFixes.CSharp/Mjonir.Analyzers.CodeFixes.CSharp.csproj"
+                        ReferenceOutputAssembly="false" 
+                        PrivateAssets="all" 
+                        OutputItemType="Analyzer" />
+      <ProjectReference Include="../../src/tools/Mjonir.Analyzers.VisualBasic/Mjonir.Analyzers.VisualBasic.csproj"
+                        ReferenceOutputAssembly="false"
+                        PrivateAssets="all"
+                        OutputItemType="Analyzer" />
+  </ItemGroup>
+
+  <PropertyGroup>
+      <DesignerHostAppPath>../../src/tools</DesignerHostAppPath>
+  </PropertyGroup>
+
+  <Target Name="AddDesignerHostAppsToPackage" BeforeTargets="GenerateNuspec">
+    <MSBuild Projects="$(DesignerHostAppPath)/Mjonir.Designer.HostApp/Mjonir.Designer.HostApp.csproj" Properties="Configuration=$(Configuration);&#xA;Platform=$(Platform)" />
+
+    <ItemGroup>
+      <_PackageFiles Include="$(DesignerHostAppPath)/Mjonir.Designer.HostApp/bin/$(Configuration)/$(AvsCurrentTargetFramework)/Mjonir.Designer.HostApp.dll">
+        <PackagePath>tools/$(AvsCurrentTargetFramework)/designer</PackagePath>
+        <Visible>false</Visible>
+        <BuildAction>None</BuildAction>
+      </_PackageFiles>
+      <_PackageFiles Include="$(DesignerHostAppPath)/Mjonir.Designer.HostApp/bin/$(Configuration)/$(AvsLegacyTargetFrameworks)/Mjonir.Designer.HostApp.dll">
+        <PackagePath>tools/$(AvsLegacyTargetFrameworks)/designer</PackagePath>
+        <Visible>false</Visible>
+        <BuildAction>None</BuildAction>
+      </_PackageFiles>
+    </ItemGroup>
+  </Target>
+  
+  <ItemGroup>
+    <Content Include="*.props">
+       <Pack>true</Pack>
+       <PackagePath>build\;buildTransitive\</PackagePath>
+    </Content>
+    <Content Include="..\..\src\tools\Mjonir.Generators\Mjonir.Generators.props">
+      <Pack>true</Pack>
+      <PackagePath>build\;buildTransitive\</PackagePath>
+    </Content>
+    <Content Include="*.targets">
+      <Pack>true</Pack>
+      <PackagePath>build\;buildTransitive\</PackagePath>
+    </Content>
+    <Content Include="MjonirItemSchema.xaml">
+      <Pack>true</Pack>
+      <PackagePath>build\;buildTransitive\</PackagePath>
+    </Content>
+    <Content Include="MjonirRules.Project.xml">
+      <Pack>true</Pack>
+      <PackagePath>build\;buildTransitive\</PackagePath>
+    </Content>
+  </ItemGroup>
+  <Import Project="..\..\build\SharedVersion.props" />
+  <PropertyGroup>
+    <PackageProjectUrl>https://github.com/Dargianz/Mjonir</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Dargianz/Mjonir</RepositoryUrl>
+    <PackageDescription>Mjonir is Dargianz's fork of Mjonir, a cross-platform UI framework for .NET.</PackageDescription>
+  </PropertyGroup>
+  <Import Project="..\..\build\CoreLibraries.props" />
+  <Import Project="..\..\build\SourceLink.props" Condition="'$(DisableSourceLink)' == ''" />
+
+  <Target Name="WriteCurrentPackageVersionProps" BeforeTargets="_GetPackageFiles">
+    <PropertyGroup>
+      <PackageVersionPropsPath>$(IntermediateOutputPath)/MjonirVersion.props</PackageVersionPropsPath>
+    </PropertyGroup>
+    <WriteLinesToFile
+      File="$(PackageVersionPropsPath)"
+      Overwrite="true"
+      Lines="&lt;Project&gt;&lt;PropertyGroup&gt;&lt;MjonirMainPackageVersion&gt;$(PackageVersion)&lt;/MjonirMainPackageVersion&gt;&lt;/PropertyGroup&gt;&lt;/Project&gt;" />
+    <ItemGroup>
+      <Content Include="$(PackageVersionPropsPath)">
+        <Pack>true</Pack>
+        <PackagePath>build</PackagePath>
+      </Content>
+    </ItemGroup>
+  </Target>
+</Project>

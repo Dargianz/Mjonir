@@ -1,0 +1,30 @@
+﻿<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <MjonirNameGeneratorIsEnabled Condition="'$(MjonirNameGeneratorIsEnabled)' == ''">true</MjonirNameGeneratorIsEnabled>
+    <MjonirNameGeneratorBehavior Condition="'$(MjonirNameGeneratorBehavior)' == ''">InitializeComponent</MjonirNameGeneratorBehavior>
+    <MjonirNameGeneratorDefaultFieldModifier Condition="'$(MjonirNameGeneratorDefaultFieldModifier)' == ''">internal</MjonirNameGeneratorDefaultFieldModifier>
+    <MjonirNameGeneratorFilterByPath Condition="'$(MjonirNameGeneratorFilterByPath)' == ''">*</MjonirNameGeneratorFilterByPath>
+    <MjonirNameGeneratorFilterByNamespace Condition="'$(MjonirNameGeneratorFilterByNamespace)' == ''">*</MjonirNameGeneratorFilterByNamespace>
+    <MjonirNameGeneratorViewFileNamingStrategy Condition="'$(MjonirNameGeneratorViewFileNamingStrategy)' == ''">NamespaceAndClassName</MjonirNameGeneratorViewFileNamingStrategy>
+    <MjonirNameGeneratorAttachDevTools Condition="'$(MjonirNameGeneratorAttachDevTools)' == ''">true</MjonirNameGeneratorAttachDevTools>
+    <MjonirPropertyGeneratorIsEnabled Condition="'$(MjonirPropertyGeneratorIsEnabled)' == ''">true</MjonirPropertyGeneratorIsEnabled>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Mark MjonirXaml/MjonirResource metadata visible for the Roslyn-compiler -->
+    <CompilerVisibleItemMetadata Include="AdditionalFiles" MetadataName="SourceItemGroup"/>
+    <!-- Mark Mjonir.Generators config properties visible for the Roslyn-compiler  -->
+    <CompilerVisibleProperty Include="MjonirNameGeneratorIsEnabled" />
+    <CompilerVisibleProperty Include="MjonirNameGeneratorBehavior" />
+    <CompilerVisibleProperty Include="MjonirNameGeneratorDefaultFieldModifier" />
+    <CompilerVisibleProperty Include="MjonirNameGeneratorFilterByPath" />
+    <CompilerVisibleProperty Include="MjonirNameGeneratorFilterByNamespace" />
+    <CompilerVisibleProperty Include="MjonirNameGeneratorViewFileNamingStrategy" />
+    <CompilerVisibleProperty Include="MjonirNameGeneratorAttachDevTools"/>
+    <CompilerVisibleProperty Include="MjonirPropertyGeneratorIsEnabled" />
+    <!-- Mark additional Mjonir properties that might be useful for the Roslyn-compiler -->
+    <CompilerVisibleProperty Include="MjonirUseCompiledBindingsByDefault" />
+    <CompilerVisibleProperty Include="MjonirMainPackageVersion" />
+    <CompilerVisibleProperty Include="MjonirPreviewerNetCoreToolPath" />
+    <CompilerVisibleProperty Include="MjonirResourcePaths" />
+  </ItemGroup>
+</Project>

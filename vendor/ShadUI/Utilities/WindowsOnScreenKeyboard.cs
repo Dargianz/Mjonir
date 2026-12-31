@@ -4,11 +4,11 @@ using System.Diagnostics;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Threading;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.Platform;
-using Avalonia.Input;
-using Avalonia.Media;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Controls.Platform;
+using Mjonir.Input;
+using Mjonir.Media;
 
 // Original source code from: https://gist.github.com/tobyfirth/65c5372be2e659141c1c4b7d99e3e268#file-mainwindow-axaml-cs
 // ReSharper disable once CheckNamespace

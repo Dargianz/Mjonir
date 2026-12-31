@@ -1,12 +1,12 @@
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Media;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Media;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;
 
 /// <summary>
-///     Useful extensions for the <see cref="Avalonia.Controls.Button" /> class.
+///     Useful extensions for the <see cref="Mjonir.Controls.Button" /> class.
 /// </summary>
 public static class ButtonAssist
 {
@@ -14,7 +14,7 @@ public static class ButtonAssist
     ///     Show or hide the progress indicator.
     /// </summary>
     public static readonly AttachedProperty<bool> ShowProgressProperty =
-        AvaloniaProperty.RegisterAttached<Button, bool>("ShowProgress", typeof(Button));
+        MjonirProperty.RegisterAttached<Button, bool>("ShowProgress", typeof(Button));
 
     /// <summary>
     ///     Get the value of the <see cref="ShowProgressProperty" />.
@@ -40,7 +40,7 @@ public static class ButtonAssist
     ///     Add button icon.
     /// </summary>
     public static readonly AttachedProperty<object> IconProperty =
-        AvaloniaProperty.RegisterAttached<Button, object>("Icon", typeof(Button));
+        MjonirProperty.RegisterAttached<Button, object>("Icon", typeof(Button));
 
     /// <summary>
     ///     Get the value of the <see cref="IconProperty" />.
@@ -66,7 +66,7 @@ public static class ButtonAssist
     ///     Attached property for setting the hover background brush of a <see cref="Button" />.
     /// </summary>
     public static readonly AttachedProperty<IBrush> HoverBackgroundProperty =
-        AvaloniaProperty.RegisterAttached<Button, IBrush>("HoverBackground", typeof(Button));
+        MjonirProperty.RegisterAttached<Button, IBrush>("HoverBackground", typeof(Button));
 
     /// <summary>
     ///     Sets the hover background brush for the specified <see cref="Button" />.

@@ -1,21 +1,21 @@
 ﻿using System;
 using System.Collections.Generic;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Media;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Media;
 
 namespace TextTestApp
 {
     public class SelectionAdorner : Control
     {
         public static readonly StyledProperty<IBrush?> FillProperty =
-            AvaloniaProperty.Register<SelectionAdorner, IBrush?>(nameof(Fill));
+            MjonirProperty.Register<SelectionAdorner, IBrush?>(nameof(Fill));
 
         public static readonly StyledProperty<IBrush?> StrokeProperty =
-            AvaloniaProperty.Register<SelectionAdorner, IBrush?>(nameof(Stroke));
+            MjonirProperty.Register<SelectionAdorner, IBrush?>(nameof(Stroke));
 
         public static readonly StyledProperty<Matrix> TransformProperty =
-            AvaloniaProperty.Register<SelectionAdorner, Matrix>(nameof(Transform), Matrix.Identity);
+            MjonirProperty.Register<SelectionAdorner, Matrix>(nameof(Transform), Matrix.Identity);
 
         public Matrix Transform
         {

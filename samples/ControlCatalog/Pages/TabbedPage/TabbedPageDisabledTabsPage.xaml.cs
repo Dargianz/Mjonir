@@ -1,4 +1,4 @@
-using Avalonia.Controls;
+using Mjonir.Controls;
 
 namespace ControlCatalog.Pages
 {
@@ -9,7 +9,7 @@ namespace ControlCatalog.Pages
             InitializeComponent();
         }
 
-        private void OnTabEnabledChanged(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        private void OnTabEnabledChanged(object? sender, Mjonir.Interactivity.RoutedEventArgs e)
         {
             if (sender is not CheckBox cb || int.TryParse(cb.Tag?.ToString(), out int index) is false)
                 return;
@@ -18,7 +18,7 @@ namespace ControlCatalog.Pages
                 TabbedPage.SetIsTabEnabled(page, cb.IsChecked == true);
         }
 
-        private void OnGoToTab(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        private void OnGoToTab(object? sender, Mjonir.Interactivity.RoutedEventArgs e)
         {
             if (sender is not Button btn || !int.TryParse(btn.Tag?.ToString(), out int index))
                 return;

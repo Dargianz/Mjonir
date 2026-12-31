@@ -8,7 +8,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
 
-namespace Avalonia.Controls
+namespace Mjonir.Controls
 {
     internal class DataGridCellCollection
     {

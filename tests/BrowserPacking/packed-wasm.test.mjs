@@ -9,7 +9,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import test from 'node:test';
 
 const exec = promisify(execFile);
-const packer = fileURLToPath(new URL('../../src/Browser/Avalonia.Browser/packing/pack-browser-wasm.py', import.meta.url));
+const packer = fileURLToPath(new URL('../../src/Browser/Mjonir.Browser/packing/pack-browser-wasm.py', import.meta.url));
 const hash = value => 'sha256-' + createHash('sha256').update(value).digest('base64');
 
 async function fixture(t) {
@@ -106,7 +106,7 @@ test('rejects unexpected binaries before changing the publish directory', async 
 });
 
 test('verifies an unchanged cached release without making a network request', async () => {
-    const { loadBundle } = await import('../../src/Browser/Avalonia.Browser/packing/packed-boot.mjs');
+    const { loadBundle } = await import('../../src/Browser/Mjonir.Browser/packing/packed-boot.mjs');
     const content = new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0]);
     const config = { url: 'https://example.test/probe/_framework/mjonir-boot.wasm', integrity: hash(content), blocks: [] };
     const storage = {
@@ -136,7 +136,7 @@ test('shares an early verified cache read between the native module and managed 
         assemblies: ['Probe.abc.wasm']
     };
     const { createPackedBootLoader, primeWarmBundle } =
-        await import('../../src/Browser/Avalonia.Browser/packing/packed-boot.mjs');
+        await import('../../src/Browser/Mjonir.Browser/packing/packed-boot.mjs');
     const previousCaches = globalThis.caches;
     t.after(() => { globalThis.caches = previousCaches; });
     let reads = 0;
@@ -162,7 +162,7 @@ test('shares an early verified cache read between the native module and managed 
 });
 
 test('falls back to an integrity-checked fetch for a corrupt same-version cache', async () => {
-    const { loadBundle } = await import('../../src/Browser/Avalonia.Browser/packing/packed-boot.mjs');
+    const { loadBundle } = await import('../../src/Browser/Mjonir.Browser/packing/packed-boot.mjs');
     const content = Uint8Array.of(1, 2, 3);
     const config = { url: 'https://example.test/corrupt/_framework/boot.wasm', integrity: hash(content), blocks: [] };
     const storage = {
@@ -183,7 +183,7 @@ test('falls back to an integrity-checked fetch for a corrupt same-version cache'
 });
 
 test('reuses verified blocks with one range for a small release update', async () => {
-    const { loadBundle } = await import('../../src/Browser/Avalonia.Browser/packing/packed-boot.mjs');
+    const { loadBundle } = await import('../../src/Browser/Mjonir.Browser/packing/packed-boot.mjs');
     const previous = Uint8Array.of(1, 2, 3, 4);
     const next = Uint8Array.of(1, 5, 3, 4);
     const blocks = bytes => Array.from(bytes, byte => [1, hash(Uint8Array.of(byte))]);

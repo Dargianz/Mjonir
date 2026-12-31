@@ -3,12 +3,12 @@
 // Please see http://go.microsoft.com/fwlink/?LinkID=131993 for details.
 // All other rights reserved.
 
-using Avalonia.Media;
+using Mjonir.Media;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 
-namespace Avalonia.Controls
+namespace Mjonir.Controls
 {
     internal class DataGridDisplayData
     {

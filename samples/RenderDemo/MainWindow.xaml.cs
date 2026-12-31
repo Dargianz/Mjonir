@@ -1,9 +1,9 @@
 using System;
 using System.Linq.Expressions;
-using Avalonia.Controls;
-using Avalonia.Interactivity;
-using Avalonia.Markup.Xaml;
-using Avalonia.Rendering;
+using Mjonir.Controls;
+using Mjonir.Interactivity;
+using Mjonir.Markup.Xaml;
+using Mjonir.Rendering;
 using RenderDemo.ViewModels;
 using MiniMvvm;
 
@@ -36,7 +36,7 @@ namespace RenderDemo
 
         private void InitializeComponent()
         {
-            AvaloniaXamlLoader.Load(this);
+            MjonirXamlLoader.Load(this);
         }
 
         private void SetNotTransparencyMenuItem_OnClick(object? sender, RoutedEventArgs e)

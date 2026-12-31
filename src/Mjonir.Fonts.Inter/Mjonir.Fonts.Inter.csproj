@@ -1,0 +1,13 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(AvsCurrentTargetFramework);$(AvsLegacyTargetFrameworks)</TargetFrameworks>
+  </PropertyGroup>
+  <ItemGroup>
+    <MjonirResource Include="Assets\*" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Mjonir.Base\Mjonir.Base.csproj" />
+    <ProjectReference Include="..\Mjonir.Controls\Mjonir.Controls.csproj" />
+  </ItemGroup>
+  <Import Project="..\..\build\BuildTargets.targets" />
+</Project>

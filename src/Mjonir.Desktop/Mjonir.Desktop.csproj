@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(AvsCurrentTargetFramework);$(AvsLegacyTargetFrameworks)</TargetFrameworks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/Windows/Mjonir.Win32/Mjonir.Win32.csproj" />
+    <ProjectReference Include="../../src/Skia/Mjonir.Skia/Mjonir.Skia.csproj" />
+    <ProjectReference Include="../../src/Mjonir.Native/Mjonir.Native.csproj" />
+    <ProjectReference Include="../../packages/Mjonir/Mjonir.csproj" />
+    <ProjectReference Include="../Mjonir.X11/Mjonir.X11.csproj" />
+    <ProjectReference Include="..\HarfBuzz\Mjonir.HarfBuzz\Mjonir.HarfBuzz.csproj" />
+  </ItemGroup>
+
+  <Import Project="..\..\build\TrimmingEnable.props" />
+  <Import Project="..\..\build\NullableEnable.props" />
+</Project>

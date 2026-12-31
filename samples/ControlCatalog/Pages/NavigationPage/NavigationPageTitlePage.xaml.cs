@@ -1,8 +1,8 @@
 using System.Threading.Tasks;
-using Avalonia.Controls;
-using Avalonia.Interactivity;
-using Avalonia.Layout;
-using Avalonia.Media;
+using Mjonir.Controls;
+using Mjonir.Interactivity;
+using Mjonir.Layout;
+using Mjonir.Media;
 
 namespace ControlCatalog.Pages
 {
@@ -80,7 +80,7 @@ namespace ControlCatalog.Pages
                     new Border
                     {
                         Width = 24, Height = 24,
-                        CornerRadius = new Avalonia.CornerRadius(12),
+                        CornerRadius = new Mjonir.CornerRadius(12),
                         Background = new SolidColorBrush(Color.Parse("#4CAF50")),
                     },
                     new StackPanel

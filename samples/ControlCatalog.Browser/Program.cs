@@ -4,13 +4,13 @@ using System.Linq;
 using System.Runtime.Versioning;
 using System.Threading.Tasks;
 using System.Web;
-using Avalonia;
-using Avalonia.Browser;
-using Avalonia.Controls;
-using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Logging;
-using Avalonia.Rendering;
-using Avalonia.Threading;
+using Mjonir;
+using Mjonir.Browser;
+using Mjonir.Controls;
+using Mjonir.Controls.ApplicationLifetimes;
+using Mjonir.Logging;
+using Mjonir.Rendering;
+using Mjonir.Threading;
 using ControlCatalog;
 using ControlCatalog.Browser;
 
@@ -25,7 +25,7 @@ internal partial class Program
     
         var options = ParseArgs(args) ?? new BrowserPlatformOptions();
     
-        await BuildAvaloniaApp()
+        await BuildMjonirApp()
             .LogToTrace()
             .AfterSetup(_ =>
             {
@@ -42,23 +42,23 @@ internal partial class Program
         });
     }
 
-    // Test with multiple AvaloniaView at once. 
-    // private static AvaloniaView _avaloniaView1;
-    // private static AvaloniaView _avaloniaView2;
+    // Test with multiple MjonirView at once.
+    // private static MjonirView _avaloniaView1;
+    // private static MjonirView _avaloniaView2;
     // public static async Task Main(string[] args)
     // {
     //     Trace.Listeners.Add(new ConsoleTraceListener());
     //
     //     var options = ParseArgs(args) ?? new BrowserPlatformOptions();
     //
-    //     await BuildAvaloniaApp()
+    //     await BuildMjonirApp()
     //         .LogToTrace()
     //         .SetupBrowserAppAsync(options);
     //
-    //     _avaloniaView1 = new AvaloniaView("out1");
+    //     _avaloniaView1 = new MjonirView("out1");
     //     _avaloniaView1.Content = new TextBlock { Text = "Hello" };
     //
-    //     _avaloniaView2 = new AvaloniaView("out2");
+    //     _avaloniaView2 = new MjonirView("out2");
     //     _avaloniaView2.Content = new TextBlock { Text = "World" };
     //
     //     Dispatcher.UIThread.Invoke(() =>
@@ -68,7 +68,7 @@ internal partial class Program
     //     });
     // }
     
-    public static AppBuilder BuildAvaloniaApp()
+    public static AppBuilder BuildMjonirApp()
            => AppBuilder.Configure<App>();
 
     private static BrowserPlatformOptions? ParseArgs(string[] args)

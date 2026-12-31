@@ -1,0 +1,40 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>$(AvsCurrentTargetFramework)</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <DefineConstants>$(DefineConstants);AVALONIA_SKIA</DefineConstants>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\Mjonir.RenderTests\**\*.cs" />
+    <Compile Update="..\Mjonir.RenderTests\Media\EffectTests.cs">
+      <Link>Media\EffectTests.cs</Link>
+    </Compile>
+    <Compile Update="..\Mjonir.RenderTests\Media\BitmapMemoryTests.cs">
+      <Link>Media\BitmapMemoryTests.cs</Link>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\Mjonir.RenderTests\*\*.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="../Mjonir.RenderTests/**/*.png" CopyToOutputDirectory="Always" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Markup\Mjonir.Markup.Xaml\Mjonir.Markup.Xaml.csproj" />
+    <ProjectReference Include="..\..\src\Markup\Mjonir.Markup\Mjonir.Markup.csproj" />
+    <ProjectReference Include="..\..\src\Mjonir.Base\Mjonir.Base.csproj" />
+    <ProjectReference Include="..\..\src\Mjonir.Controls\Mjonir.Controls.csproj" />
+    <ProjectReference Include="..\..\src\Mjonir.Themes.Simple\Mjonir.Themes.Simple.csproj" />
+    <ProjectReference Include="..\..\src\Skia\Mjonir.Skia\Mjonir.Skia.csproj" />
+    <ProjectReference Include="..\Mjonir.UnitTests\Mjonir.UnitTests.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Moq" />
+    <PackageReference Include="System.Reactive" />
+    <PackageReference Include="unofficial.mesa.softwarerenderer" />
+  </ItemGroup>
+  <Import Project="..\..\build\XUnit.props" />
+  <Import Project="..\..\build\SharedVersion.props" />
+  <Import Project="..\..\build\NullableEnable.props" />
+</Project>

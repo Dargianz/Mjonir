@@ -1,6 +1,6 @@
 using Microsoft.CodeAnalysis;
 
-namespace Avalonia.SourceGenerator.CompositionGenerator;
+namespace Mjonir.SourceGenerator.CompositionGenerator;
 
 class RoslynCompositionGeneratorSink : ICompositionGeneratorSink
 {

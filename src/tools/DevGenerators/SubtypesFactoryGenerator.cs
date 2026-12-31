@@ -6,7 +6,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
-namespace Avalonia.SourceGenerator
+namespace Mjonir.SourceGenerator
 {
     [Generator(LanguageNames.CSharp)]
     public class SubtypesFactoryGenerator : IIncrementalGenerator

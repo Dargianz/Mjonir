@@ -1,8 +1,8 @@
 using System;
 using System.ComponentModel;
-using Avalonia.Controls;
-using Avalonia.Input;
-using Avalonia.Interactivity;
+using Mjonir.Controls;
+using Mjonir.Input;
+using Mjonir.Interactivity;
 using ControlCatalog.ViewModels;
 
 namespace ControlCatalog.Pages

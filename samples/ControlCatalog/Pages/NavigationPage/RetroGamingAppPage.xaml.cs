@@ -1,11 +1,11 @@
 using System;
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
-using Avalonia;
-using Avalonia.Animation;
-using Avalonia.Controls;
-using Avalonia.Interactivity;
-using Avalonia.Media;
+using Mjonir;
+using Mjonir.Animation;
+using Mjonir.Controls;
+using Mjonir.Interactivity;
+using Mjonir.Media;
 
 namespace ControlCatalog.Pages;
 
@@ -38,7 +38,7 @@ public partial class RetroGamingAppPage : UserControl
         UpdateInfoPanelVisibility();
     }
 
-    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    protected override void OnPropertyChanged(MjonirPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
         if (change.Property == BoundsProperty)
@@ -69,9 +69,9 @@ public partial class RetroGamingAppPage : UserControl
     {
         var row = new StackPanel
         {
-            Orientation = Avalonia.Layout.Orientation.Horizontal,
+            Orientation = Mjonir.Layout.Orientation.Horizontal,
             Spacing = 10,
-            VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
+            VerticalAlignment = Mjonir.Layout.VerticalAlignment.Center,
         };
 
         var iconPanel = new Grid { Width = 36, Height = 30 };
@@ -79,22 +79,22 @@ public partial class RetroGamingAppPage : UserControl
         {
             Width = 36, Height = 20, CornerRadius = new CornerRadius(3),
             Background = new SolidColorBrush(Color.Parse("#cc44dd")),
-            VerticalAlignment = Avalonia.Layout.VerticalAlignment.Bottom,
+            VerticalAlignment = Mjonir.Layout.VerticalAlignment.Bottom,
         });
         iconPanel.Children.Add(new Border
         {
             Width = 9, Height = 9,
             Background = new SolidColorBrush(SurfaceColor),
-            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Left,
-            VerticalAlignment   = Avalonia.Layout.VerticalAlignment.Bottom,
+            HorizontalAlignment = Mjonir.Layout.HorizontalAlignment.Left,
+            VerticalAlignment   = Mjonir.Layout.VerticalAlignment.Bottom,
             Margin = new Thickness(4, 0, 0, 6),
         });
         iconPanel.Children.Add(new Border
         {
             Width = 9, Height = 9,
             Background = new SolidColorBrush(SurfaceColor),
-            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Right,
-            VerticalAlignment   = Avalonia.Layout.VerticalAlignment.Bottom,
+            HorizontalAlignment = Mjonir.Layout.HorizontalAlignment.Right,
+            VerticalAlignment   = Mjonir.Layout.VerticalAlignment.Bottom,
             Margin = new Thickness(0, 0, 4, 6),
         });
         row.Children.Add(iconPanel);
@@ -122,9 +122,9 @@ public partial class RetroGamingAppPage : UserControl
     {
         var row = new StackPanel
         {
-            Orientation = Avalonia.Layout.Orientation.Horizontal,
+            Orientation = Mjonir.Layout.Orientation.Horizontal,
             Spacing = 10,
-            VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
+            VerticalAlignment = Mjonir.Layout.VerticalAlignment.Center,
             Margin = new Thickness(0, 0, 8, 0),
         };
         row.Children.Add(new PathIcon
@@ -148,8 +148,8 @@ public partial class RetroGamingAppPage : UserControl
             FontFamily = new FontFamily("Courier New, monospace"),
             FontSize = 7, FontWeight = FontWeight.Bold,
             Foreground = new SolidColorBrush(CyanColor),
-            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
-            VerticalAlignment   = Avalonia.Layout.VerticalAlignment.Center,
+            HorizontalAlignment = Mjonir.Layout.HorizontalAlignment.Center,
+            VerticalAlignment   = Mjonir.Layout.VerticalAlignment.Center,
         };
         row.Children.Add(avatar);
         return row;
@@ -230,8 +230,8 @@ public partial class RetroGamingAppPage : UserControl
 
         return new Border
         {
-            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
-            VerticalAlignment   = Avalonia.Layout.VerticalAlignment.Bottom,
+            HorizontalAlignment = Mjonir.Layout.HorizontalAlignment.Center,
+            VerticalAlignment   = Mjonir.Layout.VerticalAlignment.Bottom,
             Margin    = new Thickness(0, 0, 0, 35),
             BoxShadow = new BoxShadows(new BoxShadow
             {
@@ -276,9 +276,9 @@ public partial class RetroGamingAppPage : UserControl
 
         var cmdBar = new StackPanel
         {
-            Orientation = Avalonia.Layout.Orientation.Horizontal,
+            Orientation = Mjonir.Layout.Orientation.Horizontal,
             Spacing = 4,
-            VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
+            VerticalAlignment = Mjonir.Layout.VerticalAlignment.Center,
             Margin = new Thickness(0, 0, 8, 0),
         };
         var heartBtn = new Button();

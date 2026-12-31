@@ -1,6 +1,6 @@
 ﻿using System;
-using Avalonia.Platform;
-using Avalonia.Threading;
+using Mjonir.Platform;
+using Mjonir.Threading;
 using MonoMac.AppKit;
 using MonoMac.Foundation;
 

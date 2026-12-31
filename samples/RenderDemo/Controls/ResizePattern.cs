@@ -1,8 +1,8 @@
 using System;
 using System.Globalization;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Media;
+using Mjonir;
+using Mjonir.Controls;
+using Mjonir.Media;
 
 namespace RenderDemo.Controls
 {

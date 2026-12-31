@@ -2,7 +2,7 @@ using System.Linq;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using static Microsoft.CodeAnalysis.CSharp.SyntaxFactory;
-namespace Avalonia.SourceGenerator.CompositionGenerator
+namespace Mjonir.SourceGenerator.CompositionGenerator
 {
     public partial class Generator
     {
