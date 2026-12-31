@@ -11,6 +11,17 @@ on:
         description: Build and include the macOS desktop native library
         type: boolean
         default: false
+      macos_only:
+        description: Build just the macOS native package for an existing framework build
+        type: boolean
+        default: false
+      macos_runner:
+        description: GitHub-hosted macOS image for the native library
+        type: choice
+        options:
+          - macos-26
+          - macos-15
+        default: macos-26
   workflow_call:
     inputs:
       version:
@@ -28,6 +39,7 @@ env:
 
 jobs:
   framework:
+    if: inputs.macos_only != true
     runs-on: windows-2025
     env:
       SkipBuildingSamples: 'True'
@@ -52,8 +64,8 @@ jobs:
           if-no-files-found: error
 
   mac-native:
-    if: inputs.include_macos
-    runs-on: macos-26
+    if: inputs.include_macos || inputs.macos_only
+    runs-on: ${{ inputs.macos_runner || 'macos-26' }}
     steps:
       - uses: actions/checkout@v7
         with:
