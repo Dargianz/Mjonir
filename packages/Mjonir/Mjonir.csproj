@@ -39,7 +39,8 @@
         <Visible>false</Visible>
         <BuildAction>None</BuildAction>
       </_PackageFiles>
-      <_PackageFiles Include="$(DesignerHostAppPath)/Mjonir.Designer.HostApp/bin/$(Configuration)/$(AvsLegacyTargetFrameworks)/Mjonir.Designer.HostApp.dll">
+      <_PackageFiles Condition="'$(AvsLegacyTargetFrameworks)' != ''"
+                     Include="$(DesignerHostAppPath)/Mjonir.Designer.HostApp/bin/$(Configuration)/$(AvsLegacyTargetFrameworks)/Mjonir.Designer.HostApp.dll">
         <PackagePath>tools/$(AvsLegacyTargetFrameworks)/designer</PackagePath>
         <Visible>false</Visible>
         <BuildAction>None</BuildAction>

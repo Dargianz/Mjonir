@@ -149,7 +149,6 @@ internal partial class X11Screens
         public int Y;
         public int Width;
         public int Height;
-        public int RefreshRate;
         public Size? PhysicalSize;
         public int SharedRefreshRate;
     }
