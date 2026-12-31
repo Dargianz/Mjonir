@@ -4,6 +4,16 @@ ShadUI controls and themes for Mjonir. The assembly and public namespaces keep t
 
 Source imported from [accntech/shad-ui at badba276](https://github.com/accntech/shad-ui/tree/badba276bf3bde9f50299a1718dcb44efc9cd6e4), the source revision used by AvaShell's ShadUI 0.2.4 dependency. See [LICENSE](LICENSE) for upstream copyright and license terms.
 
+## Application setup
+
+Call the initializer from your application's `Initialize()` override.
+
+```csharp
+ShadUI.ShadTheme.Initialize(this);
+```
+
+It loads ShadUI, starts in light mode, and applies ShadUI colors and corner radius to flyouts. Pass `initialVariant` to choose a different starting theme or `flyoutFontResource` to use an application font resource for flyouts.
+
 ## On-screen keyboard
 
 With `ShadTheme`, touching an editable `TextBox` in an Android browser opens the keyboard automatically. It follows the field being edited, keeps the Android input method closed while active, and supports masked fields and multiline fields. Set `AndroidOnScreenKeyboard.IsEnabled="False"` on a field to use its usual input behavior instead.
