@@ -2,7 +2,7 @@
 
 # Mjonir
 
-Mjonir is Dargianz’s open-source UI framework for .NET. Build desktop, browser, Android, and iOS apps with shared C# and XAML, ShadUI controls, and WebAssembly support. Mjonir powers the AvaShell frontend.
+Mjonir is Dargianz’s open-source fork of Avalonia, a cross-platform UI framework for .NET. Build desktop, browser, Android, and iOS apps with shared C# and XAML, ShadUI controls, and WebAssembly support. Mjonir powers the AvaShell frontend. [Avalonia upstream](https://github.com/AvaloniaUI/Avalonia)
 
 ## Get started
 
@@ -48,4 +48,6 @@ Automatic hosting is available on the `stable` source branch. With `ShadTheme`, 
 
 ## License and attribution
 
-Mjonir is distributed under the [MIT license](licence.md). It builds on [Avalonia](https://github.com/AvaloniaUI/Avalonia) and includes [ShadUI by Accountech](https://github.com/accntech/shad-ui). See the [third-party notices](NOTICE.md) and [ShadUI license](vendor/ShadUI/LICENSE).
+Mjonir is distributed under the MIT license. The framework originates from Avalonia by AvaloniaUI OÜ and its contributors. [MIT license](licence.md) · [Third-party notices](NOTICE.md)
+
+The controls and themes in `Mjonir.ShadUI` are based on ShadUI by Accountech Business Management Services and its contributors. [ShadUI upstream](https://github.com/accntech/shad-ui) · [ShadUI license](vendor/ShadUI/LICENSE)
