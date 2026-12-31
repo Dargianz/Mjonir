@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json.schemastore.org/template",
+  "author": "Dargianz",
+  "classifications": ["Mjonir", "Desktop", "Browser", "Android", "iOS"],
+  "identity": "Dargianz.Mjonir.Xplat.CSharp",
+  "name": "Mjonir Cross-Platform Application",
+  "shortName": "mjonir.xplat",
+  "sourceName": "MjonirStarter",
+  "preferNameDirectory": true,
+  "tags": {
+    "language": "C#",
+    "type": "solution"
+  },
+  "symbols": {
+    "mjonir-version": {
+      "type": "parameter",
+      "datatype": "string",
+      "defaultValue": "12.3.999-avashell.bundle.8",
+      "replaces": "12.3.999-avashell.bundle.8",
+      "description": "Exact published Mjonir bundle version."
+    }
+  },
+  "primaryOutputs": [
+    { "path": "MjonirStarter.slnx" }
+  ]
+}

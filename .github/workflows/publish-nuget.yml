@@ -8,9 +8,13 @@ on:
         type: boolean
         default: false
       bundle_version:
-        description: Exact Mjonir.UI bundle version. Leave blank to publish only the core packages.
+        description: Exact Mjonir.UI bundle version. Leave blank for core packages or a template-only release.
         type: string
         default: ''
+      templates:
+        description: Include Mjonir.Templates. Leave the bundle version blank to build only the templates.
+        type: boolean
+        default: false
       include_macos:
         description: Include the macOS desktop native library in the bundle
         type: boolean
@@ -21,7 +25,7 @@ permissions:
 
 jobs:
   pack:
-    if: inputs.bundle_version == '' && github.repository == 'Dargianz/Mjonir' && github.ref == 'refs/heads/stable'
+    if: inputs.bundle_version == '' && !inputs.templates && github.repository == 'Dargianz/Mjonir' && github.ref == 'refs/heads/stable'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
@@ -51,18 +55,47 @@ jobs:
       version: ${{ inputs.bundle_version }}
       include_macos: ${{ inputs.include_macos }}
 
+  templates:
+    if: inputs.templates && github.repository == 'Dargianz/Mjonir' && github.ref == 'refs/heads/stable'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - name: Pack Mjonir project templates
+        run: dotnet pack templates/Mjonir.Templates/Mjonir.Templates.csproj -c Release -o artifacts/templates
+      - uses: actions/upload-artifact@v7
+        with:
+          name: mjonir-templates
+          path: artifacts/templates/Mjonir.Templates.*.nupkg
+          if-no-files-found: error
+
   publish:
-    if: ${{ !cancelled() && inputs.publish && (needs.pack.result == 'success' || needs.ui-bundle.result == 'success') && github.repository == 'Dargianz/Mjonir' && github.ref == 'refs/heads/stable' }}
-    needs: [pack, ui-bundle]
+    if: >-
+      ${{ !cancelled() && inputs.publish && github.repository == 'Dargianz/Mjonir' &&
+          github.ref == 'refs/heads/stable' && (!inputs.templates || needs.templates.result == 'success') &&
+          (needs.pack.result == 'success' || needs.ui-bundle.result == 'success' ||
+           (inputs.templates && inputs.bundle_version == '')) }}
+    needs: [pack, ui-bundle, templates]
     runs-on: ubuntu-24.04
     environment: nuget
     permissions:
       id-token: write
     steps:
       - uses: actions/download-artifact@v8
+        if: inputs.bundle_version != '' || !inputs.templates
         with:
           name: ${{ inputs.bundle_version != '' && 'mjonir-ui-bundle' || 'mjonir-nuget' }}
           path: packages
+
+      - uses: actions/download-artifact@v8
+        if: inputs.templates
+        with:
+          name: mjonir-templates
+          path: packages/templates
 
       - name: Sign in to NuGet.org
         id: nuget
@@ -71,6 +104,7 @@ jobs:
           user: ${{ vars.NUGET_TRUSTED_PUBLISHER || 'recruas' }}
 
       - name: Publish Mjonir packages
+        if: inputs.bundle_version != '' || !inputs.templates
         shell: bash
         env:
           NUGET_API_KEY: ${{ steps.nuget.outputs.NUGET_API_KEY }}
@@ -102,3 +136,19 @@ jobs:
             dotnet nuget push "$package" --source https://api.nuget.org/v3/index.json \
               --api-key "$NUGET_API_KEY" --skip-duplicate
           done
+
+      - name: Publish Mjonir.Templates
+        if: inputs.templates
+        shell: bash
+        env:
+          NUGET_API_KEY: ${{ steps.nuget.outputs.NUGET_API_KEY }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          templates=(packages/templates/Mjonir.Templates.*.nupkg)
+          if (( ${#templates[@]} != 1 )); then
+            echo "::error::Expected one Mjonir.Templates package."
+            exit 1
+          fi
+          dotnet nuget push "${templates[0]}" --source https://api.nuget.org/v3/index.json \
+            --api-key "$NUGET_API_KEY" --skip-duplicate

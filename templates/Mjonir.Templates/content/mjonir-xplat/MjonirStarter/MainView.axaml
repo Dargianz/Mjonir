@@ -1,0 +1,10 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="MjonirStarter.MainView">
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="12" MaxWidth="480">
+      <TextBlock Text="MjonirStarter" FontSize="24" />
+      <TextBox PlaceholderText="Type here" />
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

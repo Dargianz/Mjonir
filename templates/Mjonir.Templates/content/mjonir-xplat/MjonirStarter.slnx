@@ -1,0 +1,11 @@
+<Solution>
+  <Project Path="MjonirStarter/MjonirStarter.csproj" />
+  <Project Path="MjonirStarter.Desktop/MjonirStarter.Desktop.csproj" />
+  <Project Path="MjonirStarter.Browser/MjonirStarter.Browser.csproj" />
+  <Project Path="MjonirStarter.Android/MjonirStarter.Android.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="MjonirStarter.iOS/MjonirStarter.iOS.csproj">
+    <Deploy />
+  </Project>
+</Solution>

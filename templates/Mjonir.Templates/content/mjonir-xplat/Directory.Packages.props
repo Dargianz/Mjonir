@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <MjonirVersion>12.3.999-avashell.bundle.8</MjonirVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="Mjonir.UI" Version="[$(MjonirVersion)]" />
+    <PackageVersion Include="Mjonir.ShadUI" Version="[$(MjonirVersion)]" />
+  </ItemGroup>
+</Project>
