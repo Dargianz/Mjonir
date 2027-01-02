@@ -18,12 +18,36 @@ public sealed class DialogManager
     internal readonly Dictionary<Control, DialogOptions> Dialogs = [];
 
     /// <summary>
+    ///     Shows a form in the dialog host using the supplied content and footer.
+    /// </summary>
+    public void ShowForm(FormDialog form, DialogOptions? options = null)
+    {
+        ArgumentNullException.ThrowIfNull(form);
+        Show(form, options ?? new DialogOptions { Dismissible = true });
+    }
+
+    /// <summary>
+    ///     Closes the specified form. A previously shown dialog resumes if the form was on top.
+    /// </summary>
+    public void CloseForm(FormDialog form)
+    {
+        ArgumentNullException.ThrowIfNull(form);
+        if (!Dialogs.ContainsKey(form)) return;
+
+        var wasActive = Dialogs.Last().Key == form;
+        CloseDialog(form);
+        if (wasActive) OpenLast();
+    }
+
+    /// <summary>
     ///     Shows a dialog with the provided options.
     /// </summary>
     /// <param name="control">Control to be shown as dialog</param>
     /// <param name="options">Dialog options</param>
     internal void Show(Control control, DialogOptions options)
     {
+        if (Dialogs.ContainsKey(control)) return;
+
         if (Dialogs.Count > 0)
         {
             if (control is SimpleDialog simple)
@@ -34,16 +58,12 @@ public sealed class DialogManager
                 if (existingSimpleDialog is not null) return;
             }
 
-            var existingCustomDialog =
-                Dialogs.FirstOrDefault(x =>
-                    x.Key.DataContext?.GetType() == control.DataContext?.GetType()).Key;
-            if (existingCustomDialog is not null) return;
+            if (control is not FormDialog && Dialogs.Keys.Any(existing =>
+                    existing is not FormDialog && existing.DataContext?.GetType() == control.DataContext?.GetType()))
+                return;
 
             var last = Dialogs.Last();
-            if (last.Key != control)
-            {
-                OnDialogClosed?.Invoke(this, new DialogClosedEventArgs { ReplaceExisting = true, Control = last.Key });
-            }
+            OnDialogClosed?.Invoke(this, new DialogClosedEventArgs { ReplaceExisting = true, Control = last.Key });
         }
 
         Dialogs.TryAdd(control, options);
@@ -81,6 +101,8 @@ public sealed class DialogManager
 
         var lastDialog = Dialogs.Last();
         CloseDialog(lastDialog.Key);
+
+        if (lastDialog.Key is FormDialog) return;
 
         var context = lastDialog.Key.DataContext;
         var contextType = context?.GetType();
@@ -157,7 +179,7 @@ public sealed class DialogManager
     public void Close<TContext>(TContext context, CloseDialogOptions? options = null)
     {
         var clearAll = options?.ClearAll ?? false;
-        var dialogs = Dialogs.Where(x => Equals(x.Key.DataContext, context)).ToList();
+        var dialogs = Dialogs.Where(x => x.Key is not FormDialog && Equals(x.Key.DataContext, context)).ToList();
 
         if (clearAll) RemoveAll();
 

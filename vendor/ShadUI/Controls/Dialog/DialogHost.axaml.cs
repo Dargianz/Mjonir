@@ -409,8 +409,8 @@ public class DialogHost : TemplatedControl, IDisposable
         Dialog = e.Control;
         Dismissible = e.Options.Dismissible;
 
-        if (e.Options.MaxWidth > 0) DialogMaxWidth = e.Options.MaxWidth;
-        if (e.Options.MinWidth > 0) DialogMinWidth = e.Options.MinWidth;
+        DialogMaxWidth = e.Options.MaxWidth > 0 ? e.Options.MaxWidth : double.PositiveInfinity;
+        DialogMinWidth = e.Options.MinWidth > 0 ? e.Options.MinWidth : 0;
 
         IsDialogOpen = true;
         HasOpenDialog = true;

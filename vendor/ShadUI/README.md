@@ -14,6 +14,33 @@ ShadUI.ShadTheme.Initialize(this);
 
 It loads ShadUI, starts in light mode, and applies ShadUI colors and corner radius to flyouts. Pass `initialVariant` to choose a different starting theme or `flyoutFontResource` to use an application font resource for flyouts.
 
+## Radio tiles
+
+Use `RadioTileTheme` with a regular `RadioButton`. Buttons with the same `GroupName` stay mutually exclusive. You can put an icon and label together in the button content.
+
+```xml
+<StackPanel Orientation="Horizontal" Spacing="8">
+  <RadioButton Theme="{StaticResource RadioTileTheme}" GroupName="Role" IsChecked="True">Student</RadioButton>
+  <RadioButton Theme="{StaticResource RadioTileTheme}" GroupName="Role">Teacher</RadioButton>
+</StackPanel>
+```
+
+## Form dialogs
+
+Attach your `DialogManager` to a `DialogHost`. Pass the form control, optional icon, and footer actions directly to a `FormDialog`.
+
+```csharp
+var cancel = new Button { Content = "Cancel" };
+var form = new FormDialog
+{
+    Title = "New account",
+    Content = new TextBox { Watermark = "Email" },
+    Footer = cancel,
+};
+cancel.Click += (_, _) => dialogs.CloseForm(form);
+dialogs.ShowForm(form, new DialogOptions { Dismissible = true, MaxWidth = 560 });
+```
+
 ## On-screen keyboard
 
 With `ShadTheme`, touching an editable `TextBox` in an Android browser opens the keyboard automatically. It follows the field being edited, keeps the Android input method closed while active, and supports masked fields and multiline fields. Set `AndroidOnScreenKeyboard.IsEnabled="False"` on a field to use its usual input behavior instead.

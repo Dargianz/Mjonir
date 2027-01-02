@@ -1,0 +1,50 @@
+<ResourceDictionary
+    xmlns="https://github.com/Dargianz/Mjonir"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:shadui="clr-namespace:ShadUI">
+    <ControlTheme TargetType="shadui:FormDialog" x:Key="{x:Type shadui:FormDialog}">
+        <Setter Property="Padding" Value="20" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <DockPanel Margin="{TemplateBinding Padding}">
+                    <Border
+                        DockPanel.Dock="Top"
+                        BorderBrush="{DynamicResource BorderColor}"
+                        BorderThickness="0,0,0,1"
+                        Padding="0,0,28,14">
+                        <Grid ColumnDefinitions="Auto,*">
+                            <ContentPresenter
+                                Content="{TemplateBinding Icon}"
+                                IsVisible="{TemplateBinding Icon, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                Margin="0,0,10,0"
+                                VerticalAlignment="Center" />
+                            <TextBlock
+                                Grid.Column="1"
+                                FontSize="18"
+                                FontWeight="DemiBold"
+                                Text="{TemplateBinding Title}"
+                                TextWrapping="Wrap"
+                                VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+                    <Border
+                        DockPanel.Dock="Bottom"
+                        BorderBrush="{DynamicResource BorderColor}"
+                        BorderThickness="0,1,0,0"
+                        IsVisible="{TemplateBinding Footer, Converter={x:Static ObjectConverters.IsNotNull}}"
+                        Padding="0,14,0,0">
+                        <ContentPresenter Content="{TemplateBinding Footer}" HorizontalContentAlignment="Right" />
+                    </Border>
+                    <ScrollViewer Margin="0,14" HorizontalScrollBarVisibility="Disabled">
+                        <ContentPresenter
+                            Name="PART_ContentPresenter"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" />
+                    </ScrollViewer>
+                </DockPanel>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+</ResourceDictionary>
